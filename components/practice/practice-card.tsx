@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { focusRing } from "@/components/layout/focus-ring";
 import type { Practice } from "@/lib/content";
 import { PracticeImage } from "./practice-image";
 import { BodyFocusList, DifficultyLabel, TypeLabel } from "./practice-labels";
@@ -33,7 +34,7 @@ export function PracticeCard({ practice, href, headingLevel = 3 }: PracticeCardP
         <Heading className="font-serif text-xl leading-snug font-semibold break-words text-ink">
           <Link
             href={href}
-            className="rounded after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none"
+            className={`rounded after:absolute after:inset-0 after:rounded-2xl after:content-[''] ${focusRing} supports-[selector(:has(*))]:focus-visible:outline-none`}
           >
             {practice.title}
           </Link>
