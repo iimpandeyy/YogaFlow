@@ -311,8 +311,8 @@ breathing posture, hands placed for the technique. No arrows, diagrams, or overl
 
 ## 7. Decisions to confirm before generating
 
-The owner confirms these before any generation; the defaults are used unless the owner says
-otherwise.
+When approving the generation pass, the owner confirms or changes each default below. Nothing is
+generated until then.
 
 | Decision | Default | Alternative |
 |---|---|---|
