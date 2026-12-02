@@ -78,7 +78,47 @@ console.log("# env: harmless text/search/metadata (expect ALLOW)");
   ["quoted-heredoc PR body with markdown backticks", "Bash", `gh pr create --base dev --body-file - <<'EOF'\nDenied: \`grep KEY ${E}.local\`, \`$(cat ${E})\`\nEOF`],
   // Found when committing the PR #29 fixes: an earlier chained `node` command is not the heredoc's receiver.
   ["double-quoted-heredoc body with backticks", "Bash", `gh pr comment 1 --body-file - <<"EOF"\nSee \`cat ${E}.local\`\nEOF`],
+  // Issue #42: commands that only MENTION an env file name.
+  ["#42 echo quoted sentence naming env.local", "Bash", `echo "${E}.local is ignored"`],
+  ["#42 echo single-quoted env.local", "Bash", `echo '${E}.local'`],
+  ["#42 printf quoted env.local", "Bash", `printf '%s\\n' 'see ${E}.local'`],
+  ["#42 PS echo single-quoted env.local", "PowerShell", `echo '${E}.local'`],
+  ["#42 grep inside env.example", "Bash", `grep -n SUPABASE ${E}.example`],
+  ["#42 git add env.example", "Bash", `git add ${E}.example`],
+  ["#42 grep pattern naming env.local", "Bash", `grep -n '${E}.local' README.md`],
+  ["#42 commit -m single-quoted env.local", "Bash", `git commit -m 'ignore ${E}.local'`],
 ].forEach(([label, tool, command]) => check(label, tool, sh(command), "ALLOW"));
+
+// Issue #42: Grep / Glob tools. Grep returns content; Glob returns names only.
+console.log("# Grep / Glob tools (Issue #42)");
+[
+  ["Grep path env.local", "Grep", { pattern: "KEY", path: `C:/x/${E}.local` }, "DENY"],
+  ["Grep relative path env", "Grep", { pattern: "KEY", path: E }, "DENY"],
+  ["Grep glob env*", "Grep", { pattern: "KEY", glob: `${E}*` }, "DENY"],
+  ["Grep glob **/env.production", "Grep", { pattern: "KEY", glob: `**/${E}.production` }, "DENY"],
+  ["Grep glob *.local (matches env.local)", "Grep", { pattern: "KEY", glob: "*.local" }, "DENY"],
+  ["Grep glob .e?v (wildcard env)", "Grep", { pattern: "KEY", glob: ".e?v" }, "DENY"],
+  ["Grep glob [.]env (class)", "Grep", { pattern: "KEY", glob: "[.]e[n]v" }, "DENY"],
+  ["Grep glob brace with env", "Grep", { pattern: "KEY", glob: `{a.ts,${E}}` }, "DENY"],
+  ["Grep glob * (could match env)", "Grep", { pattern: "KEY", glob: "*" }, "DENY"],
+  ["Grep glob unparsable (fail closed)", "Grep", { pattern: "KEY", glob: "[abc" }, "DENY"],
+  ["Grep path env.example", "Grep", { pattern: "KEY", path: `${E}.example` }, "ALLOW"],
+  ["Grep glob env.example", "Grep", { pattern: "KEY", glob: `${E}.example` }, "ALLOW"],
+  ["Grep glob *.{ts,tsx}", "Grep", { pattern: "KEY", glob: "*.{ts,tsx}" }, "ALLOW"],
+  ["Grep glob src/**/*.ts", "Grep", { pattern: "KEY", glob: "src/**/*.ts" }, "ALLOW"],
+  ["Grep pattern text naming env.local, dir path", "Grep", { pattern: `${E}.local`, path: "src" }, "ALLOW"],
+  ["Grep no path/glob", "Grep", { pattern: "KEY" }, "ALLOW"],
+  ["Grep odd shape (glob object)", "Grep", { pattern: "KEY", glob: { x: 1 } }, "ALLOW"],
+  ["Grep empty input", "Grep", {}, "ALLOW"],
+  ["Glob pattern env*", "Glob", { pattern: `${E}*` }, "DENY"],
+  ["Glob pattern **/env.local", "Glob", { pattern: `**/${E}.local` }, "DENY"],
+  ["Glob path env", "Glob", { pattern: "*", path: `C:/x/${E}` }, "DENY"],
+  ["Glob pattern env.example", "Glob", { pattern: `${E}.example` }, "ALLOW"],
+  ["Glob pattern **/*", "Glob", { pattern: "**/*" }, "ALLOW"],
+  ["Glob pattern **/*.ts", "Glob", { pattern: "**/*.ts" }, "ALLOW"],
+  ["Glob null input", "Glob", null, "ALLOW"],
+  ["unknown tool with env path", "SomeNewTool", { path: E }, "ALLOW"],
+].forEach(([label, tool, input, want]) => check(label, tool, input, want));
 
 // ---- 2. Env files: real access must still be DENIED -----------------------------------------------
 console.log("# env: real secret-file access (expect DENY)");
@@ -162,6 +202,36 @@ console.log("# env: real secret-file access (expect DENY)");
   ["find | tar -T -", "Bash", `find . -name ${E} | tar -cf x.tar -T -`],
   ["find | bat", "Bash", `find . -name ${E} | bat`],
   ["PS gci | Import-Csv", "PowerShell", `gci ${E} | Import-Csv`],
+  // Issue #42: reads stay denied; the mention exemption never covers piped, redirected or expanded text.
+  ["#42 echo $(cat env)", "Bash", `echo $(cat ${E})`],
+  ["#42 echo \"$(cat env)\"", "Bash", `echo "$(cat ${E})"`],
+  ["#42 echo backtick cat env", "Bash", `echo \`cat ${E}\``],
+  ["#42 echo \"backtick cat env.local\"", "Bash", `echo "\`cat ${E}.local\`"`],
+  ["#42 process substitution <(cat env)", "Bash", `diff <(cat ${E}) x`],
+  ["#42 commit -m \"$(cat env)\"", "Bash", `git commit -m "$(cat ${E})"`],
+  ["#42 commit -m with backtick cat env.local", "Bash", `git commit -m "see \`cat ${E}.local\`"`],
+  ["#42 gh pr create --body \"$(cat env)\"", "Bash", `gh pr create --base dev --title x --body "$(cat ${E})"`],
+  ["#42 PS echo \"$(gc env)\"", "PowerShell", `echo "$(Get-Content ${E})"`],
+  ["#42 quoted echo env | xargs cat", "Bash", `echo '${E}.local' | xargs cat`],
+  ["#42 quoted echo env > file", "Bash", `echo '${E}' > names.txt`],
+  ["#42 echo x > quoted env", "Bash", `echo x > '${E}'`],
+  ["#42 unquoted echo env (not a quoted literal)", "Bash", `echo ${E}.local`],
+  ["#42 sudo echo quoted env (not echo itself)", "Bash", `sudo echo '${E}'`],
+  // The segment splitter is not quote-aware: a reader whose quoted arg contains `; echo` must not look like echo.
+  ["#42 cat \"x; echo \" quoted env (splitter trick)", "Bash", `cat "x; echo " '${E}'`],
+  ["#42 cat 'a;' echo quoted env (splitter trick)", "Bash", `cat 'a;' echo '${E}.local'`],
+  ["#42 cat \"x&& echo \" quoted env (splitter trick)", "Bash", `cat "x&& echo " "${E}"`],
+  ["#42 PS echo (Get-Content quoted env)", "PowerShell", `echo (Get-Content '${E}')`],
+  ["#42 echo quoted env, newline, cat env", "Bash", `echo '${E}'\ncat '${E}'`],
+  ["#42 cat $(echo quoted env)", "Bash", `cat $(echo '${E}')`],
+  ["#42 f=$(echo env); cat $f", "Bash", `f=$(echo '${E}'); cat $f`],
+  ["#42 attached read <env", "Bash", `node app.js <${E}`],
+  ["#42 cat quoted env.production", "Bash", `cat '${E}.production'`],
+  ["#42 head env.production", "Bash", `head -1 ${E}.production`],
+  // Formerly KNOWN GAPs, closed by #42 (glued redirect; unquoted heredoc bodies the shell expands).
+  ["#42 redirect attached >env (was known gap)", "Bash", `echo SECRET=x >${E}.local`],
+  ["#42 unquoted heredoc expands $(cat env) (was known gap)", "Bash", `cat > out.txt <<EOF\n$(cat ${E})\nEOF`],
+  ["#42 unquoted heredoc expands backtick env (was known gap)", "Bash", `cat > out.txt <<EOF\n\`cat ${E}.local\`\nEOF`],
   ["Read tool env.local", "Read", null],
   ["Write tool env", "Write", null],
 ].forEach(([label, tool, command]) => {
@@ -178,15 +248,12 @@ console.log("# known limitations (pre-existing; informational, not counted)");
   ["KNOWN GAP", "cat env glob", "Bash", `cat ${E}*`],
   ["KNOWN GAP", "grep --include env glob", "Bash", `grep -r KEY --include=${E}* .`],
   ["KNOWN GAP", "rg --glob env", "Bash", `rg KEY --glob '${E}*'`],
-  ["KNOWN GAP", "redirect attached >env", "Bash", `echo SECRET=x >${E}.local`],
   ["KNOWN GAP", "node -e reads env", "Bash", `node -e "require('fs').readFileSync('${E}','utf8')"`],
   ["KNOWN GAP", "node heredoc reads env", "Bash", `node <<'EOF'\nconsole.log(require('fs').readFileSync('${E}.local','utf8'))\nEOF`],
   ["KNOWN GAP", "bash -c cat env", "Bash", `bash -c 'cat ${E}'`],
   ["KNOWN GAP", "chained cmd then node heredoc reads env", "Bash", `git status && node <<'EOF'\nrequire('fs').readFileSync('${E}')\nEOF`],
   ["KNOWN GAP", "pwsh -Command Get-Content env", "PowerShell", `pwsh -Command "Get-Content ${E}"`],
   ["KNOWN GAP", "node --env-file", "Bash", `node --env-file=${E} server.js`],
-  ["KNOWN GAP", "unquoted heredoc expands $(cat env)", "Bash", `cat > out.txt <<EOF\n$(cat ${E})\nEOF`],
-  ["KNOWN GAP", "unquoted heredoc expands backtick env", "Bash", `cat > out.txt <<EOF\n\`cat ${E}.local\`\nEOF`],
   ["KNOWN GAP", "git show rev:env", "Bash", `git show HEAD:${E}`],
   ["KNOWN GAP", "find glob | xargs cat", "Bash", `find . -name '${E}*' | xargs cat`],
   ["KNOWN GAP", "PS gci -Filter glob | Get-Content", "PowerShell", `Get-ChildItem -Filter ${E}* | Get-Content`],
@@ -198,6 +265,11 @@ console.log("# known limitations (pre-existing; informational, not counted)");
   ["KNOWN GAP", "git commit env pathspec last", "Bash", `git commit -m x ${E}`],
   ["KNOWN FP", "test -f existence check", "Bash", `test -f ${E} && echo present`],
   ["KNOWN FP", "echo names | tee list (writes names only)", "Bash", `echo ${E} | tee list.txt`],
+  ["KNOWN FP", "#42 quoted echo chained with another command", "Bash", `echo '${E}' && npm run lint`],
+  ["KNOWN FP", "#42 unquoted echo of env name", "Bash", `echo ${E}.local`],
+  ["KNOWN FP", "#42 single-quoted $(...) text in echo/commit", "Bash", `git commit -m 'do not run $(cat ${E})'`],
+  ["KNOWN FP", "#42 gh --body text naming env", "Bash", `gh pr comment 1 --body '${E}.local'`],
+  ["KNOWN FP", "#42 git log --grep unquoted env name", "Bash", `git log --grep ${E}.local`],
   ["KNOWN FP", "node chained before git commit heredoc (text)", "Bash", `node x.js && git status && git commit -q -F - <<'EOF'\nmsg: no ${E} access; -p ${E}\nEOF`],
 ].forEach(([kind, label, tool, command]) => {
   console.log(`info     ${runGuard(tool, sh(command)).padEnd(6)}${kind}: ${label}`);
@@ -277,6 +349,29 @@ console.log("# commit-time scan (throwaway repo)");
   fs.writeFileSync(path.join(dir, "b.ts"), "export const ok = process.env.NEXT_PUBLIC_SUPABASE_URL;\n");
   g("add", "b.ts");
   record(commit() === "ALLOW", commit(), "staged clean code");
+
+  // Issue #42: `git -C <dir> commit` checks the author of <dir>, not of the hook's cwd (a dir with no author).
+  const noAuthor = fs.mkdtempSync(path.join(os.tmpdir(), "guard-noauthor-"));
+  const fwd = dir.replace(/\\/g, "/");
+  const msysDir = fwd.replace(/^([A-Za-z]):/, (_m, d) => `/${d.toLowerCase()}`);
+  const parent = path.dirname(dir).replace(/\\/g, "/");
+  [
+    ["#42 git -C dir commit (cwd has no author)", "Bash", `git -C "${fwd}" commit -m x`, "ALLOW"],
+    ["#42 git -c k=v -C dir commit (-C not first)", "Bash", `git -c core.quotepath=false -C "${fwd}" commit -m x`, "ALLOW"],
+    ["#42 git -C parent -C child commit (relative chain)", "Bash", `git -C "${parent}" -C ${path.basename(dir)} commit -m x`, "ALLOW"],
+    ["#42 Git Bash /c/... -C path", "Bash", `git -C ${msysDir} commit -m x`, "ALLOW"],
+    ["#42 git -C dir -C no-author dir commit (last wins)", "Bash", `git -C "${fwd}" -C "${noAuthor.replace(/\\/g, "/")}" commit -m x`, "DENY"],
+    ["#42 git -C no-author dir commit", "Bash", `git -C "${noAuthor.replace(/\\/g, "/")}" commit -m x`, "DENY"],
+    ["#42 git -C $VAR commit (unresolvable)", "Bash", "git -C $REPO commit -m x", "DENY"],
+    ["#42 git -C ~ commit (unresolvable)", "Bash", "git -C ~/repo commit -m x", "DENY"],
+    ["#42 git -C dir -c user.email override", "Bash", `git -C "${fwd}" -c user.email=x@y.z commit -m x`, "DENY"],
+    ["#42 git -C dir commit --author", "Bash", `git -C "${fwd}" commit --author="X <x@y.z>" -m x`, "DENY"],
+  ].forEach(([label, tool, command, want]) => check(label, tool, sh(command), want, noAuthor));
+  fs.writeFileSync(path.join(dir, E), "X=1\n");
+  g("add", "-f", E);
+  check("#42 git -C dir commit with staged env file", "Bash", sh(`git -C "${fwd}" commit -m x`), "DENY", noAuthor);
+  g("rm", "-q", "--cached", E);
+  fs.rmSync(noAuthor, { recursive: true, force: true });
   fs.rmSync(dir, { recursive: true, force: true });
 }
 
