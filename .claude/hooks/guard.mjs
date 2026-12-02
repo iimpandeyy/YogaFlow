@@ -40,7 +40,7 @@ const SECRET_PATTERNS = [
 ];
 
 const isEnvFile = (p) => {
-  const b = path.basename(String(p).replace(/["']/g, ""));
+  const b = path.basename(String(p).replace(/["'‘’“”]/g, "")); // ASCII + smart quotes (PowerShell)
   return /^\.env(\..+)?$/i.test(b) && b.toLowerCase() !== ".env.example";
 };
 

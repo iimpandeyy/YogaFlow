@@ -85,6 +85,8 @@ console.log("# env: harmless text/search/metadata (expect ALLOW)");
   ["#42 PS echo single-quoted env.local", "PowerShell", `echo '${E}.local'`],
   ["#42 grep inside env.example", "Bash", `grep -n SUPABASE ${E}.example`],
   ["#42 git add env.example", "Bash", `git add ${E}.example`],
+  ["#42 PS Get-Content smart-quoted env.example", "PowerShell", `Get-Content ‘${E}.example’`],
+  ["#42 PS Get-Content double-smart-quoted env.example", "PowerShell", `Get-Content “${E}.example”`],
   ["#42 grep pattern naming env.local", "Bash", `grep -n '${E}.local' README.md`],
   ["#42 commit -m single-quoted env.local", "Bash", `git commit -m 'ignore ${E}.local'`],
 ].forEach(([label, tool, command]) => check(label, tool, sh(command), "ALLOW"));
@@ -246,6 +248,11 @@ console.log("# env: real secret-file access (expect DENY)");
   ["#42 Bash echo, U+2028, Get-Content quoted env.local", "Bash", `echo "a" Get-Content "${E}.local"`],
   ["#42 PS echo, U+0085, Get-Content quoted env", "PowerShell", `echo "a"\u0085Get-Content "${E}"`],
   ["#42 PS echo with smart quotes (no mention; fail closed)", "PowerShell", `echo “note” '${E}.local'`],
+  // Formerly a KNOWN GAP: PowerShell accepts smart quotes as quotes, so they are stripped like ASCII quotes.
+  ["#42 PS Get-Content single-smart-quoted env.local", "PowerShell", `Get-Content ‘${E}.local’`],
+  ["#42 Bash Get-Content single-smart-quoted env.local", "Bash", `Get-Content ‘${E}.local’`],
+  ["#42 PS Get-Content double-smart-quoted env.local", "PowerShell", `Get-Content “${E}.local”`],
+  ["#42 Bash cat double-smart-quoted env", "Bash", `cat “${E}”`],
   ["#42 cat $(echo quoted env)", "Bash", `cat $(echo '${E}')`],
   ["#42 f=$(echo env); cat $f", "Bash", `f=$(echo '${E}'); cat $f`],
   ["#42 attached read <env", "Bash", `node app.js <${E}`],
@@ -293,7 +300,6 @@ console.log("# known limitations (pre-existing; informational, not counted)");
   ["KNOWN GAP", "adjacent quoted tokens form env name", "Bash", `cat '.en''v.local'`],
   ["KNOWN GAP", "trailing dot env name (Windows)", "PowerShell", `Get-Content ${E}.`],
   ["KNOWN GAP", "NTFS stream suffix ::$DATA", "PowerShell", `Get-Content '${E}::$DATA'`],
-  ["KNOWN GAP", "PS smart-quoted env path", "PowerShell", `Get-Content ‘${E}.local’`],
   ["KNOWN FP", "test -f existence check", "Bash", `test -f ${E} && echo present`],
   ["KNOWN FP", "echo names | tee list (writes names only)", "Bash", `echo ${E} | tee list.txt`],
   ["KNOWN FP", "#42 quoted echo chained with another command", "Bash", `echo '${E}' && npm run lint`],
