@@ -75,14 +75,6 @@ export function PracticeDetailLayout({
         className="grid items-center gap-8 motion-safe:animate-enter lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12"
       >
         <div className="min-w-0">
-          <PracticeImage
-            practice={practice}
-            sizes="(min-width: 1024px) 560px, (min-width: 768px) 720px, 100vw"
-            preload
-            variant="detail"
-          />
-        </div>
-        <div className="min-w-0">
           <div className="flex flex-wrap gap-2">
             <TypeLabel type={practice.type} />
             {practice.difficulty ? <DifficultyLabel difficulty={practice.difficulty} /> : null}
@@ -109,6 +101,15 @@ export function PracticeDetailLayout({
               {actions}
             </div>
           ) : null}
+        </div>
+        {/* After the text in reading order (the h1 comes first); shown on the left from lg. */}
+        <div className="w-full min-w-0 md:mx-auto md:max-w-xl lg:order-first lg:max-w-none">
+          <PracticeImage
+            practice={practice}
+            sizes="(min-width: 1024px) 560px, (min-width: 768px) 576px, 100vw"
+            preload
+            variant="detail"
+          />
         </div>
       </header>
 
