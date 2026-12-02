@@ -174,7 +174,7 @@ export default function HomePage() {
                 />
                 {/* One visible label for the whole collage of unreviewed illustrations (RC-11). */}
                 {index === 0 ? (
-                  <span className="absolute top-3 left-3 rounded-full shadow-sm">
+                  <span aria-hidden="true" className="absolute top-3 left-3 rounded-full shadow-sm">
                     <PlaceholderLabel />
                   </span>
                 ) : null}
