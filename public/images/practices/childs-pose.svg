@@ -1,8 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="Placeholder illustration for Child&#39;s Pose">
-  <title>Placeholder illustration for Child&#39;s Pose</title>
-  <rect width="640" height="480" fill="#E8F1EC"/>
-  <circle cx="320" cy="200" r="96" fill="none" stroke="#2F5D46" stroke-width="6" stroke-opacity="0.35"/>
-  <circle cx="320" cy="200" r="48" fill="#2F5D46" fill-opacity="0.15"/>
-  <text x="320" y="360" text-anchor="middle" font-family="system-ui, sans-serif" font-size="32" fill="#2F5D46">Child&#39;s Pose</text>
-  <text x="320" y="404" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#2F5D46">Placeholder image</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="b" x2="0" y2="1">
+<stop offset="0" stop-color="#E6EFE9"/>
+<stop offset=".75" stop-color="#F7F3EC"/>
+</linearGradient>
+<path id="l" d="M0 0C6-22 26-34 48-32C44-12 24 2 0 0Z"/>
+</defs>
+<rect width="640" height="480" fill="url(#b)"/>
+<circle cx="470" cy="120" r="74" fill="#C9785A" opacity=".1"/>
+<circle cx="470" cy="120" r="50" fill="#C9785A" opacity=".28"/>
+<path d="M0 312C110 270 210 282 318 306S528 284 640 298V480H0Z" fill="#2F5D46" opacity=".1"/>
+<path d="M0 352C140 326 260 336 360 344S540 330 640 340V480H0Z" fill="#2F5D46" opacity=".08"/>
+<rect y="388" width="640" height="92" fill="#F7F3EC" opacity=".7"/>
+<g fill="#2F5D46" opacity=".35">
+<use href="#l" transform="translate(58 404) rotate(-30)"/>
+<use href="#l" transform="translate(66 410) rotate(-80) scale(.8)"/>
+<use href="#l" transform="translate(582 404) rotate(210) scale(1 -1)"/>
+<use href="#l" transform="translate(574 410) rotate(260) scale(.8 -.8)"/>
+</g>
+<g fill="#2F5D46" opacity=".25">
+<circle cx="112" cy="96" r="5"/>
+<circle cx="140" cy="140" r="3"/>
+<circle cx="540" cy="236" r="4"/>
+<circle cx="96" cy="212" r="3"/>
+</g>
+<ellipse cx="320" cy="390" rx="220" ry="10" fill="#24443A" opacity=".08"/>
+<rect x="120" y="370" width="400" height="14" rx="7" fill="#C9785A"/>
+<path d="M300 354L428 358" fill="none" stroke="#2F5D46" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 322L300 348" fill="none" stroke="#2F5D46" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M396 314Q330 300 268 336" fill="none" stroke="#24443A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262 344L148 360" fill="none" stroke="#24443A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M268 352L156 364" fill="none" stroke="#2F5D46" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="224" cy="346" r="23" fill="#24443A"/>
 </svg>

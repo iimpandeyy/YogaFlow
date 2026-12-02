@@ -1,0 +1,38 @@
+# Practice Illustrations
+
+> **Status:** Placeholder until the owner reviews them (RC-11, OQ-02). Issue #40 (YF-20).
+
+## Provenance
+
+- The 12 files in `public/images/practices/*.svg` are **original SVG illustrations**, hand-authored
+  as SVG code by the YogaFlow AI agent for YogaFlow on **2026-12-02**.
+- No third-party sources: no stock art, icon sets, tracing, scraping, fonts, or external references.
+- The files contain no text, scripts, embedded images, or remote links. A unit test
+  (`tests/unit/practice-images.test.ts`) enforces this and the 6 KB size limit per file.
+- Because the imagery is AI-made, every practice keeps `is_placeholder = true` and the visible
+  Placeholder label until the owner reviews it.
+
+## Visual language
+
+One shared set: a soft gradient backdrop, gentle hills, a sun circle or glow, small leaves and dots,
+and a mat line. Figures are stylized, non-anatomical silhouettes (round head, thick rounded limbs).
+
+| Use | Colors |
+|---|---|
+| Figures | ink `#24443A`, highlight `#2F5D46` |
+| Yoga | sage `#2F5D46`, light sage `#E6EFE9`, sand `#F7F3EC`, terracotta `#C9785A` |
+| Breathwork | teal `#3E7C87`, light `#E3F0F1`, sand `#F7F3EC` |
+| Meditation | lavender `#6B5B95`, light `#ECE8F4`, sand `#F7F3EC` |
+
+The SVG root is `aria-hidden` with no title. The meaning comes from each practice's `image_alt`,
+which the app renders as the image's alt text.
+
+## Alt text (owner applies)
+
+- The source of truth is `image_alt` in `supabase/seed/practices.json`; `supabase/seed.sql` is
+  regenerated from it with `npm run seed:generate`.
+- `supabase/migrations/20261202000000_practice_image_alt.sql` updates `image_alt` for the 12
+  practices on a database that already has the seed. It is content-only and changes no schema.
+- **Only the project owner** applies it, after review, by pasting it into the Supabase SQL Editor
+  (test project first, then production), as described in [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
+  AI agents never apply it.
