@@ -27,10 +27,9 @@
 <ellipse cx="320" cy="390" rx="200" ry="10" fill="#24443A" opacity=".08"/>
 <rect x="140" y="370" width="360" height="14" rx="7" fill="#C9785A"/>
 <path d="M224 364L274 284" fill="none" stroke="#2F5D46" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M338 186L460 360" fill="none" stroke="#2F5D46" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M338 190L388 284L444 336L460 362" fill="none" stroke="#2F5D46" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M262 276L334 184" fill="none" stroke="#24443A" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M332 190L440 360" fill="none" stroke="#24443A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M440 364H474" fill="none" stroke="#24443A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M332 194L374 288L428 342L442 366" fill="none" stroke="#24443A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M258 280L204 364" fill="none" stroke="#24443A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M190 366H214" fill="none" stroke="#24443A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="258" cy="318" r="22" fill="#24443A"/>

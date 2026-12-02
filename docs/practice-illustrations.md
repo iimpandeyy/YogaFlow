@@ -4,13 +4,16 @@
 
 ## Provenance
 
-- The 12 files in `public/images/practices/*.svg` are **original SVG illustrations**, hand-authored
-  as SVG code by the YogaFlow AI agent for YogaFlow on **2026-12-02**.
+- The 12 files in `public/images/practices/*.svg` are **original SVG illustrations**, authored
+  directly as SVG code by the YogaFlow AI agent (no image generator, tracing, or source artwork)
+  for YogaFlow on **2026-12-02**.
 - No third-party sources: no stock art, icon sets, tracing, scraping, fonts, or external references.
 - The files contain no text, scripts, embedded images, or remote links. A unit test
   (`tests/unit/practice-images.test.ts`) enforces this and the 6 KB size limit per file.
 - Because the imagery is AI-made, every practice keeps `is_placeholder = true` and the visible
-  Placeholder label until the owner reviews it.
+  Placeholder label until the owner reviews it. `image_attribution` stays
+  "Placeholder graphic created for YogaFlow". The owner updates `image_attribution` and
+  `is_placeholder` after reviewing the images.
 
 ## Visual language
 

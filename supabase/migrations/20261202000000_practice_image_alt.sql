@@ -20,11 +20,11 @@ update public.practices
   where slug = 'childs-pose';
 
 update public.practices
-  set image_alt = 'Illustration of a person on hands and knees with a gently rounded back, moving through Cat-Cow'
+  set image_alt = 'Illustration of a person on hands and knees with a rounded back, moving through Cat-Cow'
   where slug = 'cat-cow';
 
 update public.practices
-  set image_alt = 'Illustration of a person in Downward-Facing Dog, hands and feet on the mat with hips lifted into an upside-down V'
+  set image_alt = 'Illustration of a person in Downward-Facing Dog, hips lifted in an upside-down V with knees bent and heels lifted'
   where slug = 'downward-facing-dog';
 
 update public.practices
@@ -40,7 +40,7 @@ update public.practices
   where slug = 'belly-breathing';
 
 update public.practices
-  set image_alt = 'Illustration of a rounded square path with arrows on all four sides circling a calm center, showing four equal parts of a breath'
+  set image_alt = 'Illustration of a rounded square with an arrow on each side around a calm center, one side for each equal part of a breath'
   where slug = 'box-breathing';
 
 update public.practices
@@ -52,7 +52,7 @@ update public.practices
   where slug = 'breath-awareness-meditation';
 
 update public.practices
-  set image_alt = 'Illustration of a person lying on their back while a gentle band of light moves slowly along the body'
+  set image_alt = 'Illustration of a person lying on their back while a soft band of light passes along the body'
   where slug = 'body-scan-meditation';
 
 update public.practices
