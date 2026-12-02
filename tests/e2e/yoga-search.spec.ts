@@ -37,7 +37,7 @@ test("search, filters, chips, no-results recovery, and Clear all work together",
   await page.getByRole("combobox", { name: "Difficulty" }).selectOption("Beginner");
   await expect(cards(page)).toHaveCount(0);
   await expect(
-    page.getByRole("heading", { name: "No Yoga practices match your search" }),
+    page.getByRole("heading", { name: "No Yoga practices match your search and filters" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Clear search and filters" }).click();
   await expect(cards(page)).toHaveCount(total);
@@ -48,7 +48,7 @@ test("search, filters, chips, no-results recovery, and Clear all work together",
   const hipsCount = await cards(page).count();
   expect(hipsCount).toBeGreaterThan(0);
   expect(hipsCount).toBeLessThan(total);
-  await page.getByRole("button", { name: "Remove body focus filter Hips" }).click();
+  await page.getByRole("button", { name: "Remove Body focus: Hips" }).click();
   await expect(cards(page)).toHaveCount(total);
 
   // Summary keyword search, then Clear all.

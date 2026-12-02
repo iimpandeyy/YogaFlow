@@ -23,36 +23,40 @@ type YogaBrowserProps = {
   selectHint?: string;
 };
 
-const controlClass = `block w-full min-w-0 rounded-md border border-slate-500 bg-white px-3 py-2 text-base text-slate-900 ${focusRing}`;
+const controlClass = `block w-full min-w-0 rounded-md border border-slate-500 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-600 ${focusRing}`;
 const buttonClass = `inline-flex items-center gap-1.5 rounded-md border border-slate-500 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-slate-100 ${focusRing}`;
 
-type ActiveFilter = { key: keyof YogaFilters; label: string; removeLabel: string };
+/**
+ * A chip's accessible name is "Remove " + its visible label, so the visible text is contained
+ * unbroken in the name (WCAG 2.5.3 Label in Name).
+ */
+type ActiveFilter = { key: keyof YogaFilters; label: string };
 
 function activeFilterList(filters: YogaFilters): ActiveFilter[] {
   const list: ActiveFilter[] = [];
   if (searchTerms(filters.query).length > 0) {
-    const query = filters.query.trim();
-    list.push({
-      key: "query",
-      label: `Search: “${query}”`,
-      removeLabel: `Remove search “${query}”`,
-    });
+    list.push({ key: "query", label: `Search: “${filters.query.trim()}”` });
   }
   if (filters.difficulty) {
-    list.push({
-      key: "difficulty",
-      label: `Difficulty: ${filters.difficulty}`,
-      removeLabel: `Remove difficulty filter ${filters.difficulty}`,
-    });
+    list.push({ key: "difficulty", label: `Difficulty: ${filters.difficulty}` });
   }
   if (filters.bodyFocus) {
-    list.push({
-      key: "bodyFocus",
-      label: `Body focus: ${filters.bodyFocus}`,
-      removeLabel: `Remove body focus filter ${filters.bodyFocus}`,
-    });
+    list.push({ key: "bodyFocus", label: `Body focus: ${filters.bodyFocus}` });
   }
   return list;
+}
+
+/** No-results copy that matches what is active: a search, filters, or both. */
+function noResultsCopy(filters: YogaFilters, total: number) {
+  const hasQuery = searchTerms(filters.query).length > 0;
+  const hasFilter = filters.difficulty !== null || filters.bodyFocus !== null;
+  const what = hasQuery && hasFilter ? "search and filters" : hasQuery ? "search" : "filters";
+  const tryAgain = hasQuery ? "Try a different word" : "Try a different filter";
+  const all = total === 1 ? "the 1 practice" : `all ${total} practices`;
+  return {
+    title: `No Yoga practices match your ${what}`,
+    message: `${tryAgain}, or clear your search and filters to see ${all}.`,
+  };
 }
 
 /**
@@ -84,6 +88,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
   const shown = filterPractices(practices, filters);
   const active = activeFilterList(filters);
   const filtered = hasActiveFilters(filters);
+  const noResults = noResultsCopy(filters, practices.length);
 
   function update(change: Partial<YogaFilters>) {
     setFilters((current) => ({ ...current, ...change }));
@@ -191,7 +196,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
                 <button
                   type="button"
                   onClick={() => clearOne(item.key)}
-                  aria-label={item.removeLabel}
+                  aria-label={`Remove ${item.label}`}
                   className={`inline-flex max-w-full items-center gap-2 rounded-full border border-teal-800 bg-white py-1 pr-2 pl-3 text-sm font-medium text-teal-950 hover:bg-teal-50 ${focusRing}`}
                 >
                   <span className="min-w-0 break-words">{item.label}</span>
@@ -225,13 +230,8 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
             data-state="no-results"
             className="rounded-lg border border-dashed border-slate-400 px-4 py-8 text-center sm:px-6"
           >
-            <h2 className="text-lg font-semibold break-words text-slate-900">
-              No Yoga practices match your search
-            </h2>
-            <p className="mt-2 break-words text-slate-700">
-              Try a different word, or clear your search and filters to see all{" "}
-              {resultCountLabel(practices.length, practices.length)}.
-            </p>
+            <h2 className="text-lg font-semibold break-words text-slate-900">{noResults.title}</h2>
+            <p className="mt-2 break-words text-slate-700">{noResults.message}</p>
             <button type="button" onClick={clearAll} className={`mt-4 ${buttonClass} text-base`}>
               Clear search and filters
             </button>
