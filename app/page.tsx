@@ -109,8 +109,12 @@ function PracticeAreaCard({ area }: { area: PracticeArea }) {
             sizes="(min-width: 1024px) 360px, (min-width: 640px) 33vw, 100vw"
             className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
           />
-          {/* The illustrations are AI-made and not yet reviewed (RC-11). */}
-          <span className="absolute top-3 left-3 rounded-full shadow-sm">
+          {/*
+            The illustrations are AI-made and not yet reviewed (RC-11), so the label stays visible.
+            The image itself is decorative (alt=""), so its label is hidden from assistive tech to
+            keep the link's accessible name to the category and its description.
+          */}
+          <span aria-hidden="true" className="absolute top-3 left-3 rounded-full shadow-sm">
             <PlaceholderLabel />
           </span>
         </div>
