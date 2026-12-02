@@ -1,1 +1,93 @@
 @import "tailwindcss";
+
+/*
+ * YogaFlow design tokens (Issue #41). System font stacks only (owner decision 7): no web fonts.
+ * The palette matches the practice illustrations (docs/practice-illustrations.md).
+ * Text-safe shades are the 700+ steps; clay-500 is decorative only.
+ */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  --color-ink: #1f2a26;
+  --color-muted: #4a5751;
+  /* Form-control and dashed-outline boundaries (>= 3:1 on white, WCAG 1.4.11). */
+  --color-field: #7c8983;
+
+  --color-sage-50: #f3f7f4;
+  --color-sage-100: #e6efe9;
+  --color-sage-200: #ccddd2;
+  --color-sage-600: #3b7058;
+  --color-sage-700: #2f5d46;
+  --color-sage-800: #24443a;
+  --color-sage-900: #1a332b;
+
+  --color-sand-50: #fbf9f5;
+  --color-sand-100: #f7f3ec;
+  --color-sand-200: #efe6d8;
+
+  --color-clay-500: #c9785a;
+  --color-clay-700: #9a4f33;
+
+  --color-breath-50: #eef6f7;
+  --color-breath-100: #e3f0f1;
+  --color-breath-200: #c9e1e4;
+  --color-breath-700: #2f6670;
+
+  --color-calm-50: #f4f2f9;
+  --color-calm-100: #ece8f4;
+  --color-calm-200: #d9d2ea;
+  --color-calm-700: #5a4a85;
+
+  --shadow-card: 0 1px 2px rgb(31 42 38 / 0.05), 0 2px 8px -2px rgb(31 42 38 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(31 42 38 / 0.05), 0 14px 28px -10px rgb(31 42 38 / 0.18);
+
+  --animate-enter: enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/*
+ * Reduced motion (WCAG 2.3.3; Issue #41): every animation, transition, and transform-based hover
+ * is switched off. Components also gate hover movement and entrances behind `motion-safe:`;
+ * this is the backstop.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    animation-name: none !important;
+    transition-duration: 0s !important;
+    transition-property: none !important;
+    scroll-behavior: auto !important;
+  }
+}

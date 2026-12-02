@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { focusRing } from "./focus-ring";
+import { LogoMark } from "./icons";
 import { NAV_ITEMS, isActivePath } from "./nav-items";
 
 export function SiteHeader() {
@@ -32,18 +33,19 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-sand-200 bg-sand-50/90 backdrop-blur-md supports-[backdrop-filter]:bg-sand-50/75">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className={`rounded text-xl font-semibold tracking-tight text-slate-900 ${focusRing}`}
+          className={`inline-flex items-center gap-2.5 rounded-lg font-serif text-2xl font-semibold tracking-tight text-ink ${focusRing}`}
         >
+          <LogoMark className="h-9 w-9" />
           YogaFlow
         </Link>
         <button
           ref={toggleRef}
           type="button"
-          className={`inline-flex items-center gap-2 rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-900 hover:bg-slate-100 md:hidden ${focusRing}`}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-field bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition-colors duration-150 hover:bg-sage-50 md:hidden ${focusRing}`}
           aria-expanded={menuOpen}
           aria-controls={navId}
           onClick={() => setMenuOpen((open) => !open)}
@@ -64,9 +66,9 @@ export function SiteHeader() {
         <nav
           id={navId}
           aria-label="Primary"
-          className={`${menuOpen ? "block" : "hidden"} w-full md:block md:w-auto`}
+          className={`${menuOpen ? "block" : "hidden"} w-full md:block md:w-auto ${menuOpen ? "motion-safe:animate-enter" : ""}`}
         >
-          <ul className="flex flex-col gap-1 pt-3 md:flex-row md:pt-0">
+          <ul className="mt-3 mb-1 flex flex-col gap-1 rounded-2xl border border-sand-200 bg-white p-2 shadow-lift md:m-0 md:flex-row md:items-center md:gap-1 md:rounded-full md:border-sand-200 md:bg-white/70 md:p-1 md:shadow-none">
             {NAV_ITEMS.map((item) => {
               const active = isActivePath(pathname, item.href);
               return (
@@ -75,10 +77,10 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setMenuOpen(false)}
-                    className={`block rounded-md px-3 py-2 text-base hover:bg-slate-100 hover:text-slate-950 md:text-sm ${focusRing} ${
+                    className={`block rounded-xl px-4 py-3 text-base transition-colors duration-150 md:rounded-full md:px-3.5 md:py-1.5 md:text-sm lg:px-4 ${focusRing} ${
                       active
-                        ? "font-semibold text-slate-950 underline decoration-2 underline-offset-8"
-                        : "font-normal text-slate-800"
+                        ? "bg-sage-700 font-semibold text-white underline decoration-white/70 decoration-2 underline-offset-4 shadow-sm"
+                        : "font-medium text-ink hover:bg-sage-100 hover:text-sage-900"
                     }`}
                   >
                     {item.label}
