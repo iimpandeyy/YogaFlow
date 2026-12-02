@@ -26,12 +26,14 @@ automated tests.
    and paste it into the editor.
 3. Read it, then click **Run**. It should finish with "Success. No rows returned".
 
-## 3. Run the seed (loads the 12 practices)
+## 3. Run the seed (loads the 36 practices)
 
 1. Open a **new** query in the SQL Editor.
 2. Copy all of `supabase/seed.sql` and paste it in. Click **Run**.
 3. Optional check in the editor: `select type, count(*) from public.practices group by type;`
-   should show Yoga 6, Breathwork 3, Meditation 3.
+   should show Yoga 30, Breathwork 3, Meditation 3 (owner decision 2026-12-03 amends the original
+   Plan D4 library of 6 Yoga, 3 Breathwork, 3 Meditation; #50). Issue #51 raises Breathwork to 8
+   (41 practices).
 
 The seed is safe to run again: it updates existing rows by slug. Every seed practice is AI-written draft
 content with `is_placeholder = true`. It must be human-reviewed before the course release.
@@ -47,6 +49,12 @@ are applied the same way: paste the file into a new SQL Editor query and click *
 first, then production. Re-running the current `supabase/seed.sql` gives the same result. A fresh setup
 that runs the current `seed.sql` already includes these changes. Check with
 `select slug, image_alt from public.practices order by slug;`. Only the project owner applies them.
+
+The Yoga Library expansion (owner decision 2026-12-03) adds another content-only migration,
+`supabase/migrations/20261203000000_yoga_library_expansion.sql` (#50). It inserts the 24 new Yoga
+practices (upsert by slug) and changes no schema, policy, or privilege. After it is applied,
+`select type, count(*) from public.practices group by type;` shows Yoga 30, Breathwork 3,
+Meditation 3, and `npm run verify:supabase` passes.
 
 ## 4. Find the two values
 

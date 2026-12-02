@@ -59,7 +59,9 @@ Rules for the model:
 - The type system and the database schema both enforce the approved vocabularies.
 - No practice may be forced into an inaccurate category.
 - Vocabularies change only through a documented human decision (Plan §1.4).
-- The MVP seed is **6 Yoga, 3 Breathwork, 3 Meditation** practices (D4).
+- The curated library is **30 Yoga, 8 Breathwork, 3 Meditation** practices. Owner decision
+  2026-12-03 amends Plan D4 (originally 6 Yoga, 3 Breathwork, 3 Meditation); DD-02 still applies:
+  curated content with one consistent schema (#50, #51).
 
 ## 5. Key data and control flows
 

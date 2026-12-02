@@ -52,7 +52,7 @@ Yoga instructors and wellness coaches are stakeholders only. They have no in-app
 - Externally sourced instructions or images need permission, a license, or attribution (RC-11).
 - Do not scrape or copy third-party instructions or images (#8).
 - AI-written instructional text or imagery that a human has not reviewed, or that is unlicensed, must be **clearly marked as placeholder/draft** (`is_placeholder`) until a human reviews it (D4; OQ-02).
-- Keep the library small and curated, with a consistent schema and terminology (DD-02; RISK-03). The MVP seed is 6 Yoga, 3 Breathwork, and 3 Meditation practices.
+- Keep the library small and curated, with a consistent schema and terminology (DD-02; RISK-03). Owner decision 2026-12-03 amends Plan D4: the curated library is 30 Yoga, 8 Breathwork, and 3 Meditation practices (originally 6, 3, and 3). DD-02 still applies: curated content with a consistent schema.
 - Images are static repository assets. Supabase Storage is not used (Plan §1.4).
 
 ### Content governance (Plan §1.4)

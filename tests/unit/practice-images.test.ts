@@ -16,6 +16,23 @@ const rows: PracticeRow[] = readSeedRows();
 const MAX_BYTES = 6 * 1024;
 const ALT_MIGRATION = join(ROOT, "supabase", "migrations", "20261202000000_practice_image_alt.sql");
 
+// The 12 practices that existed when the alt-text migration (Issue #40) was written. Practices
+// added later carry their alt text in their own content migration.
+const ALT_MIGRATION_SLUGS = [
+  "mountain-pose",
+  "childs-pose",
+  "cat-cow",
+  "downward-facing-dog",
+  "warrior-ii",
+  "plank-pose",
+  "belly-breathing",
+  "box-breathing",
+  "extended-exhale-breathing",
+  "breath-awareness-meditation",
+  "body-scan-meditation",
+  "loving-kindness-meditation",
+];
+
 // Anything that could embed text, run code, or load a remote resource inside an SVG.
 const FORBIDDEN_SVG_CONTENT: [string, RegExp][] = [
   ["<script", /<script/i],
@@ -67,9 +84,11 @@ describe("practice image alt text", () => {
     },
   );
 
-  it("is applied by a content-only migration that matches the seed for every practice", () => {
+  it("is applied by a content-only migration that matches the seed for the 12 original practices", () => {
     const sql = readFileSync(ALT_MIGRATION, "utf8").replaceAll("\r\n", "\n");
-    for (const row of rows) {
+    const altRows = rows.filter((row) => ALT_MIGRATION_SLUGS.includes(row.slug));
+    expect(altRows).toHaveLength(ALT_MIGRATION_SLUGS.length);
+    for (const row of altRows) {
       expect(sql).toContain(
         `update public.practices\n  set image_alt = ${sqlText(row.image_alt)}\n  where slug = ${sqlText(row.slug)};`,
       );
@@ -79,7 +98,7 @@ describe("practice image alt text", () => {
       .filter((line) => line.trim() !== "" && !line.trim().startsWith("--"))
       .join("\n")
       .toLowerCase();
-    expect(statements.match(/update public\.practices/g)).toHaveLength(rows.length);
+    expect(statements.match(/update public\.practices/g)).toHaveLength(ALT_MIGRATION_SLUGS.length);
     expect(statements).not.toMatch(
       /\b(create|drop|alter|truncate|delete|insert|grant|revoke|policy)\b/,
     );
