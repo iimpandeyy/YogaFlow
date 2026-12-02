@@ -27,7 +27,7 @@ type PracticeLibraryProps = {
 export function PracticeLibrary({ type, result, basePath, selectHint }: PracticeLibraryProps) {
   if (!result.ok) {
     return (
-      <div className="rounded-lg border border-slate-400 px-4 py-8 sm:px-6">
+      <div className="rounded-2xl border border-sand-200 bg-white px-5 py-8 shadow-card sm:px-8">
         <FailureState
           headingLevel={2}
           title={`${type} practices could not be loaded`}
@@ -50,7 +50,7 @@ export function PracticeLibrary({ type, result, basePath, selectHint }: Practice
 
   return (
     <>
-      {selectHint ? <p className="mb-4 text-slate-700">{selectHint}</p> : null}
+      {selectHint ? <p className="mb-5 text-muted">{selectHint}</p> : null}
       <PracticeGrid practices={result.data} basePath={basePath} />
     </>
   );
@@ -68,7 +68,7 @@ export function PracticeGrid({
   basePath: string;
 }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7 motion-safe:animate-enter">
       {practices.map((practice) => (
         <li key={practice.slug} className="min-w-0">
           <PracticeCard

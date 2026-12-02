@@ -18,15 +18,18 @@ type FailureStateProps = {
 export function FailureState({ title, message, action, headingLevel = 1 }: FailureStateProps) {
   const Heading = `h${headingLevel}` as const;
   return (
-    <div data-state="failure">
+    <div data-state="failure" className="motion-safe:animate-enter">
       <Heading
-        className={`font-semibold tracking-tight break-words text-slate-900 ${
-          headingLevel === 1 ? "text-3xl sm:text-4xl" : "text-lg"
+        className={`font-serif font-semibold tracking-tight break-words text-ink ${
+          headingLevel === 1 ? "text-4xl sm:text-5xl" : "text-2xl"
         }`}
       >
         {title}
       </Heading>
-      <p role="alert" className="mt-4 text-base break-words text-slate-700 sm:text-lg">
+      <p
+        role="alert"
+        className="mt-4 max-w-prose text-base leading-relaxed break-words text-muted sm:text-lg"
+      >
         {message}
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
@@ -34,7 +37,7 @@ export function FailureState({ title, message, action, headingLevel = 1 }: Failu
         {action ? (
           <Link
             href={action.href}
-            className={`rounded-md border border-slate-400 px-4 py-2 font-medium text-slate-900 hover:bg-slate-100 ${focusRing}`}
+            className={`inline-flex min-h-11 items-center rounded-full border border-sage-200 bg-white px-5 py-2.5 font-semibold text-sage-800 shadow-sm transition-colors duration-150 hover:border-sage-700 hover:bg-sage-50 ${focusRing}`}
           >
             {action.label}
           </Link>

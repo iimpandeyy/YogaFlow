@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { focusRing } from "@/components/layout/focus-ring";
+import { ArrowLeftIcon } from "@/components/layout/icons";
 import { SAFETY_STOP_NOTICE } from "@/components/layout/wellness-copy";
 import { FailureState } from "@/components/states/failure-state";
 import { LoadingState } from "@/components/states/loading-state";
@@ -66,9 +67,9 @@ function BackToLibraryLink({ type }: { type: PracticeType }) {
   return (
     <Link
       href={PRACTICE_LIBRARIES[type].href}
-      className={`inline-flex items-center gap-1 rounded-md font-medium text-teal-900 underline underline-offset-4 hover:text-teal-950 ${focusRing}`}
+      className={`inline-flex min-h-10 items-center gap-2 rounded-full border border-sand-200 bg-white px-4 py-2 text-sm font-semibold text-sage-800 shadow-sm transition-colors duration-150 hover:border-sage-700 hover:bg-sage-50 ${focusRing}`}
     >
-      <span aria-hidden="true">&larr;</span>
+      <ArrowLeftIcon className="h-4 w-4" />
       {libraryLinkLabel(type)}
     </Link>
   );
@@ -101,7 +102,7 @@ export async function renderPracticeDetailsPage(
 
   return (
     <>
-      <div className="mx-auto max-w-3xl min-w-0 px-4 pt-6 sm:px-6">
+      <div className="mx-auto max-w-6xl min-w-0 px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
         <BackToLibraryLink type={type} />
       </div>
       {/* actions: Favorites (#16) and Routine (#17), inside PracticeActions. */}
@@ -117,14 +118,16 @@ export async function renderPracticeDetailsPage(
 /** Not-found body for a practice type's detail routes, with a path back to its library. */
 export function PracticeNotFound({ type }: { type: PracticeType }) {
   return (
-    <div data-state="not-found" className="mx-auto max-w-3xl min-w-0 px-4 py-10 sm:px-6 sm:py-14">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Practice not found</h1>
-      <p className="mt-4 text-base text-slate-700 sm:text-lg">
+    <div data-state="not-found" className="mx-auto max-w-3xl min-w-0 px-4 py-16 sm:px-6 sm:py-24">
+      <h1 className="font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+        Practice not found
+      </h1>
+      <p className="mt-4 text-lg leading-relaxed text-muted">
         We couldn&rsquo;t find this {PRACTICE_LIBRARIES[type].label} practice.
       </p>
       <Link
         href={PRACTICE_LIBRARIES[type].href}
-        className={`mt-6 inline-block rounded-md bg-teal-800 px-4 py-2 font-medium text-white hover:bg-teal-900 ${focusRing}`}
+        className={`mt-8 inline-flex min-h-11 items-center rounded-full bg-sage-700 px-5 py-2.5 font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-sage-800 ${focusRing}`}
       >
         {libraryLinkLabel(type)}
       </Link>
@@ -135,8 +138,8 @@ export function PracticeNotFound({ type }: { type: PracticeType }) {
 /** Loading body for the detail routes (RC-09). */
 export function PracticeDetailsLoading() {
   return (
-    <div className="mx-auto max-w-3xl min-w-0 px-4 py-10 sm:px-6 sm:py-14">
-      <LoadingState label="Loading practice" placeholderCount={1} />
+    <div className="mx-auto max-w-6xl min-w-0 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <LoadingState label="Loading practice" variant="detail" />
     </div>
   );
 }

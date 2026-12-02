@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { focusRing } from "@/components/layout/focus-ring";
+import { RoutineIcon, TrashIcon } from "@/components/layout/icons";
+import { TYPE_ICON, typeTheme } from "@/components/practice/type-theme";
 import { PracticeCard } from "@/components/practice/practice-card";
 import { practiceDetailsHref } from "@/components/practice/practice-href";
 import { EmptyState } from "@/components/states/empty-state";
 import { FailureState } from "@/components/states/failure-state";
 import { LoadingState } from "@/components/states/loading-state";
-import type { Practice } from "@/lib/content";
+import { PRACTICE_TYPES, type Practice } from "@/lib/content";
 import { resolveSavedPractices, useSavedPractices } from "@/lib/saved";
 
 /**
@@ -26,6 +28,48 @@ const DISCOVERY_LINKS = [
 /** Visible item count, for example "1 practice" or "3 practices". */
 export function routineCountLabel(count: number): string {
   return `${count} ${count === 1 ? "practice" : "practices"}`;
+}
+
+/** Per-type breakdown in the approved type order, for example "2 Yoga · 1 Breathwork". */
+export function routineBreakdown(items: readonly Pick<Practice, "type">[]) {
+  return PRACTICE_TYPES.map((type) => ({
+    type,
+    count: items.filter((item) => item.type === type).length,
+  })).filter((entry) => entry.count > 0);
+}
+
+/**
+ * Summary card above the Routine list: the visible count (`data-routine-count`) and how many
+ * practices of each type it holds. Each type is named in text; the icons are decorative.
+ */
+function RoutineSummary({ items }: { items: readonly Practice[] }) {
+  const breakdown = routineBreakdown(items);
+  return (
+    <div className="flex flex-col gap-4 rounded-2xl border border-sand-200 bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div className="flex items-center gap-4">
+        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sand-100 text-clay-700 ring-1 ring-sand-200">
+          <RoutineIcon className="h-6 w-6" />
+        </span>
+        <p data-routine-count className="font-serif text-2xl font-semibold text-ink">
+          {routineCountLabel(items.length)}
+        </p>
+      </div>
+      <ul role="list" className="flex flex-wrap gap-2">
+        {breakdown.map(({ type, count }) => {
+          const Icon = TYPE_ICON[type];
+          return (
+            <li
+              key={type}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-semibold ${typeTheme(type).badge}`}
+            >
+              <Icon className="h-4 w-4" />
+              {`${count} ${type}`}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }
 
 type PendingFocus = { kind: "item"; slug: string } | { kind: "empty" } | null;
@@ -90,20 +134,26 @@ export function RoutineView({ content }: { content: RoutineContent }) {
         message="Add practices from their details pages to collect them here, in the order you add them. Your Routine is kept in this browser only."
         action={DISCOVERY_LINKS}
         headingRef={emptyHeading}
+        icon={<RoutineIcon className="h-7 w-7 text-clay-700" />}
       />
     );
   } else {
     body = (
       <>
-        <p data-routine-count className="font-medium text-slate-800">
-          {routineCountLabel(items.length)}
-        </p>
+        <RoutineSummary items={items} />
         <ol
           aria-label="Practices in your Routine"
-          className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7 motion-safe:animate-enter"
         >
-          {items.map((practice) => (
+          {items.map((practice, index) => (
             <li key={practice.slug} className="flex min-w-0 flex-col gap-3">
+              {/* Visual position only; the ordered list already conveys the order. */}
+              <div aria-hidden="true" className="flex items-center gap-3">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-sage-700 font-serif text-base font-semibold text-white">
+                  {index + 1}
+                </span>
+                <span className="h-px flex-1 bg-sand-200" />
+              </div>
               <PracticeCard
                 practice={practice}
                 href={practiceDetailsHref(practice)}
@@ -116,8 +166,9 @@ export function RoutineView({ content }: { content: RoutineContent }) {
                   else removeButtons.current.delete(practice.slug);
                 }}
                 onClick={() => remove(practice)}
-                className={`self-start rounded-md border border-slate-400 bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-100 ${focusRing}`}
+                className={`inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-field bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition-colors duration-150 hover:border-clay-700 hover:bg-sand-100 hover:text-clay-700 ${focusRing}`}
               >
+                <TrashIcon className="h-4 w-4" />
                 Remove <span className="sr-only">{`${practice.title} from Routine`}</span>
               </button>
             </li>
@@ -128,7 +179,7 @@ export function RoutineView({ content }: { content: RoutineContent }) {
   }
 
   return (
-    <div data-routine-view className="mt-6">
+    <div data-routine-view>
       {/* Always mounted so removals and the new count are announced (RC-06). */}
       <p role="status" className="sr-only">
         {announcement}

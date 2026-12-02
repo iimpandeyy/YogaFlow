@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import { BreathworkIcon } from "@/components/layout/icons";
+import { PageHeader, pageContainer } from "@/components/layout/page-header";
 import { PracticeLibrary } from "@/components/practice/practice-library";
+import { TYPE_TONE } from "@/components/practice/type-theme";
 import { listPractices } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -14,12 +17,14 @@ export default async function BreathworkPage() {
   const result = await listPractices("Breathwork");
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Breathwork</h1>
-      <p className="mt-4 max-w-2xl text-base text-slate-700 sm:text-lg">
-        Explore beginner-friendly breathing exercises.
-      </p>
-      <div className="mt-8">
+    <div>
+      <PageHeader
+        title="Breathwork"
+        intro="Explore beginner-friendly breathing exercises."
+        tone={TYPE_TONE.Breathwork}
+        icon={<BreathworkIcon className="h-6 w-6 sm:h-7 sm:w-7" />}
+      />
+      <div className={`${pageContainer} py-8 sm:py-12`}>
         <PracticeLibrary
           type="Breathwork"
           result={result}
