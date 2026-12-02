@@ -147,7 +147,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="grid grid-cols-6 grid-rows-2 gap-3 sm:gap-4 motion-safe:animate-enter">
+          <div className="grid w-full max-w-xl grid-cols-6 grid-rows-2 gap-3 sm:gap-4 motion-safe:animate-enter lg:max-w-none">
             {HERO_IMAGES.map((image) => (
               <div
                 key={image.src}
