@@ -142,6 +142,7 @@ export function RoutineView({ content }: { content: RoutineContent }) {
       <>
         <RoutineSummary items={items} />
         <ol
+          role="list"
           aria-label="Practices in your Routine"
           className="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7 motion-safe:animate-enter"
         >

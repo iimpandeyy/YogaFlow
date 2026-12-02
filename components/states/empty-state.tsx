@@ -80,7 +80,7 @@ export function EmptyState({
         </Link>
       ) : null}
       {links.length > 1 ? (
-        <ul className="mt-7 flex flex-wrap justify-center gap-3">
+        <ul role="list" className="mt-7 flex flex-wrap justify-center gap-3">
           {links.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className={linkClass}>

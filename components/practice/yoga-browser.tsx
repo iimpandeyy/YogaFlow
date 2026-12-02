@@ -190,7 +190,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
 
       {active.length > 0 ? (
         <div className="mt-3">
-          <ul aria-label="Active search and filters" className="flex flex-wrap gap-2">
+          <ul role="list" aria-label="Active search and filters" className="flex flex-wrap gap-2">
             {active.map((item) => (
               <li key={item.key} className="min-w-0">
                 <button

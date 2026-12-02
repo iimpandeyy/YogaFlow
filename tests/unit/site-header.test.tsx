@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SiteHeader } from "@/components/layout/site-header";
 import { NAV_ITEMS, isActivePath } from "@/components/layout/nav-items";
@@ -110,6 +110,32 @@ describe("SiteHeader primary navigation", () => {
     fireEvent.click(toggle);
     fireEvent.click(within(primaryNav()).getByRole("link", { name: "Home" }));
     expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("closes the menu when keyboard focus moves outside the menu and the toggle (#19)", () => {
+    render(
+      <>
+        <SiteHeader />
+        <a href="#after">After the header</a>
+      </>,
+    );
+    const toggle = screen.getByRole("button", { name: "Menu" });
+    fireEvent.click(toggle);
+    // Focus inside the menu, or back on the toggle, keeps it open.
+    within(primaryNav()).getByRole("link", { name: "Routine" }).focus();
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    toggle.focus();
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    // Focus leaving both closes it without moving focus.
+    const after = screen.getByRole("link", { name: "After the header" });
+    act(() => after.focus());
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(after).toHaveFocus();
+  });
+
+  it("marks the styled nav list as a list for assistive technology (#19)", () => {
+    render(<SiteHeader />);
+    expect(within(primaryNav()).getByRole("list")).toHaveAttribute("role", "list");
   });
 
   it("gives nav links a visible focus style", () => {

@@ -68,7 +68,10 @@ export function PracticeGrid({
   basePath: string;
 }) {
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7 motion-safe:animate-enter">
+    <ul
+      role="list"
+      className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7 motion-safe:animate-enter"
+    >
       {practices.map((practice) => (
         <li key={practice.slug} className="min-w-0">
           <PracticeCard
