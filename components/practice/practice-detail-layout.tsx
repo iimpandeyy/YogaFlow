@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { WELLNESS_DISCLAIMER } from "@/components/layout/wellness-copy";
 import type { Practice } from "@/lib/content";
 import { PracticeImage } from "./practice-image";
-import { DifficultyLabel, PlaceholderLabel, TypeLabel } from "./practice-labels";
+import { BodyFocusList, DifficultyLabel, PlaceholderLabel, TypeLabel } from "./practice-labels";
 
 /**
  * Decorative "info" mark beside the Safety & Caution heading. The heading text carries the
@@ -19,7 +19,7 @@ function SafetyIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-6 w-6 shrink-0 text-amber-800"
+      className="h-5 w-5 shrink-0"
     >
       <circle cx="12" cy="12" r="10" />
       <line x1="12" y1="11" x2="12" y2="16" />
@@ -68,116 +68,154 @@ export function PracticeDetailLayout({
   return (
     <article
       aria-labelledby="practice-title"
-      className="mx-auto max-w-3xl min-w-0 px-4 py-10 sm:px-6 sm:py-14"
+      className="mx-auto max-w-6xl min-w-0 px-4 pt-6 pb-4 sm:px-6 sm:pt-8 lg:px-8"
     >
-      <header data-section="header">
-        <h1
-          id="practice-title"
-          className="text-3xl font-semibold tracking-tight break-words sm:text-4xl"
-        >
-          {practice.title}
-        </h1>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <TypeLabel type={practice.type} />
-          {practice.difficulty ? <DifficultyLabel difficulty={practice.difficulty} /> : null}
+      <header
+        data-section="header"
+        className="grid items-center gap-8 motion-safe:animate-enter lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12"
+      >
+        <div className="min-w-0">
+          <PracticeImage
+            practice={practice}
+            sizes="(min-width: 1024px) 560px, (min-width: 768px) 720px, 100vw"
+            preload
+            variant="detail"
+          />
         </div>
-        {practice.bodyFocus.length > 0 ? (
-          <p className="mt-3 text-slate-700">
-            <span className="font-medium text-slate-800">Body focus:</span>{" "}
-            {practice.bodyFocus.join(", ")}
-          </p>
-        ) : null}
-        <p className="mt-3 text-base break-words text-slate-700 sm:text-lg">{practice.summary}</p>
-        <div className="mt-6">
-          <PracticeImage practice={practice} sizes="(min-width: 768px) 720px, 100vw" preload />
-        </div>
-        {actions ? (
-          <div data-slot="practice-actions" className="mt-6 flex flex-wrap gap-3">
-            {actions}
+        <div className="min-w-0">
+          <div className="flex flex-wrap gap-2">
+            <TypeLabel type={practice.type} />
+            {practice.difficulty ? <DifficultyLabel difficulty={practice.difficulty} /> : null}
           </div>
-        ) : null}
-      </header>
-
-      {hasCautionSection ? (
-        <section
-          data-section="safety-caution"
-          aria-labelledby="practice-caution"
-          className="mt-10 rounded-lg border-2 border-l-8 border-amber-700 bg-amber-50 p-4 text-slate-900 sm:p-6"
-        >
-          <h2 id="practice-caution" className="flex items-center gap-2 text-xl font-semibold">
-            <SafetyIcon />
-            Safety &amp; Caution
-          </h2>
-          {safetyNotice !== undefined ? (
-            <div data-slot="safety-notice" className="mt-3 font-medium break-words">
-              {safetyNotice}
+          <h1
+            id="practice-title"
+            className="mt-4 font-serif text-4xl font-semibold tracking-tight break-words text-ink sm:text-5xl"
+          >
+            {practice.title}
+          </h1>
+          <p className="mt-4 max-w-prose text-lg leading-relaxed break-words text-muted">
+            {practice.summary}
+          </p>
+          {practice.bodyFocus.length > 0 ? (
+            <div className="mt-5">
+              <BodyFocusList values={practice.bodyFocus} size="md" />
             </div>
           ) : null}
-          {practice.caution !== null ? (
-            <p data-slot="practice-caution" className="mt-3 break-words text-slate-800">
-              {practice.caution}
-            </p>
+          {actions ? (
+            <div
+              data-slot="practice-actions"
+              className="mt-7 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-3"
+            >
+              {actions}
+            </div>
           ) : null}
-          <p
-            data-slot="detail-wellness-disclaimer"
-            className="mt-4 text-sm break-words text-slate-800"
+        </div>
+      </header>
+
+      <div className="mx-auto mt-12 max-w-3xl min-w-0 sm:mt-16">
+        {hasCautionSection ? (
+          <section
+            data-section="safety-caution"
+            aria-labelledby="practice-caution"
+            className="rounded-2xl border-2 border-l-[6px] border-amber-200 border-l-amber-700 bg-amber-50 p-5 text-ink shadow-card sm:p-7"
           >
-            {WELLNESS_DISCLAIMER}
-          </p>
-        </section>
-      ) : null}
-
-      <section
-        data-section="instructions"
-        aria-labelledby="practice-instructions"
-        className="mt-10"
-      >
-        <h2 id="practice-instructions" className="text-xl font-semibold">
-          Instructions
-        </h2>
-        <ol className="mt-3 list-decimal space-y-2 pl-6 text-slate-800">
-          {practice.instructions.map((step, index) => (
-            <li key={index} className="break-words">
-              {step}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section data-section="benefits" aria-labelledby="practice-benefits" className="mt-10">
-        <h2 id="practice-benefits" className="text-xl font-semibold">
-          Benefits
-        </h2>
-        <p className="mt-3 break-words text-slate-800">{practice.benefits}</p>
-      </section>
-
-      {hasAttributionSection ? (
-        <section
-          data-section="attribution"
-          aria-labelledby="practice-attribution"
-          className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-700"
-        >
-          <h2 id="practice-attribution" className="text-base font-semibold text-slate-900">
-            Source &amp; attribution
-          </h2>
-          {attribution.isPlaceholder ? (
-            <p className="mt-2 flex flex-wrap items-center gap-2">
-              <PlaceholderLabel />
-              <span>This practice&apos;s text or image has not yet been reviewed.</span>
+            <h2
+              id="practice-caution"
+              className="flex items-center gap-3 font-serif text-2xl font-semibold text-ink"
+            >
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-amber-800 ring-1 ring-amber-200">
+                <SafetyIcon />
+              </span>
+              Safety &amp; Caution
+            </h2>
+            {safetyNotice !== undefined ? (
+              <div
+                data-slot="safety-notice"
+                className="mt-4 text-lg leading-relaxed font-semibold break-words"
+              >
+                {safetyNotice}
+              </div>
+            ) : null}
+            {practice.caution !== null ? (
+              <p data-slot="practice-caution" className="mt-3 leading-relaxed break-words text-ink">
+                {practice.caution}
+              </p>
+            ) : null}
+            <p
+              data-slot="detail-wellness-disclaimer"
+              className="mt-5 border-t border-amber-200 pt-4 text-sm leading-relaxed break-words text-ink"
+            >
+              {WELLNESS_DISCLAIMER}
             </p>
-          ) : null}
-          {credits.length > 0 ? (
-            <dl className="mt-2 space-y-1">
-              {credits.map((item) => (
-                <div key={item.label} className="flex flex-wrap gap-x-1">
-                  <dt className="font-medium text-slate-800">{item.label}:</dt>{" "}
-                  <dd className="min-w-0 break-words">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
+          </section>
+        ) : null}
+
+        <section
+          data-section="instructions"
+          aria-labelledby="practice-instructions"
+          className={hasCautionSection ? "mt-12" : undefined}
+        >
+          <h2
+            id="practice-instructions"
+            className="font-serif text-3xl font-semibold tracking-tight text-ink"
+          >
+            Instructions
+          </h2>
+          {/* Numbers come from a CSS counter, so each step's text stays exactly the step. */}
+          <ol role="list" className="mt-6 space-y-4 [counter-reset:step]">
+            {practice.instructions.map((step, index) => (
+              <li
+                key={index}
+                className="relative flex gap-4 rounded-2xl border border-sand-200 bg-white p-4 leading-relaxed break-words text-ink shadow-card [counter-increment:step] before:inline-flex before:h-9 before:w-9 before:shrink-0 before:items-center before:justify-center before:rounded-full before:bg-sage-700 before:font-serif before:text-lg before:font-semibold before:text-white before:content-[counter(step)] sm:p-5"
+              >
+                <span className="min-w-0 self-center">{step}</span>
+              </li>
+            ))}
+          </ol>
         </section>
-      ) : null}
+
+        <section
+          data-section="benefits"
+          aria-labelledby="practice-benefits"
+          className="mt-12 rounded-2xl border border-sage-200 bg-sage-50 p-5 sm:p-7"
+        >
+          <h2
+            id="practice-benefits"
+            className="font-serif text-2xl font-semibold tracking-tight text-ink"
+          >
+            Benefits
+          </h2>
+          <p className="mt-3 leading-relaxed break-words text-ink">{practice.benefits}</p>
+        </section>
+
+        {hasAttributionSection ? (
+          <section
+            data-section="attribution"
+            aria-labelledby="practice-attribution"
+            className="mt-12 border-t border-sand-200 pt-6 text-sm text-muted"
+          >
+            <h2 id="practice-attribution" className="text-base font-semibold text-ink">
+              Source &amp; attribution
+            </h2>
+            {attribution.isPlaceholder ? (
+              <p className="mt-2 flex flex-wrap items-center gap-2">
+                <PlaceholderLabel />
+                <span>This practice&apos;s text or image has not yet been reviewed.</span>
+              </p>
+            ) : null}
+            {credits.length > 0 ? (
+              <dl className="mt-2 space-y-1">
+                {credits.map((item) => (
+                  <div key={item.label} className="flex flex-wrap gap-x-1">
+                    <dt className="font-semibold text-ink">{item.label}:</dt>{" "}
+                    <dd className="min-w-0 break-words">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+          </section>
+        ) : null}
+      </div>
     </article>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { focusRing } from "@/components/layout/focus-ring";
+import { SearchIcon } from "@/components/layout/icons";
 import type { BodyFocus, Difficulty, Practice } from "@/lib/content";
 // Imported from the pure module directly so the client bundle never pulls in the Supabase reader.
 import {
@@ -23,8 +24,9 @@ type YogaBrowserProps = {
   selectHint?: string;
 };
 
-const controlClass = `block w-full min-w-0 rounded-md border border-slate-500 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-600 ${focusRing}`;
-const buttonClass = `inline-flex items-center gap-1.5 rounded-md border border-slate-500 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-slate-100 ${focusRing}`;
+const controlClass = `block h-11 w-full min-w-0 rounded-xl border border-field bg-white px-3.5 text-base text-ink shadow-sm transition-colors duration-150 placeholder:text-muted hover:border-sage-700 ${focusRing}`;
+const buttonClass = `inline-flex min-h-9 items-center gap-1.5 rounded-full border border-field bg-white px-4 py-1.5 text-sm font-semibold text-ink transition-colors duration-150 hover:border-sage-700 hover:bg-sage-50 ${focusRing}`;
+const labelClass = "block text-sm font-semibold text-ink";
 
 /**
  * A chip's accessible name is "Remove " + its visible label, so the visible text is contained
@@ -110,26 +112,29 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
         role="search"
         aria-label="Search and filter Yoga practices"
         onSubmit={(event) => event.preventDefault()}
-        className="grid gap-4 rounded-lg border border-slate-300 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]"
+        className="grid gap-4 rounded-2xl border border-sand-200 bg-white p-4 shadow-card sm:grid-cols-2 sm:p-5 lg:grid-cols-[2fr_1fr_1fr]"
       >
         <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-          <label htmlFor={ids.search} className="block text-sm font-medium text-slate-900">
+          <label htmlFor={ids.search} className={labelClass}>
             Search Yoga
           </label>
-          <input
-            ref={searchRef}
-            id={ids.search}
-            type="search"
-            value={filters.query}
-            onChange={(event) => update({ query: event.target.value })}
-            placeholder="Search by name or keyword"
-            autoComplete="off"
-            aria-controls={ids.results}
-            className={`mt-1 ${controlClass}`}
-          />
+          <div className="relative mt-1.5">
+            <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-muted" />
+            <input
+              ref={searchRef}
+              id={ids.search}
+              type="search"
+              value={filters.query}
+              onChange={(event) => update({ query: event.target.value })}
+              placeholder="Search by name or keyword"
+              autoComplete="off"
+              aria-controls={ids.results}
+              className={`pl-11 ${controlClass}`}
+            />
+          </div>
         </div>
         <div className="min-w-0">
-          <label htmlFor={ids.difficulty} className="block text-sm font-medium text-slate-900">
+          <label htmlFor={ids.difficulty} className={labelClass}>
             Difficulty
           </label>
           <select
@@ -139,7 +144,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
               update({ difficulty: (event.target.value || null) as Difficulty | null })
             }
             aria-controls={ids.results}
-            className={`mt-1 ${controlClass}`}
+            className={`mt-1.5 ${controlClass}`}
           >
             <option value="">All difficulties</option>
             {difficulties.map((level) => (
@@ -150,7 +155,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
           </select>
         </div>
         <div className="min-w-0">
-          <label htmlFor={ids.bodyFocus} className="block text-sm font-medium text-slate-900">
+          <label htmlFor={ids.bodyFocus} className={labelClass}>
             Body focus
           </label>
           <select
@@ -160,7 +165,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
               update({ bodyFocus: (event.target.value || null) as BodyFocus | null })
             }
             aria-controls={ids.results}
-            className={`mt-1 ${controlClass}`}
+            className={`mt-1.5 ${controlClass}`}
           >
             <option value="">All body focus areas</option>
             {bodyFocusValues.map((value) => (
@@ -172,13 +177,8 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
         </div>
       </form>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p
-          role="status"
-          aria-live="polite"
-          data-result-count
-          className="font-medium text-slate-900"
-        >
+      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p role="status" aria-live="polite" data-result-count className="font-semibold text-ink">
           {resultCountLabel(shown.length, practices.length)}
         </p>
         {filtered ? (
@@ -197,7 +197,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
                   type="button"
                   onClick={() => clearOne(item.key)}
                   aria-label={`Remove ${item.label}`}
-                  className={`inline-flex max-w-full items-center gap-2 rounded-full border border-teal-800 bg-white py-1 pr-2 pl-3 text-sm font-medium text-teal-950 hover:bg-teal-50 ${focusRing}`}
+                  className={`inline-flex min-h-9 max-w-full items-center gap-2 rounded-full border border-sage-200 bg-sage-50 py-1 pr-2.5 pl-3.5 text-sm font-semibold text-sage-800 transition-colors duration-150 hover:border-sage-700 hover:bg-sage-100 ${focusRing}`}
                 >
                   <span className="min-w-0 break-words">{item.label}</span>
                   <svg
@@ -222,16 +222,18 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
       <div id={ids.results} className="mt-6">
         {shown.length > 0 ? (
           <>
-            {selectHint ? <p className="mb-4 text-slate-700">{selectHint}</p> : null}
+            {selectHint ? <p className="mb-5 text-muted">{selectHint}</p> : null}
             <PracticeGrid practices={shown} basePath={basePath} />
           </>
         ) : (
           <div
             data-state="no-results"
-            className="rounded-lg border border-dashed border-slate-400 px-4 py-8 text-center sm:px-6"
+            className="rounded-2xl border border-dashed border-field bg-white px-5 py-10 text-center sm:px-8"
           >
-            <h2 className="text-lg font-semibold break-words text-slate-900">{noResults.title}</h2>
-            <p className="mt-2 break-words text-slate-700">{noResults.message}</p>
+            <h2 className="font-serif text-2xl font-semibold break-words text-ink">
+              {noResults.title}
+            </h2>
+            <p className="mx-auto mt-2 max-w-prose break-words text-muted">{noResults.message}</p>
             <button type="button" onClick={clearAll} className={`mt-4 ${buttonClass} text-base`}>
               Clear search and filters
             </button>

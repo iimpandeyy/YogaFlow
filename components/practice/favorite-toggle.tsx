@@ -54,12 +54,12 @@ export function FavoriteToggle({ slug }: FavoriteToggleProps) {
     }
   }
 
-  const base = `inline-flex items-center gap-2 rounded-md border px-4 py-2 font-medium ${focusRing}`;
+  const base = `inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 px-6 py-2.5 font-semibold shadow-sm transition-colors duration-150 sm:w-auto ${focusRing}`;
   const look = !hydrated
-    ? "cursor-not-allowed border-slate-300 bg-slate-50 text-slate-700"
+    ? "cursor-not-allowed border-sand-200 bg-sand-100 text-muted shadow-none"
     : saved
-      ? "border-teal-800 bg-teal-800 text-white hover:bg-teal-900"
-      : "border-teal-800 bg-white text-teal-900 hover:bg-teal-50";
+      ? "border-sage-700 bg-sage-700 text-white hover:border-sage-800 hover:bg-sage-800"
+      : "border-sage-700 bg-white text-sage-800 hover:bg-sage-50";
 
   return (
     <div data-favorite-toggle className="flex min-w-0 flex-col gap-1">
@@ -67,7 +67,7 @@ export function FavoriteToggle({ slug }: FavoriteToggleProps) {
         {hydrated ? <HeartIcon filled={saved} /> : null}
         <span>{saved ? "Saved to Favorites" : "Save to Favorites"}</span>
       </button>
-      <p role="status" className="min-h-5 text-sm text-slate-700">
+      <p role="status" className="min-h-5 px-1 text-sm font-medium text-sage-700">
         {confirmation}
       </p>
     </div>
