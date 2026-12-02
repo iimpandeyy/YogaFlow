@@ -10,6 +10,8 @@
 //   no writing secret-looking values into any file. Exception (maskSearchPatterns): the PATTERN argument of a
 //   search command (grep/rg/git grep/Select-String) is text, so `grep '\.env' file` is not env-file access.
 //   Every other token is checked exactly as before. Tests: .claude/hooks/guard.test.mjs.
+//   Issue #42: quoted text in a command that is ONLY one plain echo/printf is a mention, not access; words that
+//   the shell executes ($(...), backticks, <(...)) are checked even in commit messages; Grep/Glob are guarded.
 // - Production: no production Supabase migrations/pushes or Vercel production deploys by the agent.
 // Output: PreToolUse JSON decision on stdout ("deny" or "ask"); exit 0. Silent exit 0 = no opinion.
 
@@ -38,9 +40,55 @@ const SECRET_PATTERNS = [
 ];
 
 const isEnvFile = (p) => {
-  const b = path.basename(String(p).replace(/["']/g, ""));
+  // ASCII quotes plus every quote PowerShell accepts: ‘ ’ ‚ ‛ (single) and “ ” „ (double).
+  const b = path.basename(String(p).replace(/["'‘’‚‛“”„]/g, ""));
   return /^\.env(\..+)?$/i.test(b) && b.toLowerCase() !== ".env.example";
 };
+
+// Grep/Glob tools (Issue #42). `namesEnv`: the text names an env file other than exactly `.env.example`.
+const namesEnv = (g) => /\.env/i.test(String(g).replace(/\.env\.example(?![\w.*?[{-])/gi, ""));
+// `globMayMatchEnv`: the glob's last path component could match a common env file name (rg globs: `*` also
+// matches a leading dot). Any parse problem counts as a match (fail closed).
+const ENV_NAMES = [".env", ".env.local", ".env.development", ".env.production", ".env.test", ".env.staging",
+  ".env.development.local", ".env.production.local", ".env.test.local", ".env.preview.local", ".env.vercel", ".env.local.bak"];
+// The Grep tool splits `glob` on whitespace, then on commas outside {...}, and passes each piece as its own
+// --glob (which also makes rg search hidden/gitignored files). Check every piece; unbalanced braces = match.
+function grepGlobMayMatchEnv(glob) {
+  if (!glob) return false;
+  const pieces = [];
+  for (const word of glob.split(/\s+/).filter(Boolean)) {
+    let depth = 0; let cur = "";
+    for (const c of word) {
+      if (c === "{") depth++;
+      else if (c === "}") { depth--; if (depth < 0) return true; }
+      if (c === "," && depth === 0) { pieces.push(cur); cur = ""; } else cur += c;
+    }
+    if (depth !== 0) return true;
+    pieces.push(cur);
+  }
+  return pieces.filter(Boolean).some(globMayMatchEnv);
+}
+function globMayMatchEnv(glob) {
+  if (!glob) return false;
+  if (namesEnv(glob)) return true;
+  try {
+    const last = glob.replace(/\\/g, "/").split("/").pop();
+    let re = ""; let depth = 0;
+    for (let i = 0; i < last.length; i++) {
+      const c = last[i];
+      if (c === "*") re += ".*";
+      else if (c === "?") re += ".";
+      else if (c === "[") { const j = last.indexOf("]", i + 2); if (j === -1) return true; re += `[${last.slice(i + 1, j).replace(/^!/, "^").replace(/\\/g, "\\\\")}]`; i = j; }
+      else if (c === "{") { depth++; re += "(?:"; }
+      else if (c === "}" && depth) { depth--; re += ")"; }
+      else if (c === "," && depth) re += "|";
+      else re += c.replace(/[.+^$()|\\]/g, "\\$&");
+    }
+    if (depth) return true;
+    const rx = new RegExp(`^${re}$`, "i");
+    return ENV_NAMES.some((n) => rx.test(n));
+  } catch { return true; }
+}
 
 function decide(decision, reason) {
   process.stdout.write(JSON.stringify({
@@ -174,11 +222,12 @@ function checkPrMerge(ghBin, args, cwd) {
 const prog = (tok) => path.basename(String(tok).replace(/\\/g, "/")).replace(/\.exe$/i, "").toLowerCase();
 
 // Heredoc bodies are data (e.g. commit messages), not commands: drop them before analysis,
-// unless the heredoc feeds a shell/interpreter, in which case its body is analyzed as commands.
+// unless the heredoc feeds a shell/interpreter, in which case its body is analyzed as commands. An UNQUOTED
+// heredoc body that contains $(...) or backticks is also kept: the shell runs those before the receiver sees it.
 const INTERPRETER = /(^|[\s/\\&|;(])(ba|z|da|k)?sh(\.exe)?\b|pwsh|powershell|\bnode\b|python|\bcmd\b|xargs|\beval\b|\bsource\b/i;
 const stripHeredocs = (cmd) => cmd.replace(
   /^([^\n]*?)<<-?\s*(['"]?)(\w+)\2([^\n]*)\n[\s\S]*?\n[ \t]*\3[ \t]*(?=\n|$)/gm,
-  (m, pre, _q, _tag, post) => (INTERPRETER.test(pre + post) ? m : `${pre}<<HEREDOC${post}`),
+  (m, pre, q, _tag, post) => (INTERPRETER.test(pre + post) || (!q && /\$\(|`/.test(m)) ? m : `${pre}<<HEREDOC${post}`),
 );
 
 // ---- Search-pattern masking (the only relaxation of the env-file check) ------------------------------
@@ -262,8 +311,21 @@ function maskSearchPatterns(cmd) {
   return out;
 }
 
-function checkShell(rawCommand, cwd) {
+// ---- Env-file tokens: what runs vs. what is only mentioned (Issue #42) ------------------------------------
+// Words inside $(...), `...`, <(...) or >(...) are EXECUTED, even inside double quotes or a commit message, so
+// they are checked word by word. Punctuation glued to a word (`.env)`, `>.env`, `<.env`) is stripped first.
+const execWords = (tok) => (/`|[$<>]\(/.test(tok) ? tok.split(/[\s`$()<>;|&"']+/).filter(Boolean) : []);
+const glued = (tok) => tok.replace(/^[0-9&]*[<>(`]+/, "").replace(/[)`]+$/, "");
+// The only mention context: a QUOTED literal argument when the WHOLE command is one echo/printf with no
+// separator, pipe, redirect, expansion or subexpression anywhere (the segment splitter is not quote-aware, so
+// `cat "x; echo " '.env'` must never look like an echo). Printable ASCII + tab only: CR, U+2028/2029/0085 can
+// separate statements and smart quotes are not modelled.
+const isMentionCommand = (cmd) => /^[\x20-\x7E\t]*$/.test(cmd) && /^\s*(echo|printf)\s/i.test(cmd) && !/[;&|<>$`(){}]/.test(cmd);
+const tokensQ = (seg) => [...seg.matchAll(/"([^"]*)"|'([^']*)'|(\S+)/g)].map((m) => ({ v: m[1] ?? m[2] ?? m[3], quoted: m[3] === undefined }));
+
+function checkShell(rawCommand, cwd, msys = false) {
   const command = maskSearchPatterns(rawCommand);
+  const mention = isMentionCommand(rawCommand);
   for (const seg of stripHeredocs(command).split(/&&|\|\||[;|\n]/)) {
     const t = tokenize(seg.trim()).map((tok) => (["git", "gh", "supabase", "vercel"].includes(prog(tok)) ? prog(tok) : tok));
     const rawTokens = tokenize(seg.trim());
@@ -271,9 +333,15 @@ function checkShell(rawCommand, cwd) {
     const segLower = seg.toLowerCase();
 
     // Reading or exposing .env files through the shell (allow .gitignore edits, git check-ignore, git rm --cached).
-    // A `git commit` segment's arguments are message text; its staged files are checked in checkGitCommit.
+    // A `git commit` segment's arguments are message text (its staged files are checked in checkGitCommit), but
+    // anything it would execute ($(...), backticks) is still checked.
     const isCommit = t[t.indexOf("git") + 1] === "commit";
-    const envTok = isCommit ? null : t.find(isEnvFile);
+    const envTok = tokensQ(seg.trim()).flatMap(({ v, quoted }, k) => {
+      const run = execWords(v);
+      if (isCommit) return run;
+      if (k > 0 && quoted && mention) return run; // quoted echo/printf text: a mention
+      return [v, glued(v), ...run];
+    }).find(isEnvFile);
     if (envTok && !/gitignore|check-ignore|rm --cached/.test(segLower)) {
       deny(`Shell access to environment file \`${envTok}\` is not allowed. Secrets stay with the human.`);
     }
@@ -281,13 +349,21 @@ function checkShell(rawCommand, cwd) {
     const gi = t.indexOf("git");
     if (gi !== -1) {
       let i = gi + 1;
+      // Every `-C <dir>` applies in order, each relative to the previous one (git semantics); `-C ""` is a no-op.
+      // A dir the shell would still expand ($VAR, ~, globs, `...`) cannot be resolved here: commit then fails closed.
+      let subCwd = cwd; let unresolvedC = false;
       while (i < t.length && (t[i] === "-C" || t[i] === "-c")) { // skip global options
         if (t[i] === "-c" && /^user\.(email|name)=/i.test(t[i + 1] ?? "")) deny("Overriding the git author identity with `-c user.*` is not allowed.");
+        if (t[i] === "-C") {
+          const d = msys ? String(t[i + 1] ?? "").replace(/^\/([A-Za-z])(?=\/|$)/, "$1:") : String(t[i + 1] ?? ""); // Git Bash /c/... = C:/...
+          if (/[$`~*?[{]/.test(d)) unresolvedC = true;
+          subCwd = path.resolve(subCwd, d);
+        }
         i += 2;
       }
       const sub = t[i]; const rest = t.slice(i + 1);
-      const subCwd = t[gi + 1] === "-C" ? path.resolve(cwd, t[gi + 2]) : cwd;
       if (sub === "push") checkGitPush(rest, subCwd);
+      if (sub === "commit" && unresolvedC) deny("`git -C <dir> commit`: the directory cannot be resolved to verify the author. cd into it instead.");
       if (sub === "commit") checkGitCommit(rest, subCwd);
       if (sub === "add" && rest.some(isEnvFile)) deny("Staging a `.env` file is not allowed.");
     }
@@ -355,7 +431,15 @@ process.stdin.on("end", () => {
   const cwd = input.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd();
 
   if (tool === "Bash" || tool === "PowerShell") {
-    checkShell(String(ti.command ?? ""), cwd);
+    checkShell(String(ti.command ?? ""), cwd, tool === "Bash");
+  } else if (tool === "Grep" || tool === "Glob") {
+    // Grep returns file CONTENT: refuse an env-file path, or any glob piece that could match an env file name.
+    // Glob returns NAMES only (never content): its check is name-only defence-in-depth, refusing just a path or
+    // pattern that explicitly names an env file; wildcard patterns such as **/.e* stay allowed.
+    const p = String(ti.path ?? ""); const g = String((tool === "Grep" ? ti.glob : ti.pattern) ?? "");
+    if (isEnvFile(p) || (tool === "Grep" ? grepGlobMayMatchEnv(g) : namesEnv(g))) {
+      deny(`${tool} on environment files is not allowed (only .env.example).`);
+    }
   } else if (["Read", "Edit", "Write", "MultiEdit", "NotebookEdit"].includes(tool)) {
     const fp = ti.file_path ?? ti.notebook_path ?? "";
     if (isEnvFile(fp)) deny(`Access to environment file \`${path.basename(fp)}\` is not allowed (only .env.example, names only).`);
