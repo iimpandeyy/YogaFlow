@@ -39,9 +39,9 @@ the shared seated figure, and its own abstract breath motif:
 
 | File | Motif |
 |---|---|
-| `coherent-breathing.svg` | Seated figure beside a smooth, even wave with equal rises and falls |
+| `coherent-breathing.svg` | Seated figure beside two smooth, even waves with equal rises and falls |
 | `equal-breathing.svg` | Seated figure between two matching arcs, one rising (in) and one falling (out) |
-| `three-part-breath.svg` | Seated figure beside three soft stacked bands (belly, ribs, chest) |
+| `three-part-breath.svg` | Seated figure beside three soft stacked bands (belly, ribs, chest) and a small upward arrow |
 | `alternate-nostril-breathing.svg` | Seated figure with one hand near the face and a gentle alternating curve above |
 | `humming-breath.svg` | Seated figure with closed eyes and soft concentric sound ripples |
 
