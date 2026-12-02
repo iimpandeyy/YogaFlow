@@ -29,13 +29,13 @@
 </g>
 <ellipse cx="320" cy="390" rx="220" ry="10" fill="#24443A" opacity=".08"/>
 <rect x="120" y="370" width="400" height="14" rx="7" fill="#C9785A"/>
-<rect x="300" y="150" width="80" height="230" rx="40" fill="url(#s)"/>
-<rect x="236" y="190" width="56" height="190" rx="28" fill="url(#s)" opacity=".45"/>
-<rect x="186" y="220" width="40" height="160" rx="20" fill="url(#s)" opacity=".22"/>
+<rect x="215" y="140" width="120" height="256" rx="60" fill="url(#s)"/>
+<path d="M170 300H478" fill="none" stroke="#6B5B95" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 16" opacity=".5"/>
+<circle cx="170" cy="300" r="7" fill="#6B5B95" opacity=".55"/>
+<circle cx="478" cy="300" r="5" fill="#6B5B95" opacity=".35"/>
 <path d="M336 344L474 342" fill="none" stroke="#2F5D46" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M336 352L478 354" fill="none" stroke="#24443A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M206 348L344 348" fill="none" stroke="#24443A" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M214 362L318 364" fill="none" stroke="#2F5D46" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="170" cy="346" r="23" fill="#24443A"/>
-<path d="M392 160H448M434 148L448 160L434 172" fill="none" stroke="#6B5B95" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
 </svg>
