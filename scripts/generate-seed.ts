@@ -1,6 +1,10 @@
 /**
  * Generates `supabase/seed.sql` from `supabase/seed/practices.json` (Issue #8).
  *
+ * Library size: owner decision 2026-12-03 amends Plan §1.4 D4 (6 Yoga, 3 Breathwork, 3 Meditation)
+ * to a curated library of 30 Yoga, 8 Breathwork, and 3 Meditation practices (Issues #50, #51).
+ * DD-02 still applies: curated content with one consistent schema.
+ *
  * Run with `npm run seed:generate`. The JSON file is the single editable source of the seed
  * content; a unit test fails if `seed.sql` is out of date. This script only writes a local file.
  * It never connects to Supabase. Only the project owner applies `seed.sql` (docs/SUPABASE_SETUP.md).
@@ -51,7 +55,12 @@ export function readSeedRows(path: string = SEED_JSON_PATH): PracticeRow[] {
   return JSON.parse(readFileSync(path, "utf8")) as PracticeRow[];
 }
 
-export function buildSeedSql(rows: PracticeRow[]): string {
+/**
+ * The `insert … on conflict (slug) do update` statement for the given rows. Content migrations
+ * (for example supabase/migrations/20261203000000_yoga_library_expansion.sql) embed exactly this
+ * text for their rows, so their values and escaping match the seed.
+ */
+export function buildUpsertSql(rows: PracticeRow[]): string {
   const values = rows
     .map((row) => `  (\n    ${COLUMNS.map((column) => sqlValue(row[column])).join(",\n    ")}\n  )`)
     .join(",\n");
@@ -60,7 +69,18 @@ export function buildSeedSql(rows: PracticeRow[]): string {
     .join(",\n");
 
   return [
-    "-- YogaFlow seed practice content (Issue #8, YF-03; Plan §1.4 D4: 6 Yoga, 3 Breathwork, 3 Meditation).",
+    `insert into public.practices (\n  ${COLUMNS.join(",\n  ")}\n)`,
+    "values",
+    `${values}`,
+    "on conflict (slug) do update set",
+    `${updates};`,
+  ].join("\n");
+}
+
+export function buildSeedSql(rows: PracticeRow[]): string {
+  return [
+    "-- YogaFlow seed practice content (Issue #8, YF-03; owner decision 2026-12-03 amends Plan §1.4 D4:",
+    "-- 30 Yoga, 8 Breathwork, 3 Meditation).",
     "-- GENERATED from supabase/seed/practices.json by `npm run seed:generate`. Do not edit by hand.",
     "--",
     "-- Applied ONLY by the project owner, after review, in the Supabase SQL Editor, after the",
@@ -69,11 +89,7 @@ export function buildSeedSql(rows: PracticeRow[]): string {
     "",
     "begin;",
     "",
-    `insert into public.practices (\n  ${COLUMNS.join(",\n  ")}\n)`,
-    "values",
-    `${values}`,
-    "on conflict (slug) do update set",
-    `${updates};`,
+    buildUpsertSql(rows),
     "",
     "commit;",
     "",

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { PracticeRow } from "@/lib/content/types";
-import { readSeedRows } from "@/scripts/generate-seed";
+import { buildUpsertSql, readSeedRows } from "@/scripts/generate-seed";
 
 /**
  * Checks the original practice illustrations and their alt text (Issue #40, YF-20). Reads local
@@ -15,6 +15,37 @@ const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const rows: PracticeRow[] = readSeedRows();
 const MAX_BYTES = 6 * 1024;
 const ALT_MIGRATION = join(ROOT, "supabase", "migrations", "20261202000000_practice_image_alt.sql");
+const BREATHWORK_MIGRATION = join(
+  ROOT,
+  "supabase",
+  "migrations",
+  "20261203000100_breathwork_library_expansion.sql",
+);
+// The 5 Breathwork practices added by Issue #51 (YF-24).
+const NEW_BREATHWORK_SLUGS = [
+  "coherent-breathing",
+  "equal-breathing",
+  "three-part-breath",
+  "alternate-nostril-breathing",
+  "humming-breath",
+];
+
+// The 12 practices that existed when the alt-text migration (Issue #40) was written. Practices
+// added later carry their alt text in their own content migration.
+const ALT_MIGRATION_SLUGS = [
+  "mountain-pose",
+  "childs-pose",
+  "cat-cow",
+  "downward-facing-dog",
+  "warrior-ii",
+  "plank-pose",
+  "belly-breathing",
+  "box-breathing",
+  "extended-exhale-breathing",
+  "breath-awareness-meditation",
+  "body-scan-meditation",
+  "loving-kindness-meditation",
+];
 
 // Anything that could embed text, run code, or load a remote resource inside an SVG.
 const FORBIDDEN_SVG_CONTENT: [string, RegExp][] = [
@@ -67,9 +98,11 @@ describe("practice image alt text", () => {
     },
   );
 
-  it("is applied by a content-only migration that matches the seed for every practice", () => {
+  it("is applied by a content-only migration that matches the seed for the 12 original practices", () => {
     const sql = readFileSync(ALT_MIGRATION, "utf8").replaceAll("\r\n", "\n");
-    for (const row of rows) {
+    const altRows = rows.filter((row) => ALT_MIGRATION_SLUGS.includes(row.slug));
+    expect(altRows).toHaveLength(ALT_MIGRATION_SLUGS.length);
+    for (const row of altRows) {
       expect(sql).toContain(
         `update public.practices\n  set image_alt = ${sqlText(row.image_alt)}\n  where slug = ${sqlText(row.slug)};`,
       );
@@ -79,10 +112,51 @@ describe("practice image alt text", () => {
       .filter((line) => line.trim() !== "" && !line.trim().startsWith("--"))
       .join("\n")
       .toLowerCase();
-    expect(statements.match(/update public\.practices/g)).toHaveLength(rows.length);
+    expect(statements.match(/update public\.practices/g)).toHaveLength(ALT_MIGRATION_SLUGS.length);
     expect(statements).not.toMatch(
       /\b(create|drop|alter|truncate|delete|insert|grant|revoke|policy)\b/,
     );
     expect(statements).not.toMatch(/is_placeholder/);
+  });
+});
+
+describe("Breathwork library expansion migration (Issue #51)", () => {
+  const sql = readFileSync(BREATHWORK_MIGRATION, "utf8").replaceAll("\r\n", "\n");
+  const newRows = rows.filter((row) => NEW_BREATHWORK_SLUGS.includes(row.slug));
+
+  it("covers exactly the 5 new Breathwork practices in the seed", () => {
+    expect(newRows.map((row) => row.slug).sort()).toEqual([...NEW_BREATHWORK_SLUGS].sort());
+    for (const row of newRows) {
+      expect(row.type).toBe("Breathwork");
+      expect(row.is_placeholder).toBe(true);
+    }
+  });
+
+  it("inserts exactly those 5 slugs with values identical to the seed rows", () => {
+    // Everything after the header comment is the same upsert that seed.sql uses for these rows.
+    expect(sql.slice(sql.indexOf("begin;"))).toBe(
+      `begin;\n\n${buildUpsertSql(newRows)}\n\ncommit;\n`,
+    );
+
+    const inserted = [...sql.matchAll(/\n {2}\(\n {4}'([a-z0-9-]+)',/g)].map((match) => match[1]);
+    expect(inserted.sort()).toEqual([...NEW_BREATHWORK_SLUGS].sort());
+  });
+
+  it("is content-only: one upsert into public.practices and no DDL, grant, RLS, or delete", () => {
+    const statements = sql
+      .split("\n")
+      .filter((line) => line.trim() !== "" && !line.trim().startsWith("--"))
+      .join("\n")
+      // Ignore the quoted practice text itself; only the SQL keywords matter here.
+      .replace(/'(?:[^']|'')*'/g, "''")
+      .toLowerCase();
+    expect(statements.match(/insert into public\.practices/g)).toHaveLength(1);
+    expect(statements).toContain("on conflict (slug) do update set");
+    expect(statements.trim().startsWith("begin;")).toBe(true);
+    expect(statements.trim().endsWith("commit;")).toBe(true);
+    expect(statements).not.toMatch(
+      /\b(create|drop|alter|truncate|delete|grant|revoke|policy|security|storage|auth)\b/,
+    );
+    expect(statements).not.toMatch(/\bupdate public\./);
   });
 });

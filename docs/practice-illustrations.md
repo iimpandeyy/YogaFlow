@@ -1,12 +1,21 @@
 # Practice Illustrations
 
-> **Status:** Placeholder until the owner reviews them (RC-11, OQ-02). Issue #40 (YF-20).
+> **Status:** Placeholder until the owner reviews them (RC-11, OQ-02). Issue #40 (YF-20); Yoga
+> Library expansion Issue #50 (YF-23); Breathwork Library expansion Issue #51 (YF-24).
 
 ## Provenance
 
-- The 12 files in `public/images/practices/*.svg` are **original SVG illustrations**, authored
+- The files in `public/images/practices/*.svg` are **original SVG illustrations**, authored
   directly as SVG code by the YogaFlow AI agent (no image generator, tracing, or source artwork)
-  for YogaFlow on **2026-12-02**.
+  for YogaFlow. The first 12 were made on **2026-12-02** (#40). The 24 new Yoga illustrations
+  (#50; owner decision 2026-12-03, Option A: one distinct original SVG per practice in the same
+  style) were made on **2026-12-03**, so every one of the 30 Yoga practices has its own image.
+  The 5 new Breathwork illustrations (#51) were also made on **2026-12-03**. In total there are
+  41 illustrations, one distinct image per practice (30 Yoga, 8 Breathwork, 3 Meditation).
+- Each Yoga figure shows a beginner-friendly version of its pose that matches the practice's
+  caution text: for example soft knees, a hand on the shin rather than the floor, a foot on the
+  calf rather than the knee, and small backbends. Props (blocks, cushions, a wall) appear in
+  several illustrations, in the terracotta accent color.
 - No third-party sources: no stock art, icon sets, tracing, scraping, fonts, or external references.
 - The files contain no text, scripts, embedded images, or remote links. A unit test
   (`tests/unit/practice-images.test.ts`) enforces this and the 6 KB size limit per file.
@@ -30,6 +39,25 @@ and a mat line. Figures are stylized, non-anatomical silhouettes (round head, th
 The SVG root is `aria-hidden` with no title. The meaning comes from each practice's `image_alt`,
 which the app renders as the image's alt text.
 
+## Breathwork Library expansion (Issue #51, YF-24)
+
+Owner decision 2026-12-03 grows Breathwork to 8 practices. The 5 new files were authored the same
+way (original SVG code by the YogaFlow AI agent, no sources, same rules and tests) on
+**2026-12-03**, and stay placeholders until the owner reviews them. Each uses the Breathwork palette,
+the shared seated figure, and its own abstract breath motif:
+
+| File | Motif |
+|---|---|
+| `coherent-breathing.svg` | Seated figure beside two smooth, even waves with equal rises and falls |
+| `equal-breathing.svg` | Seated figure between two matching arcs, one rising (in) and one falling (out) |
+| `three-part-breath.svg` | Seated figure beside three soft stacked bands (belly, ribs, chest) and a small upward arrow |
+| `alternate-nostril-breathing.svg` | Seated figure with one hand near the face and a gentle alternating curve above |
+| `humming-breath.svg` | Seated figure with closed eyes and soft concentric sound ripples |
+
+Their text, `image_alt`, and placeholder fields are added by the content-only migration
+`supabase/migrations/20261203000100_breathwork_library_expansion.sql`, which the owner applies
+(see below); a unit test keeps it identical to the seed rows.
+
 ## Alt text (owner applies)
 
 - The source of truth is `image_alt` in `supabase/seed/practices.json`; `supabase/seed.sql` is
@@ -39,3 +67,7 @@ which the app renders as the image's alt text.
 - **Only the project owner** applies it, after review, by pasting it into the Supabase SQL Editor
   (test project first, then production), as described in [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
   AI agents never apply it.
+- The 24 new Yoga practices carry their `image_alt` in their own content migration,
+  `supabase/migrations/20261203000000_yoga_library_expansion.sql` (#50), and the 5 new Breathwork
+  practices in `supabase/migrations/20261203000100_breathwork_library_expansion.sql` (#51). The
+  owner applies them the same way.
