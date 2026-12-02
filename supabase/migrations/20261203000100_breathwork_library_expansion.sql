@@ -38,11 +38,11 @@ values
     'Breathwork',
     'Beginner',
     '{}'::text[],
-    'A slow, even breathing rhythm, also called resonant breathing, in which each breath in and out lasts about four to six seconds.',
+    'A slow, even breathing rhythm, also called resonant breathing, in which each breath in and out lasts about five seconds.',
     array[
       'Sit comfortably or lie down and let your shoulders relax.',
-      'Breathe in gently through your nose for about four to six seconds.',
-      'Breathe out gently through your nose for about four to six seconds.',
+      'Breathe in gently through your nose for about five seconds.',
+      'Breathe out gently through your nose for about the same length of time as your breath in.',
       'Let each breath flow smoothly into the next, without pausing or straining.',
       'Continue for two to three minutes, then let your breathing return to its natural rhythm.'
     ]::text[],
@@ -109,7 +109,7 @@ values
     '{}'::text[],
     'A slow, easy breathing practice that moves the breath between the left and right nostrils, with no breath holding.',
     array[
-      'Sit upright in a comfortable position and rest your left hand in your lap. Use whichever hand is comfortable; these steps describe the right hand.',
+      'Sit upright in a comfortable position. These steps use the right hand, but use whichever hand is comfortable, and rest the other hand in your lap.',
       'Gently close your right nostril with your right thumb and breathe in slowly through your left nostril.',
       'Close your left nostril with your right ring finger, release your thumb, and breathe out slowly through your right nostril.',
       'Breathe in slowly through your right nostril, then close it with your thumb, release your ring finger, and breathe out slowly through your left nostril.',
