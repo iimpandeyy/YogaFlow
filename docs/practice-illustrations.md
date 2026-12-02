@@ -30,6 +30,25 @@ and a mat line. Figures are stylized, non-anatomical silhouettes (round head, th
 The SVG root is `aria-hidden` with no title. The meaning comes from each practice's `image_alt`,
 which the app renders as the image's alt text.
 
+## Breathwork Library expansion (Issue #51, YF-24)
+
+Owner decision 2026-12-03 grows Breathwork to 8 practices. The 5 new files were authored the same
+way (original SVG code by the YogaFlow AI agent, no sources, same rules and tests) on
+**2026-12-03**, and stay placeholders until the owner reviews them. Each uses the Breathwork palette,
+the shared seated figure, and its own abstract breath motif:
+
+| File | Motif |
+|---|---|
+| `coherent-breathing.svg` | Seated figure beside a smooth, even wave with equal rises and falls |
+| `equal-breathing.svg` | Seated figure between two matching arcs, one rising (in) and one falling (out) |
+| `three-part-breath.svg` | Seated figure beside three soft stacked bands (belly, ribs, chest) |
+| `alternate-nostril-breathing.svg` | Seated figure with one hand near the face and a gentle alternating curve above |
+| `humming-breath.svg` | Seated figure with closed eyes and soft concentric sound ripples |
+
+Their text, `image_alt`, and placeholder fields are added by the content-only migration
+`supabase/migrations/20261203000100_breathwork_library_expansion.sql`, which the owner applies
+(see below); a unit test keeps it identical to the seed rows.
+
 ## Alt text (owner applies)
 
 - The source of truth is `image_alt` in `supabase/seed/practices.json`; `supabase/seed.sql` is

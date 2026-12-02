@@ -57,12 +57,12 @@ function allText(row: PracticeRow): string[] {
 }
 
 describe("seed content", () => {
-  it("contains exactly 6 Yoga, 3 Breathwork, and 3 Meditation practices", () => {
+  it("contains exactly 6 Yoga, 8 Breathwork, and 3 Meditation practices", () => {
     const counts = Object.fromEntries(
       PRACTICE_TYPES.map((type) => [type, rows.filter((row) => row.type === type).length]),
     );
-    expect(counts).toEqual({ Yoga: 6, Breathwork: 3, Meditation: 3 });
-    expect(rows).toHaveLength(12);
+    expect(counts).toEqual({ Yoga: 6, Breathwork: 8, Meditation: 3 });
+    expect(rows).toHaveLength(17);
   });
 
   it("uses unique, URL-safe slugs", () => {
