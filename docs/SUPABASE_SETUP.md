@@ -26,12 +26,13 @@ automated tests.
    and paste it into the editor.
 3. Read it, then click **Run**. It should finish with "Success. No rows returned".
 
-## 3. Run the seed (loads the 12 practices)
+## 3. Run the seed (loads the 41 practices)
 
 1. Open a **new** query in the SQL Editor.
 2. Copy all of `supabase/seed.sql` and paste it in. Click **Run**.
 3. Optional check in the editor: `select type, count(*) from public.practices group by type;`
-   should show Yoga 6, Breathwork 3, Meditation 3.
+   should show Yoga 30, Breathwork 8, Meditation 3 (owner decision 2026-12-03 amends the original
+   Plan D4 library of 6 Yoga, 3 Breathwork, 3 Meditation; #50, #51).
 
 The seed is safe to run again: it updates existing rows by slug. Every seed practice is AI-written draft
 content with `is_placeholder = true`. It must be human-reviewed before the course release.
@@ -47,6 +48,18 @@ are applied the same way: paste the file into a new SQL Editor query and click *
 first, then production. Re-running the current `supabase/seed.sql` gives the same result. A fresh setup
 that runs the current `seed.sql` already includes these changes. Check with
 `select slug, image_alt from public.practices order by slug;`. Only the project owner applies them.
+
+The library expansion (owner decision 2026-12-03) adds two more content-only migrations. Each
+inserts new practices (upsert by slug) and changes no schema, policy, or privilege:
+
+1. `supabase/migrations/20261203000000_yoga_library_expansion.sql` (#50): the 24 new Yoga practices.
+2. `supabase/migrations/20261203000100_breathwork_library_expansion.sql` (#51): the 5 new
+   Breathwork practices.
+
+The two are independent of each other and can be applied in either order. The owner applied both to
+live Supabase on 2026-12-03. With both applied,
+`select type, count(*) from public.practices group by type;` shows Yoga 30, Breathwork 8,
+Meditation 3, and `npm run verify:supabase` passes.
 
 ## 4. Find the two values
 
@@ -92,8 +105,8 @@ other environment value. Expected output:
 
 ```
 1. Practice counts (read with the publishable key)
-   PASS Yoga: 6 rows
-   PASS Breathwork: 3 rows
+   PASS Yoga: 30 rows
+   PASS Breathwork: 8 rows
    PASS Meditation: 3 rows
 2. Anonymous write attempts (must be rejected by privileges / RLS)
    PASS insert rejected (42501: permission denied for table practices)

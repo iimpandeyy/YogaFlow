@@ -10,7 +10,7 @@ import {
   PRACTICE_TYPES,
   type PracticeRow,
 } from "@/lib/content/types";
-import { buildSeedSql, readSeedRows, SEED_SQL_PATH } from "@/scripts/generate-seed";
+import { buildSeedSql, buildUpsertSql, readSeedRows, SEED_SQL_PATH } from "@/scripts/generate-seed";
 
 /**
  * Validates the seed content (Issue #8) from its single source, supabase/seed/practices.json, and
@@ -57,12 +57,12 @@ function allText(row: PracticeRow): string[] {
 }
 
 describe("seed content", () => {
-  it("contains exactly 6 Yoga, 8 Breathwork, and 3 Meditation practices", () => {
+  it("contains exactly 30 Yoga, 8 Breathwork, and 3 Meditation practices (owner decision 2026-12-03)", () => {
     const counts = Object.fromEntries(
       PRACTICE_TYPES.map((type) => [type, rows.filter((row) => row.type === type).length]),
     );
-    expect(counts).toEqual({ Yoga: 6, Breathwork: 8, Meditation: 3 });
-    expect(rows).toHaveLength(17);
+    expect(counts).toEqual({ Yoga: 30, Breathwork: 8, Meditation: 3 });
+    expect(rows).toHaveLength(41);
   });
 
   it("uses unique, URL-safe slugs", () => {
@@ -182,6 +182,68 @@ describe("migration", () => {
 
   it("uses no Supabase Storage or Authentication objects", () => {
     expect(migrationSql.toLowerCase()).not.toMatch(/\b(storage|auth)\.[a-z_]+/);
+  });
+});
+
+describe("Yoga Library expansion migration (Issue #50)", () => {
+  const NEW_YOGA_SLUGS = [
+    "warrior-i",
+    "triangle-pose",
+    "extended-side-angle",
+    "tree-pose",
+    "chair-pose",
+    "high-lunge",
+    "low-lunge",
+    "garland-pose",
+    "half-split",
+    "gate-pose",
+    "puppy-pose",
+    "cobra-pose",
+    "sphinx-pose",
+    "locust-pose",
+    "bridge-pose",
+    "staff-pose",
+    "easy-pose",
+    "butterfly-pose",
+    "seated-forward-fold",
+    "supine-twist",
+    "figure-four-stretch",
+    "happy-baby",
+    "reclined-bound-angle",
+    "legs-up-the-wall",
+  ];
+  const sql = readFileSync(
+    join(MIGRATIONS_DIR, "20261203000000_yoga_library_expansion.sql"),
+    "utf8",
+  ).replaceAll("\r\n", "\n");
+  const statements = sql
+    .split("\n")
+    .filter((line) => !line.trim().startsWith("--"))
+    .join("\n")
+    .trim();
+  const newRows = rows.filter((row) => NEW_YOGA_SLUGS.includes(row.slug));
+
+  it("covers exactly the 24 new Yoga practices, all placeholder drafts", () => {
+    expect(new Set(NEW_YOGA_SLUGS).size).toBe(24);
+    expect(newRows.map((row) => row.slug).sort()).toEqual([...NEW_YOGA_SLUGS].sort());
+    for (const row of newRows) {
+      expect(row.type).toBe("Yoga");
+      expect(row.is_placeholder).toBe(true);
+    }
+    const slugsInSql = [...statements.matchAll(/^ {2}\(\n {4}'([a-z0-9-]+)',/gm)].map((m) => m[1]);
+    expect(slugsInSql.sort()).toEqual([...NEW_YOGA_SLUGS].sort());
+  });
+
+  it("inserts values identical to the seed rows and nothing else, in one transaction", () => {
+    expect(statements).toBe(`begin;\n\n${buildUpsertSql(newRows)}\n\ncommit;`);
+  });
+
+  it("contains no DDL, grants, RLS, or delete statements", () => {
+    const lower = statements.toLowerCase();
+    expect(lower.match(/insert into public\.practices/g)).toHaveLength(1);
+    expect(lower).not.toMatch(
+      /\b(create|drop|alter|truncate|delete|grant|revoke|policy|security)\b/,
+    );
   });
 });
 

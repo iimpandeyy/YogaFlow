@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { PracticeRow } from "@/lib/content/types";
-import { buildSeedSql, readSeedRows } from "@/scripts/generate-seed";
+import { buildUpsertSql, readSeedRows } from "@/scripts/generate-seed";
 
 /**
  * Checks the original practice illustrations and their alt text (Issue #40, YF-20). Reads local
@@ -15,22 +15,6 @@ const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const rows: PracticeRow[] = readSeedRows();
 const MAX_BYTES = 6 * 1024;
 const ALT_MIGRATION = join(ROOT, "supabase", "migrations", "20261202000000_practice_image_alt.sql");
-// The 12 practices that existed when the alt-text migration was written (Issue #40). Practices
-// added later reach the database through their own content migrations.
-const ALT_MIGRATION_SLUGS = [
-  "mountain-pose",
-  "childs-pose",
-  "cat-cow",
-  "downward-facing-dog",
-  "warrior-ii",
-  "plank-pose",
-  "belly-breathing",
-  "box-breathing",
-  "extended-exhale-breathing",
-  "breath-awareness-meditation",
-  "body-scan-meditation",
-  "loving-kindness-meditation",
-];
 const BREATHWORK_MIGRATION = join(
   ROOT,
   "supabase",
@@ -44,6 +28,23 @@ const NEW_BREATHWORK_SLUGS = [
   "three-part-breath",
   "alternate-nostril-breathing",
   "humming-breath",
+];
+
+// The 12 practices that existed when the alt-text migration (Issue #40) was written. Practices
+// added later carry their alt text in their own content migration.
+const ALT_MIGRATION_SLUGS = [
+  "mountain-pose",
+  "childs-pose",
+  "cat-cow",
+  "downward-facing-dog",
+  "warrior-ii",
+  "plank-pose",
+  "belly-breathing",
+  "box-breathing",
+  "extended-exhale-breathing",
+  "breath-awareness-meditation",
+  "body-scan-meditation",
+  "loving-kindness-meditation",
 ];
 
 // Anything that could embed text, run code, or load a remote resource inside an SVG.
@@ -132,9 +133,10 @@ describe("Breathwork library expansion migration (Issue #51)", () => {
   });
 
   it("inserts exactly those 5 slugs with values identical to the seed rows", () => {
-    const seedSql = buildSeedSql(newRows);
-    const upsert = seedSql.slice(seedSql.indexOf("begin;"));
-    expect(sql.slice(sql.indexOf("begin;"))).toBe(upsert);
+    // Everything after the header comment is the same upsert that seed.sql uses for these rows.
+    expect(sql.slice(sql.indexOf("begin;"))).toBe(
+      `begin;\n\n${buildUpsertSql(newRows)}\n\ncommit;\n`,
+    );
 
     const inserted = [...sql.matchAll(/\n {2}\(\n {4}'([a-z0-9-]+)',/g)].map((match) => match[1]);
     expect(inserted.sort()).toEqual([...NEW_BREATHWORK_SLUGS].sort());

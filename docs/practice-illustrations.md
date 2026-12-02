@@ -1,12 +1,21 @@
 # Practice Illustrations
 
-> **Status:** Placeholder until the owner reviews them (RC-11, OQ-02). Issue #40 (YF-20).
+> **Status:** Placeholder until the owner reviews them (RC-11, OQ-02). Issue #40 (YF-20); Yoga
+> Library expansion Issue #50 (YF-23); Breathwork Library expansion Issue #51 (YF-24).
 
 ## Provenance
 
-- The 12 files in `public/images/practices/*.svg` are **original SVG illustrations**, authored
+- The files in `public/images/practices/*.svg` are **original SVG illustrations**, authored
   directly as SVG code by the YogaFlow AI agent (no image generator, tracing, or source artwork)
-  for YogaFlow on **2026-12-02**.
+  for YogaFlow. The first 12 were made on **2026-12-02** (#40). The 24 new Yoga illustrations
+  (#50; owner decision 2026-12-03, Option A: one distinct original SVG per practice in the same
+  style) were made on **2026-12-03**, so every one of the 30 Yoga practices has its own image.
+  The 5 new Breathwork illustrations (#51) were also made on **2026-12-03**. In total there are
+  41 illustrations, one distinct image per practice (30 Yoga, 8 Breathwork, 3 Meditation).
+- Each Yoga figure shows a beginner-friendly version of its pose that matches the practice's
+  caution text: for example soft knees, a hand on the shin rather than the floor, a foot on the
+  calf rather than the knee, and small backbends. Props (blocks, cushions, a wall) appear in
+  several illustrations, in the terracotta accent color.
 - No third-party sources: no stock art, icon sets, tracing, scraping, fonts, or external references.
 - The files contain no text, scripts, embedded images, or remote links. A unit test
   (`tests/unit/practice-images.test.ts`) enforces this and the 6 KB size limit per file.
@@ -58,3 +67,7 @@ Their text, `image_alt`, and placeholder fields are added by the content-only mi
 - **Only the project owner** applies it, after review, by pasting it into the Supabase SQL Editor
   (test project first, then production), as described in [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
   AI agents never apply it.
+- The 24 new Yoga practices carry their `image_alt` in their own content migration,
+  `supabase/migrations/20261203000000_yoga_library_expansion.sql` (#50), and the 5 new Breathwork
+  practices in `supabase/migrations/20261203000100_breathwork_library_expansion.sql` (#51). The
+  owner applies them the same way.
