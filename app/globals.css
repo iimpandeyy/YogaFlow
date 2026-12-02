@@ -59,8 +59,19 @@
 }
 
 @layer base {
+  /*
+   * The header is sticky (about 4.25rem tall), so keep focused and scrolled-to elements clear of
+   * it (WCAG 2.4.11 Focus Not Obscured). On short viewports the header is not sticky.
+   */
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (max-height: 32rem) {
+    html {
+      scroll-padding-top: 0;
+    }
   }
 
   body {

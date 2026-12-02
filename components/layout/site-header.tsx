@@ -33,7 +33,7 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sand-200 bg-sand-50/90 backdrop-blur-md supports-[backdrop-filter]:bg-sand-50/75">
+    <header className="sticky top-0 z-40 border-b border-sand-200 bg-sand-50/90 backdrop-blur-md supports-[backdrop-filter]:bg-sand-50/75 [@media(max-height:32rem)]:static">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
@@ -68,7 +68,7 @@ export function SiteHeader() {
           aria-label="Primary"
           className={`${menuOpen ? "block" : "hidden"} w-full md:block md:w-auto ${menuOpen ? "motion-safe:animate-enter" : ""}`}
         >
-          <ul className="mt-3 mb-1 flex flex-col gap-1 rounded-2xl border border-sand-200 bg-white p-2 shadow-lift md:m-0 md:flex-row md:items-center md:gap-1 md:rounded-full md:border-sand-200 md:bg-white/70 md:p-1 md:shadow-none">
+          <ul className="mt-3 mb-1 flex max-h-[calc(100dvh-5.5rem)] flex-col overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible gap-1 rounded-2xl border border-sand-200 bg-white p-2 shadow-lift md:m-0 md:flex-row md:items-center md:gap-1 md:rounded-full md:border-sand-200 md:bg-white/70 md:p-1 md:shadow-none">
             {NAV_ITEMS.map((item) => {
               const active = isActivePath(pathname, item.href);
               return (
