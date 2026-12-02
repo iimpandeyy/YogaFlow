@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { RoutineIcon } from "@/components/layout/icons";
+import { PageHeader, pageContainer } from "@/components/layout/page-header";
 import { RoutineView, type RoutineContent } from "@/components/routine/routine-view";
 import { listPractices, PRACTICE_TYPES, type Practice } from "@/lib/content";
 
@@ -29,9 +31,15 @@ async function loadRoutineContent(): Promise<RoutineContent> {
 export default async function RoutinePage() {
   const content = await loadRoutineContent();
   return (
-    <div className="mx-auto max-w-5xl min-w-0 px-4 py-10 sm:px-6 sm:py-14">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Routine</h1>
-      <RoutineView content={content} />
+    <div>
+      <PageHeader
+        title="Routine"
+        tone="sand"
+        icon={<RoutineIcon className="h-6 w-6 sm:h-7 sm:w-7" />}
+      />
+      <div className={`${pageContainer} py-8 sm:py-12`}>
+        <RoutineView content={content} />
+      </div>
     </div>
   );
 }

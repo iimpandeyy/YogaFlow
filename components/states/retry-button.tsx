@@ -18,7 +18,7 @@ export function RetryButton({ label = "Try again" }: RetryButtonProps) {
     <button
       type="button"
       onClick={() => router.refresh()}
-      className={`rounded-md bg-teal-800 px-4 py-2 font-medium text-white hover:bg-teal-900 ${focusRing}`}
+      className={`inline-flex min-h-11 items-center rounded-full bg-sage-700 px-5 py-2.5 font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-sage-800 ${focusRing}`}
     >
       {label}
     </button>

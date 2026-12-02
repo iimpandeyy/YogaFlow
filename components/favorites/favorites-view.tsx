@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { focusRing } from "@/components/layout/focus-ring";
+import { HeartIcon, TrashIcon } from "@/components/layout/icons";
 import { PracticeCard } from "@/components/practice/practice-card";
 import { practiceDetailsHref } from "@/components/practice/practice-href";
 import { EmptyState } from "@/components/states/empty-state";
@@ -79,11 +80,15 @@ export function FavoritesView({ content }: { content: FavoritesContent }) {
         message="Save a practice from its details page to find it here. Favorites are kept in this browser only."
         action={DISCOVERY_LINKS}
         headingRef={emptyHeading}
+        icon={<HeartIcon className="h-7 w-7 text-clay-700" />}
       />
     );
   } else {
     body = (
-      <ul aria-label="Saved practices" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul
+        aria-label="Saved practices"
+        className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7 motion-safe:animate-enter"
+      >
         {items.map((practice) => (
           <li key={practice.slug} className="flex min-w-0 flex-col gap-3">
             <PracticeCard
@@ -98,8 +103,9 @@ export function FavoritesView({ content }: { content: FavoritesContent }) {
                 else removeButtons.current.delete(practice.slug);
               }}
               onClick={() => remove(practice)}
-              className={`self-start rounded-md border border-slate-400 bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-100 ${focusRing}`}
+              className={`inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-field bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition-colors duration-150 hover:border-clay-700 hover:bg-sand-100 hover:text-clay-700 ${focusRing}`}
             >
+              <TrashIcon className="h-4 w-4" />
               Remove <span className="sr-only">{`${practice.title} from Favorites`}</span>
             </button>
           </li>
@@ -109,7 +115,7 @@ export function FavoritesView({ content }: { content: FavoritesContent }) {
   }
 
   return (
-    <div data-favorites-view className="mt-6">
+    <div data-favorites-view>
       {/* Always mounted so removals are announced (RC-06). */}
       <p role="status" className="sr-only">
         {announcement}

@@ -1,10 +1,16 @@
+import { HeartIcon } from "@/components/layout/icons";
+import { PageHeader, pageContainer } from "@/components/layout/page-header";
 import { LoadingState } from "@/components/states/loading-state";
 
 export default function FavoritesLoading() {
   return (
-    <div className="mx-auto max-w-5xl min-w-0 px-4 py-10 sm:px-6 sm:py-14">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Favorites</h1>
-      <div className="mt-6">
+    <div>
+      <PageHeader
+        title="Favorites"
+        tone="sand"
+        icon={<HeartIcon className="h-6 w-6 sm:h-7 sm:w-7" />}
+      />
+      <div className={`${pageContainer} py-8 sm:py-12`}>
         <LoadingState label="Loading your Favorites" />
       </div>
     </div>
