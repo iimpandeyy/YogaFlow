@@ -9,12 +9,12 @@
  *
  * Checks:
  *   1. Per-type practice counts match the seed (owner decision 2026-12-03: 30 Yoga, 8 Breathwork,
- *      3 Meditation). Breathwork stays at 3 here until #51 adds its expansion.
+ *      3 Meditation).
  *   2. Anonymous INSERT, UPDATE, and DELETE are rejected (RLS / SELECT-only grants).
  */
 import { createClient } from "@supabase/supabase-js";
 
-const EXPECTED_COUNTS = { Yoga: 30, Breathwork: 3, Meditation: 3 };
+const EXPECTED_COUNTS = { Yoga: 30, Breathwork: 8, Meditation: 3 };
 const PROBE_SLUG = "__verify_probe__";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? "";
