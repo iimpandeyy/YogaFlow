@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { PracticeLibrary } from "@/components/practice/practice-library";
+import { YogaBrowser } from "@/components/practice/yoga-browser";
 import { listPractices } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -20,12 +21,17 @@ export default async function YogaPage() {
         Browse a curated set of yoga poses.
       </p>
       <div className="mt-8">
-        <PracticeLibrary
-          type="Yoga"
-          result={result}
-          basePath="/yoga"
-          selectHint="Select a pose to see its details."
-        />
+        {result.ok && result.data.length > 0 ? (
+          // Search and filters (#12) only when there is something to search; the failure and
+          // empty states stay with the shared library body.
+          <YogaBrowser
+            practices={result.data}
+            basePath="/yoga"
+            selectHint="Select a pose to see its details."
+          />
+        ) : (
+          <PracticeLibrary type="Yoga" result={result} basePath="/yoga" />
+        )}
       </div>
     </div>
   );
