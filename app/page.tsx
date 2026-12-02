@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 import { focusRing } from "@/components/layout/focus-ring";
 import { ArrowRightIcon, HeartIcon, RoutineIcon } from "@/components/layout/icons";
 import { pageContainer } from "@/components/layout/page-header";
+import { PlaceholderLabel } from "@/components/practice/practice-labels";
 import { TYPE_ICON, typeTheme } from "@/components/practice/type-theme";
 import type { PracticeType } from "@/lib/content";
 
@@ -81,16 +82,6 @@ function PracticeAreaCard({ area }: { area: PracticeArea }) {
         href={area.href}
         className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-card transition-[box-shadow,border-color,translate] duration-200 ease-out hover:border-sage-200 hover:shadow-lift motion-safe:hover:-translate-y-1 ${focusRing}`}
       >
-        <div className={`aspect-[16/10] overflow-hidden ${theme.surface}`}>
-          <Image
-            src={area.image}
-            alt=""
-            width={640}
-            height={480}
-            sizes="(min-width: 1024px) 360px, (min-width: 640px) 33vw, 100vw"
-            className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
-          />
-        </div>
         <div className="flex flex-1 flex-col p-5">
           <h3 className="flex items-center gap-2.5 font-serif text-2xl font-semibold text-ink">
             <span
@@ -106,6 +97,21 @@ function PracticeAreaCard({ area }: { area: PracticeArea }) {
           >
             Explore
             <ArrowRightIcon className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5" />
+          </span>
+        </div>
+        {/* Shown first, but after the text in the link name, so the name starts with the label. */}
+        <div className={`relative order-first aspect-[16/10] overflow-hidden ${theme.surface}`}>
+          <Image
+            src={area.image}
+            alt=""
+            width={640}
+            height={480}
+            sizes="(min-width: 1024px) 360px, (min-width: 640px) 33vw, 100vw"
+            className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
+          />
+          {/* The illustrations are AI-made and not yet reviewed (RC-11). */}
+          <span className="absolute top-3 left-3 rounded-full shadow-sm">
+            <PlaceholderLabel />
           </span>
         </div>
       </Link>
@@ -136,7 +142,7 @@ export default function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/yoga" className={primaryButton}>
-                Explore Yoga
+                Browse Yoga
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
               <Link href="/breathwork" className={secondaryButton}>
@@ -148,10 +154,10 @@ export default function HomePage() {
             </div>
           </div>
           <div className="grid w-full max-w-xl grid-cols-6 grid-rows-2 gap-3 sm:gap-4 motion-safe:animate-enter lg:max-w-none">
-            {HERO_IMAGES.map((image) => (
+            {HERO_IMAGES.map((image, index) => (
               <div
                 key={image.src}
-                className={`overflow-hidden bg-white shadow-card ring-1 ring-black/5 ${image.frame}`}
+                className={`relative overflow-hidden bg-white shadow-card ring-1 ring-black/5 ${image.frame}`}
               >
                 <Image
                   src={image.src}
@@ -162,6 +168,12 @@ export default function HomePage() {
                   preload={image.src.includes("mountain")}
                   className="h-full w-full object-cover"
                 />
+                {/* One visible label for the whole collage of unreviewed illustrations (RC-11). */}
+                {index === 0 ? (
+                  <span className="absolute top-3 left-3 rounded-full shadow-sm">
+                    <PlaceholderLabel />
+                  </span>
+                ) : null}
               </div>
             ))}
           </div>
