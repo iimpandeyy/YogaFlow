@@ -398,7 +398,7 @@ values
     array[
       'Legs'
     ]::text[],
-    'A kneeling stretch with the front leg straight and the body folding forward over it.',
+    'A kneeling stretch with the front leg long and the body folding forward over it.',
     array[
       'Start in a low lunge with your right foot forward and your left knee on the mat.',
       'Shift your hips back so they are over your left knee.',
