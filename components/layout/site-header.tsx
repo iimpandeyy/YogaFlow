@@ -13,6 +13,7 @@ export function SiteHeader() {
   const [lastPathname, setLastPathname] = useState(pathname);
   const navId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   // Close the small-screen menu after navigating to another page.
   if (pathname !== lastPathname) {
@@ -28,8 +29,20 @@ export function SiteHeader() {
         toggleRef.current?.focus();
       }
     }
+    // Close the open menu when keyboard focus moves outside it and the Menu button, so the
+    // expanded menu never hides the focused element (WCAG 2.4.11; Issue #19). Focus is not moved.
+    function onFocusIn(event: FocusEvent) {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (navRef.current?.contains(target) || toggleRef.current?.contains(target)) return;
+      setMenuOpen(false);
+    }
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("focusin", onFocusIn);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("focusin", onFocusIn);
+    };
   }, [menuOpen]);
 
   return (
@@ -64,11 +77,15 @@ export function SiteHeader() {
           Menu
         </button>
         <nav
+          ref={navRef}
           id={navId}
           aria-label="Primary"
           className={`${menuOpen ? "block" : "hidden"} w-full md:block md:w-auto ${menuOpen ? "motion-safe:animate-enter" : ""}`}
         >
-          <ul className="mt-3 mb-1 flex max-h-[calc(100dvh-5.5rem)] flex-col overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible gap-1 rounded-2xl border border-sand-200 bg-white p-2 shadow-lift md:m-0 md:flex-row md:items-center md:gap-1 md:rounded-full md:border-sand-200 md:bg-white/70 md:p-1 md:shadow-none">
+          <ul
+            role="list"
+            className="mt-3 mb-1 flex max-h-[calc(100dvh-5.5rem)] flex-col overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible gap-1 rounded-2xl border border-sand-200 bg-white p-2 shadow-lift md:m-0 md:flex-row md:items-center md:gap-1 md:rounded-full md:border-sand-200 md:bg-white/70 md:p-1 md:shadow-none"
+          >
             {NAV_ITEMS.map((item) => {
               const active = isActivePath(pathname, item.href);
               return (

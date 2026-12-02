@@ -83,6 +83,11 @@
   h3 {
     text-wrap: balance;
   }
+
+  /*
+   * Tailwind's preflight removes list markers, and Safari/VoiceOver then drops list semantics.
+   * Every visible <ul>/<ol> therefore carries role="list" (Issue #19).
+   */
 }
 
 /*

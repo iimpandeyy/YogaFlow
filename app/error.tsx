@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { focusRing } from "@/components/layout/focus-ring";
+import { useFocusHeadingAfterRetry } from "@/components/states/retry-focus";
 
 type ErrorProps = {
   error: unknown;
@@ -10,6 +11,7 @@ type ErrorProps = {
 };
 
 export default function ErrorBoundary({ error, retry }: ErrorProps) {
+  const markRetry = useFocusHeadingAfterRetry();
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -25,7 +27,10 @@ export default function ErrorBoundary({ error, retry }: ErrorProps) {
       <div className="mt-6 flex flex-wrap gap-3">
         <button
           type="button"
-          onClick={() => retry()}
+          onClick={() => {
+            markRetry();
+            retry();
+          }}
           className={`inline-flex min-h-11 items-center rounded-full bg-sage-700 px-5 py-2.5 font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-sage-800 ${focusRing}`}
         >
           Try again

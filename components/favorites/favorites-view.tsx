@@ -86,6 +86,7 @@ export function FavoritesView({ content }: { content: FavoritesContent }) {
   } else {
     body = (
       <ul
+        role="list"
         aria-label="Saved practices"
         className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7 motion-safe:animate-enter"
       >

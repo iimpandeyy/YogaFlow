@@ -192,7 +192,7 @@ export default function HomePage() {
           >
             Explore practices
           </h2>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-3 lg:gap-7">
+          <ul role="list" className="mt-6 grid gap-5 sm:grid-cols-3 lg:gap-7">
             {PRACTICE_AREAS.map((area) => (
               <PracticeAreaCard key={area.href} area={area} />
             ))}
@@ -209,7 +209,7 @@ export default function HomePage() {
           >
             Your saved practices
           </h2>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+          <ul role="list" className="mt-6 grid gap-4 sm:grid-cols-2">
             {SAVED.map(({ Icon, ...entry }) => (
               <li key={entry.href} className="min-w-0">
                 <Link
