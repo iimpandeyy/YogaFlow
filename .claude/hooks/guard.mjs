@@ -49,7 +49,24 @@ const namesEnv = (g) => /\.env/i.test(String(g).replace(/\.env\.example(?![\w.*?
 // `globMayMatchEnv`: the glob's last path component could match a common env file name (rg globs: `*` also
 // matches a leading dot). Any parse problem counts as a match (fail closed).
 const ENV_NAMES = [".env", ".env.local", ".env.development", ".env.production", ".env.test", ".env.staging",
-  ".env.development.local", ".env.production.local", ".env.test.local"];
+  ".env.development.local", ".env.production.local", ".env.test.local", ".env.preview.local", ".env.vercel", ".env.local.bak"];
+// The Grep tool splits `glob` on whitespace, then on commas outside {...}, and passes each piece as its own
+// --glob (which also makes rg search hidden/gitignored files). Check every piece; unbalanced braces = match.
+function grepGlobMayMatchEnv(glob) {
+  if (!glob) return false;
+  const pieces = [];
+  for (const word of glob.split(/\s+/).filter(Boolean)) {
+    let depth = 0; let cur = "";
+    for (const c of word) {
+      if (c === "{") depth++;
+      else if (c === "}") { depth--; if (depth < 0) return true; }
+      if (c === "," && depth === 0) { pieces.push(cur); cur = ""; } else cur += c;
+    }
+    if (depth !== 0) return true;
+    pieces.push(cur);
+  }
+  return pieces.filter(Boolean).some(globMayMatchEnv);
+}
 function globMayMatchEnv(glob) {
   if (!glob) return false;
   if (namesEnv(glob)) return true;
@@ -300,8 +317,9 @@ const execWords = (tok) => (/`|[$<>]\(/.test(tok) ? tok.split(/[\s`$()<>;|&"']+/
 const glued = (tok) => tok.replace(/^[0-9&]*[<>(`]+/, "").replace(/[)`]+$/, "");
 // The only mention context: a QUOTED literal argument when the WHOLE command is one echo/printf with no
 // separator, pipe, redirect, expansion or subexpression anywhere (the segment splitter is not quote-aware, so
-// `cat "x; echo " '.env'` must never look like an echo).
-const isMentionCommand = (cmd) => /^\s*(echo|printf)\s/i.test(cmd) && !/[;&|<>\n$`(){}]/.test(cmd);
+// `cat "x; echo " '.env'` must never look like an echo). Printable ASCII + tab only: CR, U+2028/2029/0085 can
+// separate statements and smart quotes are not modelled.
+const isMentionCommand = (cmd) => /^[\x20-\x7E\t]*$/.test(cmd) && /^\s*(echo|printf)\s/i.test(cmd) && !/[;&|<>$`(){}]/.test(cmd);
 const tokensQ = (seg) => [...seg.matchAll(/"([^"]*)"|'([^']*)'|(\S+)/g)].map((m) => ({ v: m[1] ?? m[2] ?? m[3], quoted: m[3] === undefined }));
 
 function checkShell(rawCommand, cwd, msys = false) {
@@ -414,10 +432,11 @@ process.stdin.on("end", () => {
   if (tool === "Bash" || tool === "PowerShell") {
     checkShell(String(ti.command ?? ""), cwd, tool === "Bash");
   } else if (tool === "Grep" || tool === "Glob") {
-    // Grep returns file CONTENT: refuse an env-file path, or a glob that could match an env file name.
-    // Glob returns names only: refuse only a path or pattern that explicitly names an env file.
+    // Grep returns file CONTENT: refuse an env-file path, or any glob piece that could match an env file name.
+    // Glob returns NAMES only (never content): its check is name-only defence-in-depth, refusing just a path or
+    // pattern that explicitly names an env file; wildcard patterns such as **/.e* stay allowed.
     const p = String(ti.path ?? ""); const g = String((tool === "Grep" ? ti.glob : ti.pattern) ?? "");
-    if (isEnvFile(p) || (tool === "Grep" ? globMayMatchEnv(g) : namesEnv(g))) {
+    if (isEnvFile(p) || (tool === "Grep" ? grepGlobMayMatchEnv(g) : namesEnv(g))) {
       deny(`${tool} on environment files is not allowed (only .env.example).`);
     }
   } else if (["Read", "Edit", "Write", "MultiEdit", "NotebookEdit"].includes(tool)) {
