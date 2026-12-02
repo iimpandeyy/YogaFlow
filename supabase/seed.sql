@@ -1,4 +1,5 @@
--- YogaFlow seed practice content (Issue #8, YF-03; Plan §1.4 D4: 6 Yoga, 3 Breathwork, 3 Meditation).
+-- YogaFlow seed practice content (Issue #8, YF-03; owner decision 2026-12-03 amends Plan §1.4 D4:
+-- 30 Yoga, 8 Breathwork, 3 Meditation).
 -- GENERATED from supabase/seed/practices.json by `npm run seed:generate`. Do not edit by hand.
 --
 -- Applied ONLY by the project owner, after review, in the Supabase SQL Editor, after the
@@ -176,6 +177,621 @@ values
     'Lower your knees to the mat to make the pose lighter. Avoid letting your hips sag or lift high. Stop if you feel pain in your wrists, shoulders, or lower back.',
     '/images/practices/plank-pose.svg',
     'Illustration of a person in Plank Pose, body in one straight line from head to heels, supported on hands and toes',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'warrior-i',
+    'Warrior I',
+    'Yoga',
+    'Beginner',
+    array[
+      'Legs',
+      'Hips'
+    ]::text[],
+    'A standing lunge with the front knee bent, the back foot turned out, and the arms reaching overhead.',
+    array[
+      'Stand at the front of your mat and step your left foot back about one leg''s length.',
+      'Turn your left foot out slightly and press your back heel into the mat.',
+      'Bend your right knee so it points over your right ankle, keeping your back leg straight.',
+      'Face your hips and chest toward the front of the mat and raise your arms overhead.',
+      'Breathe for three to five breaths, then lower your arms, step forward, and repeat on the other side.'
+    ]::text[],
+    'Builds strength in the legs and encourages a tall, steady stance.',
+    'Shorten your stance or bend your front knee less if the pose feels too deep. Keep your hands on your hips if raising your arms is uncomfortable. Stop if you feel pain.',
+    '/images/practices/warrior-i.svg',
+    'Illustration of a person in Warrior I, front knee bent, back leg straight, and arms raised overhead',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'triangle-pose',
+    'Triangle Pose',
+    'Yoga',
+    'Beginner',
+    array[
+      'Legs',
+      'Hips'
+    ]::text[],
+    'A wide standing pose with straight legs, the body tilted to one side, and one arm reaching up.',
+    array[
+      'Stand with your feet wide apart and turn your right foot to point forward along the mat.',
+      'Reach your arms out to the sides at shoulder height.',
+      'Shift your hips back and tilt your upper body toward your right leg.',
+      'Rest your right hand on your shin or a block and reach your left arm toward the ceiling.',
+      'Breathe for three to five breaths, then press into your feet to come up and repeat on the other side.'
+    ]::text[],
+    'A gentle stretch for the legs and the sides of the body that encourages a steady stance.',
+    'Keep a slight bend in your front knee and rest your lower hand higher on your leg or on a block. Look down at the floor if turning your head is uncomfortable. Stop if you feel pain.',
+    '/images/practices/triangle-pose.svg',
+    'Illustration of a person in Triangle Pose, legs wide and straight, body tilted sideways with one hand on the shin and the other arm reaching up',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'extended-side-angle',
+    'Extended Side Angle',
+    'Yoga',
+    'Intermediate',
+    array[
+      'Legs',
+      'Core'
+    ]::text[],
+    'A wide standing pose with the front knee bent, the forearm resting on the thigh, and the top arm reaching long.',
+    array[
+      'Stand with your feet wide apart and turn your right foot to point forward along the mat.',
+      'Bend your right knee so it points over your right ankle, keeping your back leg straight.',
+      'Lean your upper body toward your right leg and rest your right forearm on your right thigh.',
+      'Reach your left arm up and over your ear so your body makes one long line from your back foot to your fingertips.',
+      'Breathe for three to five breaths, then press into your feet to come up and repeat on the other side.'
+    ]::text[],
+    'Builds strength in the legs and stretches the sides of the body.',
+    'Keep your forearm on your thigh rather than reaching for the floor, and shorten your stance if it feels too deep. Lower your top arm if your shoulder tires. Stop if you feel pain.',
+    '/images/practices/extended-side-angle.svg',
+    'Illustration of a person in Extended Side Angle, front knee bent, forearm resting on the thigh, and top arm reaching on a long diagonal',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'tree-pose',
+    'Tree Pose',
+    'Yoga',
+    'Beginner',
+    array[
+      'Legs',
+      'Core'
+    ]::text[],
+    'A standing balance pose on one leg with the other foot resting on the inner calf or ankle.',
+    array[
+      'Stand tall with your feet together and shift your weight into your left foot.',
+      'Turn your right knee out and place your right foot on your inner left calf or ankle, never on the knee.',
+      'Press your foot and leg gently into each other to feel steady.',
+      'Bring your palms together at your chest or raise your arms overhead.',
+      'Breathe for three to five breaths, then lower your foot and repeat on the other side.'
+    ]::text[],
+    'Builds steadiness and focus while standing on one leg, and strengthens the standing leg.',
+    'Stand near a wall or a chair and keep a hand on it for balance. Keep your toes on the floor if lifting your foot feels unsteady. Stop if you feel pain.',
+    '/images/practices/tree-pose.svg',
+    'Illustration of a person balancing in Tree Pose on one leg, the other foot resting on the inner calf and arms raised overhead',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'chair-pose',
+    'Chair Pose',
+    'Yoga',
+    'Beginner',
+    array[
+      'Legs',
+      'Core'
+    ]::text[],
+    'A standing pose with the knees bent and the hips sitting back, as if lowering onto a chair.',
+    array[
+      'Stand with your feet hip-width apart.',
+      'Bend your knees and sit your hips back as if you were lowering onto a chair.',
+      'Lean your upper body slightly forward and keep your back long.',
+      'Raise your arms forward and up alongside your ears, or keep your hands on your hips.',
+      'Breathe for three to five breaths, then press into your feet to stand up.'
+    ]::text[],
+    'Builds strength in the legs and core and warms up the body.',
+    'Bend your knees only as far as feels comfortable and keep them in line with your toes. Stand with your back near a wall for support if needed. Stop if you feel pain in your knees or back.',
+    '/images/practices/chair-pose.svg',
+    'Illustration of a person in Chair Pose, knees bent, hips back, and arms raised forward and up',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'high-lunge',
+    'High Lunge',
+    'Yoga',
+    'Intermediate',
+    array[
+      'Legs',
+      'Hips'
+    ]::text[],
+    'A standing lunge with the front knee bent, the back heel lifted, and the arms reaching up.',
+    array[
+      'Stand at the front of your mat and step your left foot back into a long stance.',
+      'Stay on the ball of your back foot with your back heel lifted.',
+      'Bend your right knee so it points over your right ankle.',
+      'Raise your arms overhead and keep your upper body long.',
+      'Breathe for three to five breaths, then step forward to stand and repeat on the other side.'
+    ]::text[],
+    'Builds strength and steadiness in the legs and stretches the front of the hips.',
+    'Bend your back knee or lower it to the mat for more support, and keep your hands on your front thigh if balance is hard. Stop if you feel pain in your knees or hips.',
+    '/images/practices/high-lunge.svg',
+    'Illustration of a person in High Lunge, front knee bent, back heel lifted, and arms reaching overhead',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'low-lunge',
+    'Low Lunge',
+    'Yoga',
+    'Beginner',
+    array[
+      'Hips',
+      'Legs'
+    ]::text[],
+    'A kneeling lunge with the back knee resting on the mat and the front knee bent, a gentle hip opener.',
+    array[
+      'Start on your hands and knees and step your right foot forward between your hands.',
+      'Lower your left knee to the mat and slide it back a little.',
+      'Lift your upper body and rest your hands on your right thigh.',
+      'Let your hips move gently forward until you feel a stretch at the front of your left hip.',
+      'Breathe for three to five breaths, then step back to your hands and knees and repeat on the other side.'
+    ]::text[],
+    'A gentle stretch for the hips and the front of the legs.',
+    'Place a folded blanket or cushion under your back knee. Keep the movement small and your front knee over your ankle. Stop if you feel pain in your knees or hips.',
+    '/images/practices/low-lunge.svg',
+    'Illustration of a person in Low Lunge, back knee resting on a cushion, front knee bent, and hands resting on the front thigh',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'garland-pose',
+    'Garland Pose',
+    'Yoga',
+    'Intermediate',
+    array[
+      'Hips',
+      'Legs'
+    ]::text[],
+    'A low squat with the feet wide, the knees open, and the hands pressed together at the chest.',
+    array[
+      'Stand with your feet a little wider than your hips and turn your toes out slightly.',
+      'Bend your knees and lower your hips toward the floor.',
+      'Bring your palms together at your chest and rest your elbows against your inner knees.',
+      'Lengthen your back and breathe slowly.',
+      'Hold for three to five breaths, then press into your feet to stand up.'
+    ]::text[],
+    'Opens and stretches the hips and builds strength in the legs.',
+    'Sit on a block or a folded blanket, or place a rolled blanket under your heels, to make the squat lighter. Stop if you feel pain in your knees, ankles, or hips.',
+    '/images/practices/garland-pose.svg',
+    'Illustration of a person in Garland Pose, squatting low with knees wide and palms together at the chest',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'half-split',
+    'Half Split',
+    'Yoga',
+    'Intermediate',
+    array[
+      'Legs'
+    ]::text[],
+    'A kneeling stretch with the front leg straight and the body folding forward over it.',
+    array[
+      'Start in a low lunge with your right foot forward and your left knee on the mat.',
+      'Shift your hips back so they are over your left knee.',
+      'Straighten your right leg and flex your foot so your toes point up.',
+      'Keep your back long and fold forward from your hips, with your hands on the floor or on blocks.',
+      'Breathe for three to five breaths, then bend your front knee to come out and repeat on the other side.'
+    ]::text[],
+    'Stretches the back of the legs and encourages slow, steady breathing.',
+    'Keep a slight bend in your front knee and place your hands on blocks. Add padding under your back knee. Stop if you feel pain in the back of your leg or your knee.',
+    '/images/practices/half-split.svg',
+    'Illustration of a person in Half Split, kneeling on one knee with the front leg straight and hands resting on a block',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'gate-pose',
+    'Gate Pose',
+    'Yoga',
+    'Beginner',
+    array[
+      'Core',
+      'Hips'
+    ]::text[],
+    'A kneeling side stretch with one leg reaching out to the side and one arm arching overhead.',
+    array[
+      'Kneel upright on your mat with your knees under your hips.',
+      'Stretch your right leg out to the side with your foot flat on the floor.',
+      'Rest your right hand on your right leg.',
+      'Breathe in and reach your left arm up, then lean gently to the right.',
+      'Breathe for three to five breaths, then come back to upright and repeat on the other side.'
+    ]::text[],
+    'A gentle stretch for the sides of the body and the hips.',
+    'Place a cushion or folded blanket under your kneeling knee. Keep the side bend small and comfortable. Stop if you feel pain in your knees, hips, or back.',
+    '/images/practices/gate-pose.svg',
+    'Illustration of a person in Gate Pose, kneeling on one knee with the other leg out to the side and one arm arching overhead',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'puppy-pose',
+    'Puppy Pose',
+    'Yoga',
+    'Beginner',
+    array[
+      'Shoulders',
+      'Back'
+    ]::text[],
+    'A kneeling forward stretch with the hips over the knees and the arms reaching forward on the mat.',
+    array[
+      'Start on your hands and knees with your knees under your hips.',
+      'Walk your hands forward a few steps, keeping your hips above your knees.',
+      'Lower your chest toward the mat and rest your forehead on the mat or a cushion.',
+      'Keep your arms long and let your shoulders soften.',
+      'Breathe for five breaths, then walk your hands back to come up.'
+    ]::text[],
+    'A gentle stretch for the shoulders, arms, and back.',
+    'Rest your forehead on a cushion and add padding under your knees. Keep the stretch small if your shoulders feel tight. Stop if you feel pain in your shoulders, neck, or back.',
+    '/images/practices/puppy-pose.svg',
+    'Illustration of a person in Puppy Pose, hips above the knees, chest lowered, and arms stretched forward along the mat',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'cobra-pose',
+    'Cobra Pose',
+    'Yoga',
+    'Beginner',
+    array[
+      'Back'
+    ]::text[],
+    'A gentle backbend lying on the belly, with the hands under the shoulders and the chest lifting slightly.',
+    array[
+      'Lie on your belly with your legs straight behind you and the tops of your feet on the mat.',
+      'Place your hands under your shoulders and keep your elbows close to your body.',
+      'Press your hips and legs gently into the mat.',
+      'Breathe in and lift your head and chest a small way, using your back more than your arms.',
+      'Hold for a few breaths, then slowly lower your chest to the mat.'
+    ]::text[],
+    'Brings gentle movement to the spine and opens the front of the chest.',
+    'Keep the lift small and comfortable, with your elbows bent. Keep your neck long and look at the floor slightly ahead. Stop if you feel pain in your back or neck.',
+    '/images/practices/cobra-pose.svg',
+    'Illustration of a person in Cobra Pose, lying on the belly with hands under the shoulders and the chest gently lifted',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'sphinx-pose',
+    'Sphinx Pose',
+    'Yoga',
+    'Beginner',
+    array[
+      'Back'
+    ]::text[],
+    'A gentle backbend lying on the belly, propped up on the forearms with the elbows under the shoulders.',
+    array[
+      'Lie on your belly with your legs straight behind you.',
+      'Place your elbows under your shoulders and rest your forearms on the mat, pointing forward.',
+      'Press your forearms down and lift your chest.',
+      'Relax your shoulders away from your ears and keep your neck long.',
+      'Breathe for five breaths, then slowly lower your chest to the mat.'
+    ]::text[],
+    'Brings gentle movement to the spine and opens the front of the chest.',
+    'Slide your elbows a little forward to make the backbend smaller. Keep it comfortable and lower down whenever you need. Stop if you feel pain in your back or neck.',
+    '/images/practices/sphinx-pose.svg',
+    'Illustration of a person in Sphinx Pose, lying on the belly and propped up on the forearms with the chest lifted',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'locust-pose',
+    'Locust Pose',
+    'Yoga',
+    'Intermediate',
+    array[
+      'Back',
+      'Core'
+    ]::text[],
+    'A backbend lying on the belly, lifting the chest and legs a little off the mat with the arms by the sides.',
+    array[
+      'Lie on your belly with your arms alongside your body and your palms facing down.',
+      'Rest your forehead on the mat and reach your legs long behind you.',
+      'Breathe in and gently lift your head, chest, and arms a small way off the mat.',
+      'If it feels comfortable, also lift your legs a little.',
+      'Hold for a few breaths, then lower down and rest with your head turned to one side.'
+    ]::text[],
+    'Builds strength in the back and the backs of the legs.',
+    'Keep the lift small and comfortable. Lift only your chest or only your legs to make it lighter, and rest between rounds. Stop if you feel pain in your back or neck.',
+    '/images/practices/locust-pose.svg',
+    'Illustration of a person in Locust Pose, lying on the belly with the chest and legs lifted slightly and arms reaching back',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'bridge-pose',
+    'Bridge Pose',
+    'Yoga',
+    'Beginner',
+    array[
+      'Back',
+      'Legs'
+    ]::text[],
+    'A gentle backbend lying on the back with the knees bent and the hips lifted off the mat.',
+    array[
+      'Lie on your back with your knees bent and your feet flat on the mat, hip-width apart.',
+      'Rest your arms alongside your body with your palms facing down.',
+      'Press into your feet and slowly lift your hips off the mat.',
+      'Keep your knees pointing forward and your neck relaxed.',
+      'Breathe for three to five breaths, then slowly lower your back to the mat.'
+    ]::text[],
+    'Builds strength in the legs and the back and opens the front of the hips.',
+    'Lift your hips only as high as feels comfortable, or rest a block under your hips for support. Keep your head still and do not turn it while your hips are lifted. Stop if you feel pain in your back or neck.',
+    '/images/practices/bridge-pose.svg',
+    'Illustration of a person in Bridge Pose, lying on the back with knees bent, feet on the mat, and hips lifted',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'staff-pose',
+    'Staff Pose',
+    'Yoga',
+    'Beginner',
+    array[
+      'Back',
+      'Core'
+    ]::text[],
+    'A seated pose with the legs straight out in front and the back tall.',
+    array[
+      'Sit on your mat with your legs straight out in front of you.',
+      'Flex your feet so your toes point up.',
+      'Place your hands on the mat beside your hips.',
+      'Press gently into your hands and sit up tall, lifting through the top of your head.',
+      'Breathe for five to eight breaths, then relax your legs.'
+    ]::text[],
+    'Encourages an upright seated posture and builds awareness of the back and core.',
+    'Sit on a folded blanket and bend your knees slightly if your back rounds. Stop if you feel pain in your back or legs.',
+    '/images/practices/staff-pose.svg',
+    'Illustration of a person in Staff Pose, sitting tall with legs straight ahead and hands on the mat beside the hips',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'easy-pose',
+    'Easy Pose',
+    'Yoga',
+    'Beginner',
+    array[
+      'Hips',
+      'Back'
+    ]::text[],
+    'A simple cross-legged seated pose with a tall back and the hands resting on the knees.',
+    array[
+      'Sit on your mat or on a cushion and cross your legs at the shins.',
+      'Let your knees relax down and out to the sides.',
+      'Rest your hands on your knees with your palms facing down or up.',
+      'Sit up tall and relax your shoulders.',
+      'Breathe slowly for one to two minutes, then switch which shin is in front.'
+    ]::text[],
+    'Encourages a calm, steady breath and a gentle opening of the hips.',
+    'Sit on a cushion or folded blanket so your hips are higher than your knees, and place cushions under your knees if needed. Stop if you feel pain in your knees, hips, or back.',
+    '/images/practices/easy-pose.svg',
+    'Illustration of a person in Easy Pose, sitting cross-legged on a cushion with hands resting on the knees',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'butterfly-pose',
+    'Butterfly Pose',
+    'Yoga',
+    'Beginner',
+    array[
+      'Hips'
+    ]::text[],
+    'A seated hip opener with the soles of the feet together and the knees falling out to the sides.',
+    array[
+      'Sit on your mat and bring the soles of your feet together in front of you.',
+      'Let your knees fall open to the sides.',
+      'Hold your feet or ankles with your hands.',
+      'Sit up tall and let your knees relax without pushing them down.',
+      'Breathe for five to eight breaths, then use your hands to bring your knees together.'
+    ]::text[],
+    'A gentle stretch for the hips and inner legs.',
+    'Sit on a folded blanket and move your feet farther from your body to make the stretch lighter. Place cushions under your knees if needed. Stop if you feel pain in your knees or hips.',
+    '/images/practices/butterfly-pose.svg',
+    'Illustration of a person in Butterfly Pose, sitting with the soles of the feet together and knees open to the sides',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'seated-forward-fold',
+    'Seated Forward Fold',
+    'Yoga',
+    'Beginner',
+    array[
+      'Back',
+      'Legs'
+    ]::text[],
+    'A seated pose that folds forward over the legs, with the knees soft.',
+    array[
+      'Sit on your mat with your legs straight out in front of you.',
+      'Bend your knees slightly and flex your feet.',
+      'Breathe in and sit up tall.',
+      'Breathe out and fold forward from your hips, resting your hands on your shins or feet.',
+      'Breathe for five breaths, then slowly roll up to sitting.'
+    ]::text[],
+    'Stretches the back of the legs and the back, and offers a quiet moment to slow down.',
+    'Keep your knees bent as much as you need and sit on a folded blanket. Fold only as far as feels comfortable and keep your back long. Stop if you feel pain in your back or legs.',
+    '/images/practices/seated-forward-fold.svg',
+    'Illustration of a person in Seated Forward Fold, legs extended with knees soft and the body folding forward with hands on the shins',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'supine-twist',
+    'Supine Twist',
+    'Yoga',
+    'Beginner',
+    array[
+      'Back'
+    ]::text[],
+    'A resting twist lying on the back, with the bent knees lowered to one side.',
+    array[
+      'Lie on your back with your knees bent and your feet flat on the mat.',
+      'Stretch your arms out to the sides at shoulder height.',
+      'Breathe out and slowly lower both knees to the right.',
+      'Turn your head to the left if it feels comfortable.',
+      'Breathe for five to eight breaths, then bring your knees back to the center and repeat on the other side.'
+    ]::text[],
+    'A gentle twist for the back that offers a quiet moment to rest.',
+    'Place a cushion under your knees so they do not have to reach the floor. Keep the twist small and comfortable. Stop if you feel pain in your back or neck.',
+    '/images/practices/supine-twist.svg',
+    'Illustration of a person in Supine Twist, lying on the back with bent knees lowered to one side onto a cushion',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'figure-four-stretch',
+    'Figure Four Stretch',
+    'Yoga',
+    'Beginner',
+    array[
+      'Hips'
+    ]::text[],
+    'A hip opener lying on the back, with one ankle crossed over the opposite knee.',
+    array[
+      'Lie on your back with your knees bent and your feet flat on the mat.',
+      'Cross your right ankle over your left knee and let your right knee open to the side.',
+      'Stay here, or hold the back of your left thigh and draw it gently toward you.',
+      'Keep your head and shoulders relaxed on the mat.',
+      'Breathe for five to eight breaths, then uncross your legs and repeat on the other side.'
+    ]::text[],
+    'A gentle stretch for the hips and the outer legs.',
+    'Keep your bottom foot on the floor to make the stretch lighter. Flex the foot of your crossed leg. Stop if you feel pain in your knees or hips.',
+    '/images/practices/figure-four-stretch.svg',
+    'Illustration of a person lying on the back in Figure Four Stretch, one ankle crossed over the opposite bent knee',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'happy-baby',
+    'Happy Baby',
+    'Yoga',
+    'Beginner',
+    array[
+      'Hips'
+    ]::text[],
+    'A playful hip opener lying on the back, with the knees drawn in and the soles of the feet facing up.',
+    array[
+      'Lie on your back and draw your knees in toward your chest.',
+      'Open your knees a little wider than your body.',
+      'Lift your feet so the soles face up and your shins point up.',
+      'Hold your shins, ankles, or the outer edges of your feet and gently rock from side to side if you like.',
+      'Breathe for five to eight breaths, then lower your feet to the mat.'
+    ]::text[],
+    'A gentle stretch for the hips and inner legs that offers a quiet moment to rest.',
+    'Hold the backs of your thighs or your shins if your feet are hard to reach. Keep your head and shoulders on the mat. Stop if you feel pain in your knees, hips, or back.',
+    '/images/practices/happy-baby.svg',
+    'Illustration of a person in Happy Baby, lying on the back with knees drawn in, soles facing up, and hands reaching toward the shins',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'reclined-bound-angle',
+    'Reclined Bound Angle',
+    'Yoga',
+    'Beginner',
+    array[
+      'Hips'
+    ]::text[],
+    'A resting hip opener lying on the back, with the soles of the feet together and the knees falling open.',
+    array[
+      'Lie on your back with your knees bent and your feet flat on the mat.',
+      'Bring the soles of your feet together.',
+      'Let your knees slowly fall open to the sides.',
+      'Rest your arms by your sides or your hands on your belly.',
+      'Breathe slowly for one to two minutes, then use your hands to bring your knees together.'
+    ]::text[],
+    'A gentle stretch for the hips and inner legs that offers a quiet moment to rest.',
+    'Place cushions or folded blankets under your knees so your legs feel fully supported. Move your feet farther from your body to make it lighter. Stop if you feel pain in your knees, hips, or back.',
+    '/images/practices/reclined-bound-angle.svg',
+    'Illustration of a person in Reclined Bound Angle, lying on the back with soles together and knees open, one knee resting on a cushion',
+    'YogaFlow draft text (AI-written, not yet human-reviewed)',
+    'Placeholder: not licensed for release until human review',
+    'Placeholder graphic created for YogaFlow',
+    true
+  ),
+  (
+    'legs-up-the-wall',
+    'Legs-Up-the-Wall',
+    'Yoga',
+    'Beginner',
+    array[
+      'Legs'
+    ]::text[],
+    'A resting pose lying on the back with the legs stretched up and supported by a wall.',
+    array[
+      'Sit sideways with one hip close to a wall.',
+      'Lie back and swing your legs up the wall as you turn to face it.',
+      'Rest your back and head on the mat and let your legs relax against the wall.',
+      'Rest your arms by your sides with your palms facing up.',
+      'Breathe slowly for one to five minutes, then bend your knees, roll to one side, and sit up slowly.'
+    ]::text[],
+    'A restful pose that gently stretches the back of the legs and offers a quiet moment to rest.',
+    'Move your hips a little away from the wall and bend your knees slightly if the backs of your legs feel tight. Keep it gentle and come down slowly. Stop if you feel pain, tingling, or dizziness.',
+    '/images/practices/legs-up-the-wall.svg',
+    'Illustration of a person in Legs-Up-the-Wall, lying on the back with legs resting straight up against a wall',
     'YogaFlow draft text (AI-written, not yet human-reviewed)',
     'Placeholder: not licensed for release until human review',
     'Placeholder graphic created for YogaFlow',
