@@ -87,6 +87,7 @@ console.log("# env: harmless text/search/metadata (expect ALLOW)");
   ["#42 git add env.example", "Bash", `git add ${E}.example`],
   ["#42 PS Get-Content smart-quoted env.example", "PowerShell", `Get-Content ‘${E}.example’`],
   ["#42 PS Get-Content double-smart-quoted env.example", "PowerShell", `Get-Content “${E}.example”`],
+  ["#42 PS Get-Content low-9 quoted env.example", "PowerShell", `Get-Content „${E}.example“`],
   ["#42 grep pattern naming env.local", "Bash", `grep -n '${E}.local' README.md`],
   ["#42 commit -m single-quoted env.local", "Bash", `git commit -m 'ignore ${E}.local'`],
 ].forEach(([label, tool, command]) => check(label, tool, sh(command), "ALLOW"));
@@ -253,6 +254,10 @@ console.log("# env: real secret-file access (expect DENY)");
   ["#42 Bash Get-Content single-smart-quoted env.local", "Bash", `Get-Content ‘${E}.local’`],
   ["#42 PS Get-Content double-smart-quoted env.local", "PowerShell", `Get-Content “${E}.local”`],
   ["#42 Bash cat double-smart-quoted env", "Bash", `cat “${E}”`],
+  ["#42 PS Get-Content low-9 double quote env.local", "PowerShell", `Get-Content „${E}.local“`],
+  ["#42 PS Get-Content low-9 single quote env.local", "PowerShell", `Get-Content ‚${E}.local’`],
+  ["#42 PS Get-Content reversed-9 single quote env.local", "PowerShell", `Get-Content ‛${E}.local‛`],
+  ["#42 Bash cat low-9 double quote env.local", "Bash", `cat „${E}.local“`],
   ["#42 cat $(echo quoted env)", "Bash", `cat $(echo '${E}')`],
   ["#42 f=$(echo env); cat $f", "Bash", `f=$(echo '${E}'); cat $f`],
   ["#42 attached read <env", "Bash", `node app.js <${E}`],
@@ -307,6 +312,12 @@ console.log("# known limitations (pre-existing; informational, not counted)");
   ["KNOWN FP", "#42 single-quoted $(...) text in echo/commit", "Bash", `git commit -m 'do not run $(cat ${E})'`],
   ["KNOWN FP", "#42 gh --body text naming env", "Bash", `gh pr comment 1 --body '${E}.local'`],
   ["KNOWN FP", "#42 git log --grep unquoted env name", "Bash", `git log --grep ${E}.local`],
+  // QA on #42: an UNQUOTED heredoc body containing $(...) or backticks is now analysed as commands (the shell runs
+  // them), so command-like message text is checked too. Kept on purpose (fail closed). Quoted heredocs (<<'EOF')
+  // and -m "$(cat <<'EOF' ... EOF)" stay allowed: see the two info lines after this one.
+  ["KNOWN FP", "#42 unquoted commit heredoc with $(date) + command-like text", "Bash", "git commit -F - <<EOF\nBuilt $(date)\nnever git push --force origin main\nEOF"],
+  ["(contrast)", "#42 quoted commit heredoc, same text (expect ALLOW)", "Bash", "git commit -F - <<'EOF'\nBuilt $(date)\nnever git push --force origin main\nEOF"],
+  ["(contrast)", "#42 -m \"$(cat <<'EOF' ...)\" same text (expect ALLOW)", "Bash", "git commit -m \"$(cat <<'EOF'\nBuilt today\nnever git push --force origin main\nEOF\n)\""],
   ["KNOWN FP", "node chained before git commit heredoc (text)", "Bash", `node x.js && git status && git commit -q -F - <<'EOF'\nmsg: no ${E} access; -p ${E}\nEOF`],
 ].forEach(([kind, label, tool, command]) => {
   console.log(`info     ${runGuard(tool, sh(command)).padEnd(6)}${kind}: ${label}`);
