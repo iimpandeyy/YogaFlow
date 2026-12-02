@@ -26,7 +26,7 @@
 </g>
 <ellipse cx="310" cy="390" rx="210" ry="10" fill="#24443A" opacity=".08"/>
 <rect x="110" y="370" width="400" height="14" rx="7" fill="#C9785A"/>
-<path d="M214 338L188 268" fill="none" stroke="#2F5D46" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M214 338L176 318" fill="none" stroke="#2F5D46" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
 <ellipse cx="420" cy="366" rx="34" ry="7" fill="#C9785A" opacity=".45"/>
 <path d="M328 340L426 318L400 350" fill="none" stroke="#2F5D46" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M332 348L432 332L404 362" fill="none" stroke="#24443A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>

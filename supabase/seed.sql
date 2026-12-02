@@ -217,7 +217,7 @@ values
       'Legs',
       'Hips'
     ]::text[],
-    'A wide standing pose with straight legs, the body tilted to one side, and one arm reaching up.',
+    'A wide standing pose with long legs, the body tilted to one side, and one arm reaching up.',
     array[
       'Stand with your feet wide apart and turn your right foot to point forward along the mat.',
       'Reach your arms out to the sides at shoulder height.',
@@ -228,7 +228,7 @@ values
     'A gentle stretch for the legs and the sides of the body that encourages a steady stance.',
     'Keep a slight bend in your front knee and rest your lower hand higher on your leg or on a block. Look down at the floor if turning your head is uncomfortable. Stop if you feel pain.',
     '/images/practices/triangle-pose.svg',
-    'Illustration of a person in Triangle Pose, legs wide and straight, body tilted sideways with one hand on the shin and the other arm reaching up',
+    'Illustration of a person in Triangle Pose, legs wide and long, body tilted sideways with one hand on the shin and the other arm reaching up',
     'YogaFlow draft text (AI-written, not yet human-reviewed)',
     'Placeholder: not licensed for release until human review',
     'Placeholder graphic created for YogaFlow',
@@ -274,7 +274,7 @@ values
       'Stand tall with your feet together and shift your weight into your left foot.',
       'Turn your right knee out and place your right foot on your inner left calf or ankle, never on the knee.',
       'Press your foot and leg gently into each other to feel steady.',
-      'Bring your palms together at your chest or raise your arms overhead.',
+      'Rest your hands on your hips, bring them loosely together in front of your chest, or raise your arms overhead.',
       'Breathe for three to five breaths, then lower your foot and repeat on the other side.'
     ]::text[],
     'Builds steadiness and focus while standing on one leg, and strengthens the standing leg.',
@@ -373,18 +373,18 @@ values
       'Hips',
       'Legs'
     ]::text[],
-    'A low squat with the feet wide, the knees open, and the hands pressed together at the chest.',
+    'A low squat with the feet wide, the knees open, and the hands loosely joined in front of the chest.',
     array[
       'Stand with your feet a little wider than your hips and turn your toes out slightly.',
       'Bend your knees and lower your hips toward the floor.',
-      'Bring your palms together at your chest and rest your elbows against your inner knees.',
+      'Bring your hands loosely together in front of your chest and rest your elbows against your inner knees.',
       'Lengthen your back and breathe slowly.',
       'Hold for three to five breaths, then press into your feet to stand up.'
     ]::text[],
     'Opens and stretches the hips and builds strength in the legs.',
     'Sit on a block or a folded blanket, or place a rolled blanket under your heels, to make the squat lighter. Stop if you feel pain in your knees, ankles, or hips.',
     '/images/practices/garland-pose.svg',
-    'Illustration of a person in Garland Pose, squatting low with knees wide and palms together at the chest',
+    'Illustration of a person in Garland Pose, squatting low with knees wide and hands loosely joined in front of the chest',
     'YogaFlow draft text (AI-written, not yet human-reviewed)',
     'Placeholder: not licensed for release until human review',
     'Placeholder graphic created for YogaFlow',
@@ -409,7 +409,7 @@ values
     'Stretches the back of the legs and encourages slow, steady breathing.',
     'Keep a slight bend in your front knee and place your hands on blocks. Add padding under your back knee. Stop if you feel pain in the back of your leg or your knee.',
     '/images/practices/half-split.svg',
-    'Illustration of a person in Half Split, kneeling on one knee with the front leg straight and hands resting on a block',
+    'Illustration of a person in Half Split, kneeling on one knee with the front leg long and hands resting on a block',
     'YogaFlow draft text (AI-written, not yet human-reviewed)',
     'Placeholder: not licensed for release until human review',
     'Placeholder graphic created for YogaFlow',

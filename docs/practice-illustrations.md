@@ -12,8 +12,8 @@
   style) were made on **2026-12-03**, so every one of the 30 Yoga practices has its own image.
 - Each Yoga figure shows a beginner-friendly version of its pose that matches the practice's
   caution text: for example soft knees, a hand on the shin rather than the floor, a foot on the
-  calf rather than the knee, small backbends, and props (a block, cushions, a wall) where the
-  caution suggests them. Props use the terracotta accent color.
+  calf rather than the knee, and small backbends. Props (blocks, cushions, a wall) appear in
+  several illustrations, in the terracotta accent color.
 - No third-party sources: no stock art, icon sets, tracing, scraping, fonts, or external references.
 - The files contain no text, scripts, embedded images, or remote links. A unit test
   (`tests/unit/practice-images.test.ts`) enforces this and the 6 KB size limit per file.
