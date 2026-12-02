@@ -1,6 +1,6 @@
 import { EmptyState } from "@/components/states/empty-state";
 import { FailureState } from "@/components/states/failure-state";
-import type { PracticeListResult, PracticeType } from "@/lib/content";
+import type { Practice, PracticeListResult, PracticeType } from "@/lib/content";
 import { PracticeCard } from "./practice-card";
 
 type PracticeLibraryProps = {
@@ -51,17 +51,33 @@ export function PracticeLibrary({ type, result, basePath, selectHint }: Practice
   return (
     <>
       {selectHint ? <p className="mb-4 text-slate-700">{selectHint}</p> : null}
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {result.data.map((practice) => (
-          <li key={practice.slug} className="min-w-0">
-            <PracticeCard
-              practice={practice}
-              href={`${basePath}/${encodeURIComponent(practice.slug)}`}
-              headingLevel={2}
-            />
-          </li>
-        ))}
-      </ul>
+      <PracticeGrid practices={result.data} basePath={basePath} />
     </>
+  );
+}
+
+/**
+ * The responsive card grid used by every library, including the filtered Yoga list (#12).
+ * Card titles are h2 because the calling page owns the h1.
+ */
+export function PracticeGrid({
+  practices,
+  basePath,
+}: {
+  practices: readonly Practice[];
+  basePath: string;
+}) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {practices.map((practice) => (
+        <li key={practice.slug} className="min-w-0">
+          <PracticeCard
+            practice={practice}
+            href={`${basePath}/${encodeURIComponent(practice.slug)}`}
+            headingLevel={2}
+          />
+        </li>
+      ))}
+    </ul>
   );
 }

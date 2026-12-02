@@ -26,3 +26,15 @@ export {
   type Practice,
   type PracticeType,
 } from "./types";
+export {
+  EMPTY_YOGA_FILTERS,
+  availableBodyFocus,
+  availableDifficulties,
+  filterPractices,
+  hasActiveFilters,
+  matchesQuery,
+  normalizeSearchText,
+  resultCountLabel,
+  searchTerms,
+  type YogaFilters,
+} from "./search";

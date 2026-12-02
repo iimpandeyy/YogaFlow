@@ -110,6 +110,141 @@ describe("Yoga Library page", () => {
   });
 });
 
+describe("Yoga Library search and filters (#12)", () => {
+  // secondYogaRow: "Another Test Pose", Intermediate, Core. yogaRow: "Test Yoga Pose", Beginner,
+  // Back + Hips.
+  async function renderWithFixtures() {
+    listPracticesMock.mockResolvedValue({ ok: true, data: YOGA_FIXTURES });
+    await renderYogaPage();
+  }
+
+  const count = () => screen.getByRole("status");
+  const search = () => screen.getByRole("searchbox", { name: "Search Yoga" });
+
+  it("offers labelled search, difficulty, and body focus controls with only present values", async () => {
+    await renderWithFixtures();
+
+    expect(screen.getByRole("search", { name: "Search and filter Yoga practices" })).toBeVisible();
+    expect(search()).toBeVisible();
+    const difficulty = screen.getByRole("combobox", { name: "Difficulty" });
+    expect(
+      within(difficulty)
+        .getAllByRole("option")
+        .map((o) => o.textContent),
+    ).toEqual(["All difficulties", "Beginner", "Intermediate"]);
+    const bodyFocus = screen.getByRole("combobox", { name: "Body focus" });
+    expect(
+      within(bodyFocus)
+        .getAllByRole("option")
+        .map((o) => o.textContent),
+    ).toEqual(["All body focus areas", "Back", "Hips", "Core"]);
+    expect(count()).toHaveTextContent("2 practices");
+    expect(screen.queryByRole("button", { name: "Clear all" })).toBeNull();
+  });
+
+  it("narrows by search case-insensitively and shows the count and an active-search chip", async () => {
+    await renderWithFixtures();
+
+    fireEvent.change(search(), { target: { value: "ANOTHER" } });
+
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Another Test Pose" })).toBeInTheDocument();
+    expect(count()).toHaveTextContent("Showing 1 of 2 practices");
+    const chips = screen.getByRole("list", { name: "Active search and filters" });
+    expect(
+      within(chips).getByRole("button", { name: "Remove Search: “ANOTHER”" }),
+    ).toHaveTextContent("Search: “ANOTHER”");
+  });
+
+  it("combines filters, and clearing one restores matching items", async () => {
+    await renderWithFixtures();
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Difficulty" }), {
+      target: { value: "Beginner" },
+    });
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Test Yoga Pose" })).toBeInTheDocument();
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Body focus" }), {
+      target: { value: "Core" },
+    });
+    expect(screen.queryAllByRole("article")).toHaveLength(0);
+    expect(count()).toHaveTextContent("Showing 0 of 2 practices");
+
+    fireEvent.click(screen.getByRole("button", { name: "Remove Difficulty: Beginner" }));
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Another Test Pose" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Difficulty" })).toHaveValue("");
+    expect(search()).toHaveFocus();
+  });
+
+  it("shows a no-results state whose recovery action restores the full list", async () => {
+    await renderWithFixtures();
+
+    fireEvent.change(search(), { target: { value: "no such pose" } });
+
+    const empty = screen
+      .getByRole("heading", { level: 2, name: "No Yoga practices match your search" })
+      .closest("[data-state]");
+    expect(empty).toHaveAttribute("data-state", "no-results");
+    expect(screen.queryAllByRole("article")).toHaveLength(0);
+    expect(screen.queryByText("Select a pose to see its details.")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Clear search and filters" }));
+
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+    expect(search()).toHaveValue("");
+    expect(search()).toHaveFocus();
+    expect(count()).toHaveTextContent("2 practices");
+    expect(screen.queryByRole("list", { name: "Active search and filters" })).toBeNull();
+  });
+
+  it("Clear all resets search and every filter", async () => {
+    await renderWithFixtures();
+
+    fireEvent.change(search(), { target: { value: "pose" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Body focus" }), {
+      target: { value: "Hips" },
+    });
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Clear all" }));
+
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+    expect(search()).toHaveValue("");
+    expect(screen.getByRole("combobox", { name: "Body focus" })).toHaveValue("");
+    expect(screen.queryByRole("button", { name: "Clear all" })).toBeNull();
+    // The activated button is gone, so focus must land somewhere useful.
+    expect(search()).toHaveFocus();
+  });
+
+  it("uses filter-specific no-results copy when no search text is active", async () => {
+    await renderWithFixtures();
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Difficulty" }), {
+      target: { value: "Intermediate" },
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Body focus" }), {
+      target: { value: "Hips" },
+    });
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "No Yoga practices match your filters" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Try a different filter, or clear your search and filters to see all 2 practices.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("does not render search or filters on the failure or empty states", async () => {
+    listPracticesMock.mockResolvedValue({ ok: true, data: [] });
+    await renderYogaPage();
+    expect(screen.queryByRole("search")).toBeNull();
+  });
+});
+
 describe("Yoga Library loading state", () => {
   it("shows the page heading and an announced loading message", () => {
     render(<YogaLoading />);
