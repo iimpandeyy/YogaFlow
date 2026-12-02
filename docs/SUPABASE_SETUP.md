@@ -39,6 +39,15 @@ content with `is_placeholder = true`. It must be human-reviewed before the cours
 Do not edit seed content in the editor. Change `supabase/seed/practices.json` in the repository, run
 `npm run seed:generate` to rebuild `supabase/seed.sql`, get it reviewed, and run the new `seed.sql`.
 
+### Later content migrations
+
+Content-only migrations added after the first one (for example
+`supabase/migrations/20261202000000_practice_image_alt.sql`, which sets descriptive image alt text, #40)
+are applied the same way: paste the file into a new SQL Editor query and click **Run**, test project
+first, then production. Re-running the current `supabase/seed.sql` gives the same result. A fresh setup
+that runs the current `seed.sql` already includes these changes. Check with
+`select slug, image_alt from public.practices order by slug;`. Only the project owner applies them.
+
 ## 4. Find the two values
 
 In the Supabase dashboard, open **Project Settings** → **API** (or **Data API** / **API Keys**):
