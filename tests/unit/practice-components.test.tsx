@@ -250,6 +250,48 @@ describe("PracticeDetailLayout", () => {
   });
 });
 
+describe("PracticeImage (Issue #56 full-frame WebP images)", () => {
+  const webpYoga = toPractice({
+    ...yogaRow,
+    slug: "test-webp-pose",
+    image_path: "/images/practices/test-webp-pose.webp",
+    image_alt: "AI-generated wellness graphic of a test pose",
+  });
+
+  it.each([
+    ["card", () => render(<PracticeCard practice={webpYoga} href="/details/test-webp-pose" />)],
+    ["detail", () => render(<PracticeDetailLayout practice={webpYoga} />)],
+  ] as const)(
+    "shows a WebP image whole in the %s view: 4:3, contained, no zoom, badge bottom-right",
+    (_view, renderView) => {
+      renderView();
+      const img = screen.getByRole("img", { name: webpYoga.image.alt });
+      expect(img).toHaveClass("object-contain");
+      expect(img).not.toHaveClass("object-cover");
+      expect(img.className).not.toMatch(/scale-/);
+      const frame = img.parentElement!;
+      expect(frame).toHaveAttribute("data-image-fit", "contain");
+      expect(frame).toHaveClass("aspect-[4/3]", "w-full", "bg-sand-50");
+      const badge = within(frame).getByText("AI-generated visual");
+      expect(badge).toBeVisible();
+      expect(badge.parentElement).toHaveClass("right-2", "bottom-2");
+    },
+  );
+
+  it("keeps the SVG illustration look: cover fit, type surface, badge top-left", () => {
+    render(<PracticeCard practice={yoga} href="/details/test-yoga-pose" />);
+    const img = screen.getByRole("img", { name: yoga.image.alt });
+    expect(img).toHaveClass("object-cover");
+    const frame = img.parentElement!;
+    expect(frame).toHaveAttribute("data-image-fit", "cover");
+    expect(frame).not.toHaveClass("bg-sand-50");
+    expect(within(frame).getByText("AI-generated visual").parentElement).toHaveClass(
+      "top-2",
+      "left-2",
+    );
+  });
+});
+
 describe("EmptyState", () => {
   it("renders the title, message, and an optional path back", () => {
     render(
