@@ -347,7 +347,9 @@ effects; no arrows, diagrams, or overlays. The feeling of the practice comes onl
 ## 8. Home hero
 
 One premium hero scene for the Home page (Issue #57, YF-27). It is **not a practice entry** and has
-no slug. It follows the shared art direction (§3) and negative prompt (§4), except that it is
+no slug. The concept below was **approved by the owner on 2026-12-03** (realistic synthetic man in
+his fifties in Easy Pose; calm sunlit sage-and-cream studio; generous negative space for the
+headline and calls to action). It follows the shared art direction (§3) and negative prompt (§4), except that it is
 delivered in two crops instead of 4:3.
 
 **Prompt:** A calm, sunlit, minimal studio in sage and cream tones with soft morning daylight from
@@ -391,7 +393,8 @@ The owner confirmed the following on **2026-12-03**. They replace the earlier de
 | Plank Pose depiction | **Full plank** on hands and toes, matching the practice instructions (not the knees-down variant). |
 | Provenance metadata | Owner's words: "Keep provenance metadata for every generated asset". How this is met after WebP conversion is a proposed interpretation in §10, item 6, **owner to confirm**; it is not decided here. |
 | Generator choice and terms | **Chosen by the owner**, recorded per asset in `image-intake/provenance.json` and carried into `docs/image-provenance.json`. |
-| Disclosure wording | Image disclosure becomes "AI-generated visual" (UI change in Issue #58, not in this manifest). |
+| Disclosure wording | Image disclosure becomes "AI-generated visual" (UI change in Issue #58, not in this manifest). Recorded in POLICY §6 as the approved label; the detail page adds "This practice's text and visual were created with AI and have not yet been reviewed by a person." only while `is_placeholder = true`. |
+| Home hero concept | **Approved** as proposed in §8: a realistic synthetic man in his fifties in Easy Pose, in a calm sunlit sage-and-cream wellness studio, with generous negative space for the YogaFlow headline and calls to action. |
 | Fallback | All existing SVG illustrations stay in the repository as rollback and fallback. |
 
 ## 10. Owner intake guide
