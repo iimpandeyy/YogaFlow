@@ -382,6 +382,36 @@ export function isInsideDir(parent: string, child: string): boolean {
   return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
 }
 
+/**
+ * Decides whether `outRoot` is an acceptable output root: the repository root itself, or a folder
+ * outside the repository. Compares both the typed paths and the real paths, so a junction or
+ * symbolic link outside the repository that points into it is refused. When `outRoot` does not
+ * exist yet, the real path of its nearest existing ancestor is used.
+ */
+export function isAllowedOutRoot(
+  repoRoot: string,
+  outRoot: string,
+  fs: Pick<OutputFs, "exists" | "realpath">,
+): boolean {
+  const typedOk = outRoot === repoRoot || !isInsideDir(repoRoot, outRoot);
+  if (!typedOk) return false;
+  let ancestor = outRoot;
+  while (!fs.exists(ancestor)) {
+    const up = dirname(ancestor);
+    if (up === ancestor) return true; // Nothing on the path exists, so nothing can link into the repo.
+    ancestor = up;
+  }
+  let realOut: string;
+  let realRepo: string;
+  try {
+    realOut = join(fs.realpath(ancestor), relative(ancestor, outRoot));
+    realRepo = fs.realpath(repoRoot);
+  } catch {
+    return false; // For example a dangling link: refuse rather than guess where it points.
+  }
+  return relative(realRepo, realOut) === "" || !isInsideDir(realRepo, realOut);
+}
+
 /** The file system functions `findUnsafeOutputParent` needs (injected so tests can fake them). */
 export interface OutputFs {
   exists(path: string): boolean;

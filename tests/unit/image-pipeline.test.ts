@@ -9,6 +9,7 @@ import {
   extensionMatchesFormat,
   findSensitiveContent,
   findUnsafeOutputParent,
+  isAllowedOutRoot,
   type OutputFs,
   HERO_TARGETS,
   isWebp,
@@ -280,6 +281,57 @@ describe("owner provenance entries", () => {
       ),
     ).toEqual([]);
     expect(findSensitiveContent("Image model v3.1 (2026-11 release)")).toEqual([]);
+  });
+});
+
+describe("--out root decision", () => {
+  const repo = resolve("/yf-repo");
+  const scratch = resolve("/yf-scratch");
+
+  function fakeFs(existing: string[], real: Record<string, string> = {}) {
+    return {
+      exists: (path: string) => existing.includes(path),
+      realpath: (path: string) => real[path] ?? path,
+    };
+  }
+
+  it("allows the repository root and folders outside the repository", () => {
+    expect(isAllowedOutRoot(repo, repo, fakeFs([repo]))).toBe(true);
+    expect(isAllowedOutRoot(repo, scratch, fakeFs([repo, scratch]))).toBe(true);
+    expect(isAllowedOutRoot(repo, join(scratch, "new", "out"), fakeFs([repo, scratch]))).toBe(true);
+  });
+
+  it("refuses a typed path inside the repository", () => {
+    expect(isAllowedOutRoot(repo, join(repo, "public"), fakeFs([repo]))).toBe(false);
+  });
+
+  it("refuses a junction outside the repository whose real path is inside it", () => {
+    const junction = join(scratch, "x");
+    const fs = fakeFs([repo, scratch, junction], { [junction]: join(repo, ".next", "t") });
+    expect(isAllowedOutRoot(repo, junction, fs)).toBe(false);
+  });
+
+  it("refuses a not-yet-created folder below such a junction", () => {
+    const junction = join(scratch, "x");
+    const fs = fakeFs([repo, scratch, junction], { [junction]: join(repo, ".next") });
+    expect(isAllowedOutRoot(repo, join(junction, "new"), fs)).toBe(false);
+  });
+
+  it("refuses when a real path cannot be resolved, such as a dangling link", () => {
+    const junction = join(scratch, "x");
+    const fs = fakeFs([repo, scratch, junction]);
+    fs.realpath = (path: string) => {
+      if (path === junction) throw new Error("ENOENT");
+      return path;
+    };
+    expect(isAllowedOutRoot(repo, junction, fs)).toBe(false);
+  });
+
+  it("allows a link outside the repository that points at the repository root itself", () => {
+    const link = join(scratch, "repo-link");
+    expect(isAllowedOutRoot(repo, link, fakeFs([repo, scratch, link], { [link]: repo }))).toBe(
+      true,
+    );
   });
 });
 
