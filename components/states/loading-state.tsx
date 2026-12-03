@@ -42,11 +42,11 @@ export function LoadingState({
           </div>
         </div>
       ) : (
-        <ul aria-hidden="true" className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        <ul aria-hidden="true" className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {Array.from({ length: placeholderCount }, (_, index) => (
             <li
               key={index}
-              className="overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-card motion-safe:animate-pulse"
+              className="overflow-hidden rounded-[1.25rem] border border-sand-200 bg-white shadow-card motion-safe:animate-pulse"
             >
               <div className="aspect-[4/3] bg-sand-100" />
               <div className="space-y-3 p-5">

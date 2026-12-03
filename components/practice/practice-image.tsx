@@ -25,7 +25,8 @@ export function PracticeImage({
   variant = "card",
 }: PracticeImageProps) {
   const frame =
-    variant === "card" ? "rounded-t-2xl" : "rounded-3xl shadow-card ring-1 ring-black/5";
+    // A card clips its own image to its rounded corners, so the card frame adds none here.
+    variant === "card" ? "" : "rounded-3xl shadow-card ring-1 ring-black/5";
   return (
     <div
       className={`relative aspect-[4/3] overflow-hidden ${typeTheme(practice.type).surface} ${frame}`}
@@ -39,7 +40,7 @@ export function PracticeImage({
         preload={preload}
         className={`block h-full w-full object-cover ${
           variant === "card"
-            ? "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
+            ? "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.04]"
             : ""
         }`}
       />

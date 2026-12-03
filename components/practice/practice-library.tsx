@@ -50,7 +50,7 @@ export function PracticeLibrary({ type, result, basePath, selectHint }: Practice
 
   return (
     <>
-      {selectHint ? <p className="mb-5 text-muted">{selectHint}</p> : null}
+      {selectHint ? <p className="mb-6 text-muted">{selectHint}</p> : null}
       <PracticeGrid practices={result.data} basePath={basePath} />
     </>
   );
@@ -70,7 +70,7 @@ export function PracticeGrid({
   return (
     <ul
       role="list"
-      className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7 motion-safe:animate-enter"
+      className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 motion-safe:animate-enter"
     >
       {practices.map((practice) => (
         <li key={practice.slug} className="min-w-0">
