@@ -20,6 +20,9 @@ test-results/
 blob-report/
 playwright/.cache/
 
+# Owner-provided source images for the image pipeline (Issues #56, #57); never committed
+/image-intake/
+
 # OS and logs
 .DS_Store
 npm-debug.log*

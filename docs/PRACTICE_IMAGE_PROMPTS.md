@@ -1,29 +1,39 @@
 # Practice Image Prompts
 
-> **Status:** Planning document only. Issue #52 (YF-25). **No images have been generated.**
-> Generating any image from this manifest needs a separate, explicit owner decision.
+> **Status:** Realistic-image pass **approved by the owner on 2026-12-03** (Route A: the owner
+> generates the images outside the app and provides the files). Issue #52 (YF-25) created this
+> manifest; Issues #56 (YF-26, practices) and #57 (YF-27, Home hero) use it.
+> **No realistic images exist in the repository yet.** The SVG illustrations stay as the fallback.
 
 ## 1. Purpose and status
 
-- This manifest prepares a **future, separately approved realistic-image pass** for the Yoga and
-  Breathwork practices, so every image can later be produced with one consistent art direction.
-- Nothing has been generated, downloaded, or added to the repository by this document. The site
-  currently uses the original SVG placeholder illustrations described in
-  [practice-illustrations.md](practice-illustrations.md).
-- Scope: the 30 Yoga and 8 Breathwork practices in `supabase/seed/practices.json`, one entry per
-  slug. **Meditation is out of scope** for this manifest; its practices keep their current
-  illustrations unless a later Issue says otherwise.
-- `tests/unit/practice-image-prompts.test.ts` checks that every Yoga and Breathwork slug in the
-  seed appears here exactly once, and that no other slug appears.
+- This manifest drives the **owner-approved realistic-image pass** (owner decision 2026-12-03,
+  Route A) for all 41 practices and the Home hero, so every image is produced with one consistent
+  art direction.
+- **Route A:** the owner generates every image with a generator of their choice, outside the app,
+  and provides the files through the intake folder (§10). No stock photography. No generator API
+  key, token, or credential is used by, or stored in, the app or the repository. Agents do not
+  generate images.
+- The original SVG illustrations described in
+  [practice-illustrations.md](practice-illustrations.md) **remain in the repository** as the
+  rollback and fallback. The site keeps using them until the owner applies the content migration
+  that points `image_path` at the new WebP files.
+- Scope: all 41 practices in `supabase/seed/practices.json` (30 Yoga, 8 Breathwork, and
+  3 Meditation), one entry per slug, plus one Home hero scene (§8), which is not a practice entry.
+- `tests/unit/practice-image-prompts.test.ts` checks that every Yoga, Breathwork, and Meditation
+  slug in the seed appears here exactly once, with its seed title, in its type's section; that no
+  other slug appears; and that the Home hero section and the owner intake guide exist.
 
 ## 2. Governance
 
-- **Separate owner decision.** Using an image generator is a new external service (CLAUDE.md §5).
-  No agent generates images from this manifest until the owner approves the generator, its terms,
-  and the pass itself.
+- **Owner decision recorded.** Using an image generator is a new external service (CLAUDE.md §5).
+  The owner approved the pass on 2026-12-03 (Route A, §9) and chooses the generator; the
+  generator, model/version, date, and terms are recorded **per asset** (§10). Agents never
+  generate images or call a generator.
 - **AI-made imagery stays placeholder.** Every generated image is AI-made. The practice keeps
-  `is_placeholder = true` and the visible Placeholder label until the owner reviews the image
-  (POLICY §6; RC-11, OQ-02). Agents never mark content reviewed.
+  `is_placeholder = true` and a visible disclosure until the owner reviews the image
+  (POLICY §6; RC-11, OQ-02). Per the owner decision of 2026-12-03, the on-image disclosure wording
+  becomes "AI-generated visual"; Issue #58 changes the UI. Agents never mark content reviewed.
 - **Record provenance.** For each image, record the generator and model/version, the generation
   date, and the licence or terms of use in the practice's `source`, `license`, and
   `image_attribution` fields. Content changes are proposed as seed/migration files and applied
@@ -56,8 +66,8 @@ Prepend this block to every prompt:
 
 Each prompt below describes the body position directly rather than relying on the pose name, so a
 generator does not draw the animal, object, or person a name refers to. Every entry names an age,
-a build, and a skin tone (light, olive, medium-brown, or deep brown); these are spread across both
-sections and genders.
+a build, and a skin tone (light, olive, medium-brown, or deep brown); these are spread across all
+practice sections and genders.
 
 ## 4. Shared negative prompt
 
@@ -309,33 +319,168 @@ breathing posture, hands placed for the technique. No arrows, diagrams, or overl
 - **Framing:** Seated on a chair: front view at chest height, full body including the chair and feet.
 - **Alt text (draft):** Photo of a person sitting on a chair with eyes and lips softly closed and hands resting in the lap.
 
-## 7. Decisions to confirm before generating
+## 7. Meditation practices
 
-When approving the generation pass, the owner confirms or changes each default below. Nothing is
-generated until then.
+Meditation scenes show one calm adult seated (cushion or chair) or reclined, in a quiet, natural
+posture that matches the practice instructions. No religious symbols, statues, beads, candles, or
+altars; no glow, light bands, halos, hearts, or other symbolic effects; no arrows, diagrams, or
+overlays. The feeling of the practice comes only from posture and a calm, relaxed expression.
 
-| Decision | Default | Alternative |
-|---|---|---|
-| Garland Pose hand position | Forearms resting lightly against the inner knees, hands loosely joined in front of the chest | Owner-specified position |
-| Plank Pose depiction | Full plank on hands and toes, matching the practice instructions | Knees-down plank variant |
-| Provenance metadata | Keep any AI-provenance marking the generator embeds | Owner-specified handling |
-| Generator choice and terms | None chosen; owner decides | — |
+### `breath-awareness-meditation` · Breath Awareness Meditation
 
-## 8. Generation and integration checklist
+- **Prompt:** A woman in her forties with olive skin and a medium build sits cross-legged on a cushion with her back upright, hands resting loosely in her lap, shoulders relaxed, and eyes softly closed.
+- **Framing:** Seated: front view at chest height, full body including the cushion, with calm empty space around the figure.
+- **Alt text (draft):** Photo of a person sitting cross-legged on a cushion with an upright back, hands resting in the lap and eyes closed.
 
-Only after the owner approves the generator and the pass:
+### `body-scan-meditation` · Body Scan Meditation
 
-1. Generate each image from the shared art direction, the practice prompt, and the shared negative
-   prompt. Reject any result that shows unsafe alignment, distorted anatomy, more than one person,
-   text, logos, or an identifiable real person.
-2. Resize to two sizes, 4:3: **1280×960** (detail) and **640×480** (cards).
-3. Export as **WebP** (quality about 75–80) with a **JPEG** fallback (quality about 80) only if the
-   owner wants one. Strip personal or location metadata; keep any AI-provenance marking the
-   generator embeds. Aim for roughly 150 KB or less at 1280×960 and 60 KB or less at 640×480.
-4. Name files by slug, for example `public/images/practices/tree-pose.webp` and
-   `public/images/practices/tree-pose-640.webp`. Commit them as static repository assets.
-5. Propose seed/migration updates for `image_path`, `image_alt`, `source`, `license`, and
-   `image_attribution` (generator, model/version, date, and terms). Keep `is_placeholder = true`.
-6. Update `tests/unit/practice-images.test.ts` (and its size and format rules) for the new file type, then run `npm run lint`,
-   `npm run typecheck`, `npm run test`, and `npm run build`.
-7. Request owner review of every image and its alt text. Only the owner clears `is_placeholder`.
+- **Prompt:** A man in his forties with deep brown skin and a fuller build lies on his back on a mat with a thin cushion under his head and a rolled blanket under his knees, arms resting a little away from his sides with palms up, and eyes softly closed.
+- **Framing:** Reclined: slightly elevated three-quarter view, full body from head to feet including the blanket.
+- **Alt text (draft):** Photo of a person lying on their back on a mat with a cushion under the head, a rolled blanket under the knees, and arms resting by their sides.
+
+### `loving-kindness-meditation` · Loving-Kindness Meditation
+
+- **Prompt:** A woman in her sixties with medium-brown skin and a slim build sits upright on a cushion with legs loosely crossed, hands resting one over the other in her lap, shoulders soft, eyes softly closed, and a gentle, warm, relaxed expression with a slight smile.
+- **Framing:** Seated: front view at chest height, full body including the cushion; the face is clearly visible so the warm expression reads at card size.
+- **Alt text (draft):** Photo of a person sitting on a cushion with hands resting in the lap, eyes closed, and a gentle, warm expression.
+
+## 8. Home hero
+
+One premium hero scene for the Home page (Issue #57, YF-27). It is **not a practice entry** and has
+no slug. It follows the shared art direction (§3) and negative prompt (§4), except that it is
+delivered in two crops instead of 4:3.
+
+**Prompt:** A calm, sunlit, minimal studio in sage and cream tones with soft morning daylight from
+one side and a plain light wall. One adult, a man in his fifties with medium-brown skin and a
+medium build, sits in an easy, recognisable beginner pose (cross-legged on a cushion on a plain
+mat, spine tall, hands resting on the knees, shoulders relaxed, calm expression). Uncluttered
+floor, perhaps one plain folded blanket beside the mat. Generous, low-detail negative space on one
+side of the frame for headline text.
+
+**Required crops** (two separate source files of the same scene; centre-cropped by the pipeline, so
+compose each file the way it should appear):
+
+| File name | Aspect | Recommended source | Minimum source | Delivered |
+|---|---|---|---|---|
+| `home-hero-desktop.*` | ~16:9 landscape | 2400×1350 | 1920×1080 | 1920×1080 WebP, ≤ 300 KB |
+| `home-hero-mobile.*` | ~4:5 portrait (mobile and tablet) | 1600×2000 | 1500×1875 | 1200×1500 WebP, ≤ 300 KB |
+
+- **Desktop composition:** the person sits in the right third (or left third) of the frame; the
+  other side is calm, light, low-detail wall and floor for the headline and buttons.
+- **Mobile composition:** the person sits in the lower half of the frame; the upper part is calm,
+  light, low-detail space for the headline.
+- **Text-over-image contrast:** text must meet WCAG 2.2 AA (4.5:1 for body text, 3:1 for large
+  text) against the actual pixels behind it. Keep the text area even in tone (no bright highlights,
+  window frames, or busy texture) so dark text on the light negative space passes, or so a solid
+  or semi-opaque panel behind the text can be used without hiding the person. Contrast is checked
+  on the delivered crops during #57, at 320, 375, 768, and 1280 px widths.
+- **Alt text:** decided in review for #57: either decorative (`alt=""`) or a short meaningful alt,
+  for example "Photo of a person sitting cross-legged on a cushion in a calm, sunlit studio."
+- **Hero negative additions:** no visible windows with outside views of identifiable places, no
+  plants that dominate the frame, no text, signage, or logos on walls or clothing.
+
+## 9. Owner decisions (2026-12-03)
+
+The owner confirmed the following on **2026-12-03**. They replace the earlier defaults table.
+
+| Decision | Recorded owner decision (2026-12-03) |
+|---|---|
+| Generation route | **Route A**: the owner generates the images externally and provides the files. No stock photography. No API key or generator credential in the app or the repository. |
+| Scope | All 41 practices (30 Yoga, 8 Breathwork, **including all 3 Meditation**) plus the Home hero. |
+| Garland Pose hand position | Forearms resting lightly against the inner knees, **hands loosely joined** in front of the chest (as in the entry above). |
+| Plank Pose depiction | **Full plank** on hands and toes, matching the practice instructions (not the knees-down variant). |
+| Provenance metadata | **Keep provenance metadata for every generated asset.** How this is done after WebP conversion is described in §10 and needs the owner's confirmation. |
+| Generator choice and terms | **Chosen by the owner**, recorded per asset in `image-intake/provenance.json` and carried into `docs/image-provenance.json`. |
+| Disclosure wording | Image disclosure becomes "AI-generated visual" (UI change in Issue #58, not in this manifest). |
+| Fallback | All existing SVG illustrations stay in the repository as rollback and fallback. |
+
+## 10. Owner intake guide
+
+How the owner hands generated images to the pipeline.
+
+1. **Folder.** Put the files in `image-intake/` at the repository root. This folder is in
+   `.gitignore`: nothing in it is committed, so source files never reach the public repository by
+   accident.
+2. **File names.** Exactly one file per image, named by slug with a `.png`, `.jpg`, `.jpeg`, or
+   `.webp` extension, for example `tree-pose.png`. The hero files are `home-hero-desktop.*` and
+   `home-hero-mobile.*`. Any other name is rejected. Do not provide two files for the same name.
+3. **Source size.** Practices: at least **1600×1200**, 4:3 landscape preferred (the pipeline
+   centre-crops to 4:3, so other ratios lose part of the image and produce a warning). Hero: see the
+   table in §8.
+4. **Content.** One person per image; no text, logos, or watermarks; the pose matches the entry and
+   its beginner-safe variant. Reject and regenerate anything that fails the §4 negative prompt.
+5. **Provenance file (required).** Add `image-intake/provenance.json` describing **every** file:
+
+   ```json
+   {
+     "files": {
+       "tree-pose.png": {
+         "generator": "Name of the image generator",
+         "model_version": "Model or version used",
+         "generated_on": "2026-12-04",
+         "prompt": "manifest",
+         "terms": "https://link-to-the-generator-terms or a short note",
+         "embedded_ai_provenance": "yes",
+         "notes": "Optional, for example: second attempt"
+       }
+     }
+   }
+   ```
+
+   - `prompt`: `"manifest"` when the §3 art direction + the entry prompt + the §4 negative prompt
+     were used unchanged; otherwise the exact prompt text used.
+   - `embedded_ai_provenance`: `"yes"`, `"no"`, or `"unknown"`, saying whether the original file
+     carries embedded AI-provenance data (for example C2PA Content Credentials or an IPTC
+     "AI-generated" field).
+   - No personal data (names, e-mail addresses, account IDs) and no secrets. The pipeline rejects
+     e-mail addresses and unexpected fields.
+6. **Provenance after conversion (owner to confirm).** Converting to WebP **re-encodes** the image.
+   The new file does **not** carry over embedded metadata: EXIF, location data, **and any C2PA or
+   other embedded AI-provenance data are removed**. Removing personal and location metadata is
+   intended; losing the embedded AI marking is a side effect. Provenance is therefore kept in two
+   places instead:
+   - (a) the pipeline writes a committed record, `docs/image-provenance.json`, with, for each
+     output file: name, kind, output path, size, SHA-256 of the output, source file name, SHA-256
+     of the source, source size, the crop, the WebP quality, and the owner's provenance fields
+     above; and
+   - (b) the **owner keeps the original generated files** (outside the repository), so each
+     original can be matched to its record by its SHA-256.
+
+   The visible "AI-generated visual" disclosure on the page also stays. **The owner is asked to
+   confirm this approach** as the way decision "keep provenance metadata for every generated asset"
+   (§9) is met, or to ask for an alternative (for example, publishing the originals with their
+   embedded data, which would add files and weight to the public repository).
+
+## 11. Pipeline and integration checklist
+
+Run from the repository root. The script uses only Node and Playwright's bundled Chromium (an
+existing development dependency); it needs no network access or API key and never connects to
+Supabase.
+
+1. **Pilot first.** Generate a few images (for example one standing, one floor, and one seated
+   practice), place them and `provenance.json` in `image-intake/`, and validate:
+   `npm run images:prepare -- --check --only mountain-pose,childs-pose,easy-pose`
+2. **Convert the pilot:** `npm run images:prepare -- --only mountain-pose,childs-pose,easy-pose`.
+   This writes `public/images/practices/<slug>.webp` (centre-crop 4:3, 1280×960, WebP quality 0.8
+   stepping down to 0.5 until the file is ≤ 180 KB) and updates `docs/image-provenance.json`.
+   Hero files go to `public/images/home/home-hero-desktop.webp` (1920×1080) and
+   `home-hero-mobile.webp` (1200×1500), each ≤ 300 KB. SVG files are never touched. If any file
+   fails validation or does not fit its size budget, nothing is written.
+3. **Review the pilot** (owner and ux-policy-reviewer): correct pose, beginner-safe variant that
+   matches the caution, plausible anatomy, one person, no text or logos. Lock the art direction.
+4. **Batches.** Repeat steps 1–2 for the remaining practices, then
+   `npm run images:prepare -- --check` with all files present (the report lists any still missing).
+5. **Content migration (proposed, owner applies).** Propose a content-only migration and seed
+   update for `image_path` (`/images/practices/<slug>.webp`), `image_alt` (describes the actual
+   image; start from the draft alt text above), and `source` / `license` / `image_attribution`
+   (generator, model/version, date, and terms from `docs/image-provenance.json`). Keep
+   `is_placeholder = true`. Regenerate `supabase/seed.sql` with `npm run seed:generate`.
+6. **Checks.** `npm run lint`, `npm run typecheck`, `npm run test` (the image tests accept SVG or
+   WebP rows and check each WebP for a RIFF/WEBP header, 1280×960, and ≤ 250 KB), `npm run build`,
+   and `npm run test:e2e` for the page changes.
+7. **Owner review.** The owner reviews every image and its alt text. Only the owner applies the
+   migration and only the owner clears `is_placeholder`.
+
+Options: `--check` validates only and writes nothing; `--only a,b` limits the run to some names;
+`--intake <dir>` and `--out <dir>` point at other folders for a dry run (`--out` must be the
+repository root or a folder outside the repository).

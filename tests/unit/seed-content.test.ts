@@ -109,7 +109,8 @@ describe("seed content", () => {
 
   it("references an existing static image in the repository for every practice", () => {
     for (const row of rows) {
-      expect(row.image_path).toMatch(/^\/images\/practices\/[a-z0-9-]+\.svg$/);
+      // SVG illustrations today; WebP images once the owner applies the YF-26 migration (#56).
+      expect(row.image_path).toMatch(/^\/images\/practices\/[a-z0-9-]+\.(svg|webp)$/);
       expect(existsSync(join(ROOT, "public", row.image_path)), row.image_path).toBe(true);
     }
   });

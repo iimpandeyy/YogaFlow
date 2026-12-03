@@ -6,7 +6,8 @@ import type { PracticeRow } from "@/lib/content/types";
 import { readSeedRows } from "@/scripts/generate-seed";
 
 /**
- * Checks the practice image prompt manifest (Issue #52, YF-25) against the seed. Reads local
+ * Checks the practice image prompt manifest (Issue #52, YF-25; extended to Meditation, the Home
+ * hero, and the owner intake guide by Issues #56 and #57) against the seed. Reads local
  * repository files only; never connects to Supabase or any external service.
  */
 
@@ -49,7 +50,10 @@ function parseEntries(markdown: string): Entry[] {
 }
 
 const entries = parseEntries(manifest);
-const covered = rows.filter((row) => row.type === "Yoga" || row.type === "Breathwork");
+// Owner decision 2026-12-03: all 41 practices are covered, including the 3 Meditation practices.
+const covered = rows.filter(
+  (row) => row.type === "Yoga" || row.type === "Breathwork" || row.type === "Meditation",
+);
 const coveredSlugs = new Set(covered.map((row) => row.slug));
 
 // Medical-claim wording that must never appear in a practice entry (RC-01; POLICY §2).
@@ -85,7 +89,15 @@ describe("practice image prompt manifest", () => {
     },
   );
 
-  it("contains no slug that is not a Yoga or Breathwork practice in the seed", () => {
+  it("covers every practice in the seed: 30 Yoga, 8 Breathwork, and 3 Meditation", () => {
+    expect(covered).toHaveLength(rows.length);
+    expect(entries).toHaveLength(41);
+    const count = (type: string) =>
+      entries.filter((entry) => entry.section.endsWith(`${type} practices`)).length;
+    expect([count("Yoga"), count("Breathwork"), count("Meditation")]).toEqual([30, 8, 3]);
+  });
+
+  it("contains no slug that is not a Yoga, Breathwork, or Meditation practice in the seed", () => {
     const extra = entries.map((entry) => entry.slug).filter((slug) => !coveredSlugs.has(slug));
     expect(extra).toEqual([]);
   });
@@ -108,5 +120,44 @@ describe("practice image prompt manifest", () => {
       expect(entry.body).toMatch(/\b(sits|sitting|lies|lying)\b/);
       expect(entry.body).not.toMatch(/\b(arrows?|diagrams?|overlays?)\b/i);
     }
+  });
+
+  it("keeps Meditation scenes seated or reclined, without symbols, arrows, or diagrams", () => {
+    const meditation = entries.filter((entry) => /Meditation practices$/.test(entry.section));
+    expect(meditation).toHaveLength(3);
+    for (const entry of meditation) {
+      expect(entry.body).toMatch(/\b(sits|sitting|lies|lying)\b/);
+      expect(entry.body).not.toMatch(
+        /\b(arrows?|diagrams?|overlays?|hearts?|halos?|glow\w*|candles?|beads?|altars?)\b/i,
+      );
+    }
+  });
+
+  it("has a Home hero section, outside the practice entries, with both required crops", () => {
+    const hero = /^## \d+\. Home hero$([\s\S]*?)(?=^## )/m.exec(manifest);
+    expect(hero).not.toBeNull();
+    const body = hero?.[1] ?? "";
+    expect(body).not.toMatch(/^### `/m);
+    expect(body).toContain("home-hero-desktop");
+    expect(body).toContain("home-hero-mobile");
+    expect(body).toContain("1920×1080");
+    expect(body).toContain("1200×1500");
+    expect(body).toMatch(/contrast/i);
+  });
+
+  it("has an owner intake guide covering the folder, names, sizes, and provenance", () => {
+    const guide = /^## \d+\. Owner intake guide$([\s\S]*?)(?=^## )/m.exec(manifest);
+    expect(guide).not.toBeNull();
+    const body = guide?.[1] ?? "";
+    expect(body).toContain("image-intake/");
+    expect(body).toContain("provenance.json");
+    expect(body).toContain("1600×1200");
+    expect(body).toContain("C2PA");
+    expect(body).toContain("docs/image-provenance.json");
+  });
+
+  it("records the owner decisions of 2026-12-03", () => {
+    expect(manifest).toMatch(/^## \d+\. Owner decisions \(2026-12-03\)$/m);
+    expect(manifest).toContain("Route A");
   });
 });
