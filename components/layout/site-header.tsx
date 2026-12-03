@@ -46,11 +46,11 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sand-200 bg-sand-50/90 backdrop-blur-md supports-[backdrop-filter]:bg-sand-50/75 [@media(max-height:32rem)]:static">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-4 py-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-sand-200 bg-sand-50/95 backdrop-blur-md supports-[backdrop-filter]:bg-sand-50/85 [@media(max-height:32rem)]:static">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-3 sm:px-6 md:py-3.5 lg:px-8">
         <Link
           href="/"
-          className={`inline-flex items-center gap-2.5 rounded-lg font-serif text-2xl font-semibold tracking-tight text-ink ${focusRing}`}
+          className={`inline-flex items-center gap-2.5 rounded-lg font-serif text-2xl font-semibold tracking-tight text-ink transition-opacity duration-200 hover:opacity-80 ${focusRing}`}
         >
           <LogoMark className="h-9 w-9" />
           YogaFlow
@@ -84,7 +84,7 @@ export function SiteHeader() {
         >
           <ul
             role="list"
-            className="mt-3 mb-1 flex max-h-[calc(100dvh-5.5rem)] flex-col overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible gap-1 rounded-2xl border border-sand-200 bg-white p-2 shadow-lift md:m-0 md:flex-row md:items-center md:gap-1 md:rounded-full md:border-sand-200 md:bg-white/70 md:p-1 md:shadow-none"
+            className="mt-3 mb-1 flex max-h-[calc(100dvh-5.5rem)] flex-col overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible gap-1 rounded-2xl border border-sand-200 bg-white p-2 shadow-lift md:m-0 md:flex-row md:items-center md:gap-0.5 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none lg:gap-1"
           >
             {NAV_ITEMS.map((item) => {
               const active = isActivePath(pathname, item.href);
@@ -94,10 +94,10 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setMenuOpen(false)}
-                    className={`block rounded-xl px-4 py-3 text-base transition-colors duration-150 md:rounded-full md:px-3.5 md:py-1.5 md:text-sm lg:px-4 ${focusRing} ${
+                    className={`block rounded-xl px-4 py-3 text-base transition-colors duration-200 md:rounded-full md:px-3 md:py-2 md:text-[0.9375rem] lg:px-4 ${focusRing} ${
                       active
-                        ? "bg-sage-700 font-semibold text-white underline decoration-white/70 decoration-2 underline-offset-4 shadow-sm"
-                        : "font-medium text-ink hover:bg-sage-100 hover:text-sage-900"
+                        ? "bg-sage-700 font-semibold text-white underline decoration-white/70 decoration-2 underline-offset-4 shadow-sm md:bg-sage-100 md:text-sage-900 md:decoration-sage-700 md:underline-offset-[7px] md:shadow-none"
+                        : "font-medium text-ink hover:bg-sage-100 hover:text-sage-900 md:text-muted md:hover:bg-sage-50 md:hover:text-sage-900"
                     }`}
                   >
                     {item.label}

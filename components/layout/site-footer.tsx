@@ -4,7 +4,7 @@ import { WellnessDisclaimerSlot } from "./wellness-disclaimer-slot";
 export function SiteFooter() {
   return (
     <footer className="mt-8 border-t border-sand-200 bg-sand-100">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-start md:gap-10 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-start md:gap-10 lg:px-8">
         <p className="inline-flex shrink-0 items-center gap-2.5 font-serif text-xl font-semibold tracking-tight text-ink">
           <LogoMark className="h-8 w-8" />
           YogaFlow
