@@ -202,8 +202,8 @@ export function PracticeDetailLayout({
               <p className="mt-2 flex flex-wrap items-center gap-2">
                 <AiVisualLabel />
                 <span>
-                  This practice&apos;s text and visual are AI-drafted and have not yet been
-                  reviewed.
+                  This practice&apos;s text and visual were created with AI and have not yet been
+                  reviewed by a person.
                 </span>
               </p>
             ) : null}

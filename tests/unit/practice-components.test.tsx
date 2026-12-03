@@ -225,7 +225,7 @@ describe("PracticeDetailLayout", () => {
     expect(within(section).getByText("AI-generated visual")).toBeVisible();
     // The disclosure covers the practice text as well as the image.
     expect(section).toHaveTextContent(
-      "This practice's text and visual are AI-drafted and have not yet been reviewed.",
+      "This practice's text and visual were created with AI and have not yet been reviewed by a person.",
     );
     expect(section).toHaveTextContent("Source: Test source");
     expect(section).toHaveTextContent("License: Test license");
@@ -238,9 +238,10 @@ describe("PracticeDetailLayout", () => {
   it("shows no placeholder label for reviewed content", () => {
     render(<PracticeDetailLayout practice={reviewedYoga} />);
     expect(screen.queryByText("AI-generated visual")).toBeNull();
-    expect(screen.getByRole("region", { name: "Source & attribution" })).toHaveTextContent(
-      "Source: Test source",
-    );
+    const section = screen.getByRole("region", { name: "Source & attribution" });
+    expect(section).toHaveTextContent("Source: Test source");
+    // The not-yet-reviewed sentence is only for placeholder content (owner decision 2026-12-03).
+    expect(section).not.toHaveTextContent("have not yet been reviewed by a person");
   });
 
   it("omits the attribution section when there is nothing to attribute", () => {
