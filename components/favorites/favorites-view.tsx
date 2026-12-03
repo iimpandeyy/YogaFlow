@@ -88,7 +88,7 @@ export function FavoritesView({ content }: { content: FavoritesContent }) {
       <ul
         role="list"
         aria-label="Saved practices"
-        className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7 motion-safe:animate-enter"
+        className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10 motion-safe:animate-enter"
       >
         {items.map((practice) => (
           <li key={practice.slug} className="flex min-w-0 flex-col gap-3">
@@ -104,7 +104,7 @@ export function FavoritesView({ content }: { content: FavoritesContent }) {
                 else removeButtons.current.delete(practice.slug);
               }}
               onClick={() => remove(practice)}
-              className={`inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-field bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition-colors duration-150 hover:border-clay-700 hover:bg-sand-100 hover:text-clay-700 ${focusRing}`}
+              className={`inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-field bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition-colors duration-200 hover:border-clay-700 hover:bg-sand-100 hover:text-clay-700 ${focusRing}`}
             >
               <TrashIcon className="h-4 w-4" />
               Remove <span className="sr-only">{`${practice.title} from Favorites`}</span>

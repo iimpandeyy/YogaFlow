@@ -45,16 +45,19 @@ export function routineBreakdown(items: readonly Pick<Practice, "type">[]) {
 function RoutineSummary({ items }: { items: readonly Practice[] }) {
   const breakdown = routineBreakdown(items);
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-sand-200 bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-6">
+    <div className="flex flex-col gap-5 rounded-[1.5rem] border border-sand-200 bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-6 lg:sticky lg:top-24 lg:order-last lg:flex-col lg:items-stretch lg:p-7">
       <div className="flex items-center gap-4">
         <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sand-100 text-clay-700 ring-1 ring-sand-200">
           <RoutineIcon className="h-6 w-6" />
         </span>
-        <p data-routine-count className="font-serif text-2xl font-semibold text-ink">
-          {routineCountLabel(items.length)}
-        </p>
+        <div className="min-w-0">
+          <p data-routine-count className="font-serif text-2xl font-semibold text-ink lg:text-3xl">
+            {routineCountLabel(items.length)}
+          </p>
+          <p className="mt-0.5 text-sm text-muted">Listed in the order you added them.</p>
+        </div>
       </div>
-      <ul role="list" className="flex flex-wrap gap-2">
+      <ul role="list" className="flex flex-wrap gap-2 lg:border-t lg:border-sand-200 lg:pt-5">
         {breakdown.map(({ type, count }) => {
           const Icon = TYPE_ICON[type];
           return (
@@ -139,43 +142,51 @@ export function RoutineView({ content }: { content: RoutineContent }) {
     );
   } else {
     body = (
-      <>
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-10">
         <RoutineSummary items={items} />
         <ol
           role="list"
           aria-label="Practices in your Routine"
-          className="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7 motion-safe:animate-enter"
+          className="min-w-0 space-y-6 motion-safe:animate-enter"
         >
           {items.map((practice, index) => (
-            <li key={practice.slug} className="flex min-w-0 flex-col gap-3">
+            <li
+              key={practice.slug}
+              className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-x-4 sm:gap-x-6"
+            >
               {/* Visual position only; the ordered list already conveys the order. */}
-              <div aria-hidden="true" className="flex items-center gap-3">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-sage-700 font-serif text-base font-semibold text-white">
+              <div aria-hidden="true" className="flex flex-col items-center">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-sage-700 font-serif text-lg font-semibold text-white shadow-card">
                   {index + 1}
                 </span>
-                <span className="h-px flex-1 bg-sand-200" />
+                {index < items.length - 1 ? (
+                  <span className="-mb-6 mt-2 w-px flex-1 bg-sage-200" />
+                ) : null}
               </div>
-              <PracticeCard
-                practice={practice}
-                href={practiceDetailsHref(practice)}
-                headingLevel={2}
-              />
-              <button
-                type="button"
-                ref={(element) => {
-                  if (element) removeButtons.current.set(practice.slug, element);
-                  else removeButtons.current.delete(practice.slug);
-                }}
-                onClick={() => remove(practice)}
-                className={`inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-field bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition-colors duration-150 hover:border-clay-700 hover:bg-sand-100 hover:text-clay-700 ${focusRing}`}
-              >
-                <TrashIcon className="h-4 w-4" />
-                Remove <span className="sr-only">{`${practice.title} from Routine`}</span>
-              </button>
+              <div className="flex min-w-0 flex-col gap-3">
+                <PracticeCard
+                  practice={practice}
+                  href={practiceDetailsHref(practice)}
+                  headingLevel={2}
+                  layout="row"
+                />
+                <button
+                  type="button"
+                  ref={(element) => {
+                    if (element) removeButtons.current.set(practice.slug, element);
+                    else removeButtons.current.delete(practice.slug);
+                  }}
+                  onClick={() => remove(practice)}
+                  className={`inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-field bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition-colors duration-200 hover:border-clay-700 hover:bg-sand-100 hover:text-clay-700 ${focusRing}`}
+                >
+                  <TrashIcon className="h-4 w-4" />
+                  Remove <span className="sr-only">{`${practice.title} from Routine`}</span>
+                </button>
+              </div>
             </li>
           ))}
         </ol>
-      </>
+      </div>
     );
   }
 
