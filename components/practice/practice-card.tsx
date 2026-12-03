@@ -64,7 +64,7 @@ export function PracticeCard({
           <TypeLabel type={practice.type} />
           {practice.difficulty ? <DifficultyLabel difficulty={practice.difficulty} /> : null}
         </div>
-        <p className="mt-2 line-clamp-2 text-[0.9375rem] leading-relaxed break-words text-muted">
+        <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed break-words text-muted">
           {practice.summary}
         </p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
