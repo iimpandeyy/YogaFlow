@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   aspectDeviation,
@@ -6,6 +7,9 @@ import {
   centerCrop,
   classifyIntakeFiles,
   extensionMatchesFormat,
+  findSensitiveContent,
+  findUnsafeOutputParent,
+  type OutputFs,
   HERO_TARGETS,
   isWebp,
   parseWebpDimensions,
@@ -94,7 +98,7 @@ function jpeg(width: number, height: number): Uint8Array {
 }
 
 describe("WebP header parsing", () => {
-  it("recognises the RIFF/WEBP container", () => {
+  it("recognizes the RIFF/WEBP container", () => {
     expect(isWebp(vp8(1280, 960))).toBe(true);
     expect(isWebp(png(1280, 960))).toBe(false);
     expect(isWebp(new Uint8Array(4))).toBe(false);
@@ -188,7 +192,7 @@ describe("output targets and intake names", () => {
 });
 
 describe("crop and encoding math", () => {
-  it("centre-crops to the target aspect ratio", () => {
+  it("center-crops to the target aspect ratio", () => {
     expect(centerCrop(1600, 1200, 1280, 960)).toEqual({ x: 0, y: 0, width: 1600, height: 1200 });
     expect(centerCrop(2000, 2000, 1280, 960)).toEqual({ x: 0, y: 250, width: 2000, height: 1500 });
     expect(centerCrop(2400, 1200, 1280, 960)).toEqual({ x: 400, y: 0, width: 1600, height: 1200 });
@@ -239,5 +243,100 @@ describe("owner provenance entries", () => {
     expect(validateProvenanceEntry({ ...valid, notes: "made by someone@example.com" })).toEqual([
       '"notes" looks like it contains an e-mail address',
     ]);
+  });
+
+  // Secret-shaped test values are assembled at runtime so no token-like literal is committed.
+  const fakeOpenAiStyle = `sk-${"Ab3".repeat(8)}`;
+  const fakeJwt = `eyJ${"hbGciOiJIUzI1NiJ9".repeat(2)}`;
+  const fakeGithub = `ghp_${"A1b2".repeat(9)}`;
+  const fakeHex = "0123456789abcdef".repeat(2);
+  const fakeBase64 = "Qm9vazEyM0FiY2RFZmdo".repeat(2);
+
+  it.each([
+    ["prompt", "C:\\Users\\owner\\Pictures\\tree.png", "a local file path"],
+    ["notes", "saved in D:/images/tree.png", "a local file path"],
+    ["notes", "copied from /Users/owner/Downloads", "a local file path"],
+    ["notes", "copied from /home/owner/images", "a local file path"],
+    ["notes", "see share\\Users\\owner", "a local file path"],
+    ["terms", "https://example.com/terms?session=abc", "a URL with a query string"],
+    ["model_version", fakeOpenAiStyle, "a secret or token"],
+    ["generator", fakeJwt, "a secret or token"],
+    ["notes", `token ${fakeGithub}`, "a secret or token"],
+    ["notes", `id ${fakeHex}`, "a secret or token"],
+    ["prompt", `value ${fakeBase64}`, "a secret or token"],
+  ])("rejects %s containing %s-like content without echoing it", (field, value, label) => {
+    const problems = validateProvenanceEntry({ ...valid, [field]: value });
+    expect(problems).toEqual([`"${field}" looks like it contains ${label}`]);
+    for (const problem of problems) expect(problem).not.toContain(value);
+  });
+
+  it("allows ordinary free text, terms URLs without a query, and URL paths with home or Users", () => {
+    expect(findSensitiveContent("https://example.com/legal/terms-of-use")).toEqual([]);
+    expect(findSensitiveContent("https://example.com/home/terms")).toEqual([]);
+    expect(findSensitiveContent("https://example.com/Users/guide")).toEqual([]);
+    expect(
+      findSensitiveContent(
+        "A woman in her thirties with light skin stands tall on a mat with feet hip-width apart.",
+      ),
+    ).toEqual([]);
+    expect(findSensitiveContent("Image model v3.1 (2026-11 release)")).toEqual([]);
+  });
+});
+
+describe("output folder safety", () => {
+  const root = resolve("/yf-test-root");
+  const target = join(root, "public", "images", "practices", "tree-pose.webp");
+
+  function fakeFs(options: {
+    existing: string[];
+    links?: string[];
+    real?: Record<string, string>;
+    rootMissing?: boolean;
+  }) {
+    const fs: OutputFs = {
+      exists: (path) => (path === root && !options.rootMissing) || options.existing.includes(path),
+      isSymbolicLink: (path) => (options.links ?? []).includes(path),
+      realpath: (path) => options.real?.[path] ?? path,
+    };
+    return fs;
+  }
+
+  it("accepts plain existing or not-yet-created folders inside the root", () => {
+    const existing = [join(root, "public"), join(root, "public", "images")];
+    expect(findUnsafeOutputParent(root, target, fakeFs({ existing }))).toBeUndefined();
+    expect(findUnsafeOutputParent(root, target, fakeFs({ existing: [] }))).toBeUndefined();
+    const realpathOfMissingRoot = fakeFs({ existing: [], rootMissing: true });
+    realpathOfMissingRoot.realpath = () => {
+      throw new Error("ENOENT");
+    };
+    expect(findUnsafeOutputParent(root, target, realpathOfMissingRoot)).toBeUndefined();
+  });
+
+  it("refuses a folder on the way that is a symbolic link or junction", () => {
+    const images = join(root, "public", "images");
+    const fs = fakeFs({ existing: [join(root, "public"), images], links: [images] });
+    expect(findUnsafeOutputParent(root, target, fs)).toBe(
+      "output folder public/images is a symbolic link or junction",
+    );
+  });
+
+  it("refuses an output file that is itself a symbolic link", () => {
+    const fs = fakeFs({ existing: [target], links: [target] });
+    expect(findUnsafeOutputParent(root, target, fs)).toBe("output file is a symbolic link");
+  });
+
+  it("refuses a folder whose real path resolves outside the root", () => {
+    const pub = join(root, "public");
+    const fs = fakeFs({ existing: [pub], real: { [pub]: resolve("/yf-elsewhere") } });
+    expect(findUnsafeOutputParent(root, target, fs)).toBe(
+      "output folder resolves outside the output root",
+    );
+  });
+
+  it("refuses an output path outside the root", () => {
+    const outside = resolve("/yf-other/x.webp");
+    expect(findUnsafeOutputParent(root, outside, fakeFs({ existing: [] }))).toBe(
+      "output folder is outside the output root",
+    );
   });
 });

@@ -7,7 +7,10 @@
  * Reads owner-provided source images from `image-intake/` (gitignored) together with
  * `image-intake/provenance.json`, validates them, and converts each one with Playwright's bundled
  * Chromium (an existing devDependency) through an HTML canvas:
- *   - practices: centre-crop to 4:3, resize to 1280x960, WebP, at most 180 KB
+ * Requires Node >= 24 (package.json "engines"): it imports the TypeScript helpers in
+ * `scripts/image-pipeline.mts` directly, using Node's built-in type stripping.
+ *
+ *   - practices: center-crop to 4:3, resize to 1280x960, WebP, at most 180 KB
  *     -> public/images/practices/<slug>.webp
  *   - Home hero: home-hero-desktop -> 1920x1080 and home-hero-mobile -> 1200x1500, WebP, at most
  *     300 KB each -> public/images/home/<name>.webp
@@ -21,14 +24,24 @@
  *                    the repository root or a folder outside the repository.
  *
  * Safety: it reads only regular files directly inside the intake folder, writes only the
- * `.webp` outputs listed above and `docs/image-provenance.json` under the output root, never
+ * `.webp` outputs listed above and `docs/image-provenance.json` under the output root (refusing
+ * any output folder that is a symbolic link or junction or resolves outside that root), never
  * touches the SVG placeholders, never connects to Supabase or any network service, and needs no
  * API key. Re-encoding drops all embedded metadata (EXIF, location, and C2PA); provenance is kept
  * in docs/image-provenance.json and in the owner's original files (docs/PRACTICE_IMAGE_PROMPTS.md).
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import {
@@ -37,6 +50,8 @@ import {
   centerCrop,
   classifyIntakeFiles,
   extensionMatchesFormat,
+  findUnsafeOutputParent,
+  isInsideDir as isInside,
   isWebp,
   parseWebpDimensions,
   PROVENANCE_FIELDS,
@@ -51,11 +66,6 @@ const SEED_JSON = join(REPO_ROOT, "supabase", "seed", "practices.json");
 const PROVENANCE_RECORD = "docs/image-provenance.json";
 const ALLOWED_OUTPUT_DIRS = ["public/images/practices/", "public/images/home/"];
 const ASPECT_WARNING = 0.1;
-
-function isInside(parent, child) {
-  const rel = relative(parent, child);
-  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
-}
 
 function sha256(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
@@ -118,7 +128,7 @@ const intake = classifyIntakeFiles(
   targets.map((target) => target.name),
 );
 for (const file of intake.unknown) {
-  if (file !== ".gitkeep") errors.push(`unrecognised file name: ${file}`);
+  if (file !== ".gitkeep") errors.push(`unrecognized file name: ${file}`);
 }
 for (const name of intake.duplicates) errors.push(`more than one source file for: ${name}`);
 
@@ -154,7 +164,9 @@ if (existsSync(provenancePath)) {
 } else if (intake.matched.size > 0) {
   errors.push(`${PROVENANCE_FILE} is missing from the intake folder`);
 }
-const intakeFiles = new Set(intake.matched.values());
+// Warn only about entries whose file is truly absent; duplicate or unrecognized files that are
+// present already get their own error above.
+const intakeFiles = new Set(fileNames);
 for (const file of Object.keys(provenance)) {
   if (!intakeFiles.has(file))
     warnings.push(`${PROVENANCE_FILE} describes a file that is not present: ${file}`);
@@ -181,7 +193,7 @@ for (const name of selected) {
   const deviation = aspectDeviation(info.width, info.height, target.width, target.height);
   if (deviation > ASPECT_WARNING) {
     warnings.push(
-      `${file}: aspect ${(info.width / info.height).toFixed(3)} differs from ${target.width}:${target.height} by ${(deviation * 100).toFixed(0)}%; the centre crop will remove part of the image`,
+      `${file}: aspect ${(info.width / info.height).toFixed(3)} differs from ${target.width}:${target.height} by ${(deviation * 100).toFixed(0)}%; the center crop will remove part of the image`,
     );
   }
   const record = provenance[file];
@@ -226,6 +238,38 @@ function outputPath(target) {
   const absolute = resolve(outRoot, rel);
   if (!isInside(outRoot, absolute)) throw new Error(`refusing to write outside ${outRoot}: ${rel}`);
   return absolute;
+}
+
+const OUTPUT_FS = {
+  exists: (path) => existsSync(path),
+  isSymbolicLink: (path) => lstatSync(path).isSymbolicLink(),
+  realpath: (path) => realpathSync.native(path),
+};
+
+function assertSafeOutput(path) {
+  const problem = findUnsafeOutputParent(outRoot, path, OUTPUT_FS);
+  if (problem) {
+    throw new Error(
+      `refusing to write ${relative(outRoot, path).split(sep).join("/")}: ${problem}`,
+    );
+  }
+}
+
+/** Re-checks the folders before and after creating them, then writes the file. */
+function safeWrite(path, data) {
+  assertSafeOutput(path);
+  mkdirSync(dirname(path), { recursive: true });
+  assertSafeOutput(path);
+  writeFileSync(path, data);
+}
+
+const recordPath = resolve(outRoot, PROVENANCE_RECORD);
+// Pre-flight: refuse before converting anything if an output location is unsafe.
+try {
+  for (const job of jobs) assertSafeOutput(outputPath(job.target));
+  assertSafeOutput(recordPath);
+} catch (error) {
+  fail(`${error.message}; nothing was written.`);
 }
 
 const MIME = { png: "image/png", jpeg: "image/jpeg", webp: "image/webp" };
@@ -302,15 +346,12 @@ if (failures.length > 0) {
 
 // Everything converted and verified: write the outputs, then the provenance record.
 const prepared = new Date().toISOString().slice(0, 10);
-const recordPath = resolve(outRoot, PROVENANCE_RECORD);
 let assets = [];
 if (existsSync(recordPath)) assets = JSON.parse(readFileSync(recordPath, "utf8")).assets ?? [];
 const byName = new Map(assets.map((asset) => [asset.name, asset]));
 
 for (const { job, output, quality, crop } of results) {
-  const path = outputPath(job.target);
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, output);
+  safeWrite(outputPath(job.target), output);
   const owner = Object.fromEntries(PROVENANCE_FIELDS.map((field) => [field, job.record[field]]));
   if (typeof job.record.notes === "string" && job.record.notes.trim() !== "") {
     owner.notes = job.record.notes;
@@ -339,8 +380,7 @@ const record = {
     "Provenance of the realistic WebP images (Issues #56, #57). Generated by scripts/prepare-practice-images.mjs from the owner's provenance.json. Re-encoding removes embedded metadata, including any C2PA data; the owner keeps the original files.",
   assets: [...byName.values()].sort((a, b) => a.name.localeCompare(b.name)),
 };
-mkdirSync(dirname(recordPath), { recursive: true });
-writeFileSync(recordPath, `${JSON.stringify(record, null, 2)}\n`);
+safeWrite(recordPath, `${JSON.stringify(record, null, 2)}\n`);
 
 console.log("\nName                              Size       Quality  Output");
 for (const { job, output, quality } of results) {

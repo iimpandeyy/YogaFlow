@@ -2,9 +2,11 @@
  * Pure helpers for the realistic-image pipeline (Issues #56 YF-26 and #57 YF-27).
  *
  * Used by `scripts/prepare-practice-images.mjs` (run directly by Node, which strips the types) and
- * by the unit tests. Everything here is side-effect free: no file system, network, or browser
- * access. Only erasable TypeScript syntax is used so Node can run this file without a build step.
+ * by the unit tests. Everything here is side-effect free: no network or browser access, and file
+ * system checks receive their file system functions as parameters. Only erasable TypeScript
+ * syntax is used so Node (>= 24, built-in type stripping) runs this file without a build step.
  */
+import { dirname, isAbsolute, join, relative, sep } from "node:path";
 
 export type ImageFormat = "png" | "jpeg" | "webp";
 
@@ -90,7 +92,7 @@ export function buildTargets(practiceSlugs: readonly string[]): OutputTarget[] {
 export interface IntakeClassification {
   /** Target name -> intake file name, for files that match exactly one target. */
   matched: Map<string, string>;
-  /** Files whose base name or extension is not recognised. */
+  /** Files whose base name or extension is not recognized. */
   unknown: string[];
   /** Target names provided more than once (for example both `.png` and `.jpg`). */
   duplicates: string[];
@@ -130,7 +132,7 @@ export function classifyIntakeFiles(
   return { matched, unknown: unknown.sort(), duplicates: duplicates.sort(), missing };
 }
 
-/** Largest centred rectangle with the target aspect ratio that fits inside the source. */
+/** Largest centered rectangle with the target aspect ratio that fits inside the source. */
 export function centerCrop(
   sourceWidth: number,
   sourceHeight: number,
@@ -282,11 +284,50 @@ export type ProvenanceEntry = Record<(typeof PROVENANCE_FIELDS)[number], string>
   notes?: string;
 };
 
+/** Owner-written fields that are copied into the committed record and so are screened. */
+export const FREE_TEXT_FIELDS = ["generator", "model_version", "prompt", "terms", "notes"] as const;
+
 const EMAIL_PATTERN = /[^\s@]+@[^\s@]+\.[^\s@]+/;
 
 /**
+ * Shapes that must never reach the committed provenance record. Each label is reported without
+ * echoing the offending value.
+ */
+const SENSITIVE_PATTERNS: [string, (value: string) => boolean][] = [
+  ["an e-mail address", (value) => EMAIL_PATTERN.test(value)],
+  [
+    "a local file path",
+    (value) =>
+      /(?:^|[\s"'(])[A-Za-z]:[\\/]/.test(value) ||
+      /\\Users\\/i.test(value) ||
+      /(?:^|[\s"'(])\/(?:Users|home)\//.test(value),
+  ],
+  ["a URL with a query string", (value) => /https?:\/\/[^\s?#]*\?[^\s#]*=/i.test(value)],
+  [
+    "a secret or token",
+    (value) =>
+      /\bsk-[A-Za-z0-9_-]{16,}/.test(value) ||
+      /\beyJ[A-Za-z0-9_-]{10,}/.test(value) ||
+      /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}/.test(value) ||
+      /\bgithub_pat_[A-Za-z0-9_]{20,}/.test(value) ||
+      /\b[0-9a-fA-F]{32,}\b/.test(value) ||
+      // A long base64-like run that mixes digits, upper case, and lower case (key-like, not a word).
+      (value.match(/[A-Za-z0-9+/_=-]{40,}/g) ?? []).some(
+        (run) => /\d/.test(run) && /[A-Z]/.test(run) && /[a-z]/.test(run),
+      ),
+  ],
+];
+
+/** Returns the labels of sensitive shapes found in a value (never the matching text itself). */
+export function findSensitiveContent(value: string): string[] {
+  return SENSITIVE_PATTERNS.filter(([, test]) => test(value)).map(([label]) => label);
+}
+
+/**
  * Validates one owner-provided provenance entry. Returns a list of problems (empty when valid).
- * Rejects e-mail addresses so no personal contact data is copied into the committed record.
+ * Rejects e-mail addresses, local file paths, URLs with query strings, and secret-like values in
+ * the free-text fields, so no personal data or credential is copied into the committed record.
+ * Messages name the field and the kind of problem but never repeat the value.
  */
 export function validateProvenanceEntry(entry: unknown): string[] {
   if (typeof entry !== "object" || entry === null || Array.isArray(entry)) {
@@ -303,9 +344,12 @@ export function validateProvenanceEntry(entry: unknown): string[] {
   const allowed = new Set<string>([...PROVENANCE_FIELDS, "notes"]);
   for (const key of Object.keys(record)) {
     if (!allowed.has(key)) problems.push(`unexpected field "${key}"`);
-    const value = record[key];
-    if (typeof value === "string" && EMAIL_PATTERN.test(value)) {
-      problems.push(`"${key}" looks like it contains an e-mail address`);
+  }
+  for (const field of FREE_TEXT_FIELDS) {
+    const value = record[field];
+    if (typeof value !== "string") continue;
+    for (const label of findSensitiveContent(value)) {
+      problems.push(`"${field}" looks like it contains ${label}`);
     }
   }
   if (record.notes !== undefined && typeof record.notes !== "string") {
@@ -330,4 +374,53 @@ export function qualitySteps(start = 0.8, min = 0.5, step = 0.05): number[] {
     steps.push(Math.round(quality * 100) / 100);
   }
   return steps;
+}
+
+/** True when `child` is `parent` or inside it (both absolute, already resolved). */
+export function isInsideDir(parent: string, child: string): boolean {
+  const rel = relative(parent, child);
+  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
+}
+
+/** The file system functions `findUnsafeOutputParent` needs (injected so tests can fake them). */
+export interface OutputFs {
+  exists(path: string): boolean;
+  isSymbolicLink(path: string): boolean;
+  realpath(path: string): string;
+}
+
+/**
+ * Checks every existing directory between `outRoot` and the output file's parent. Returns a
+ * problem description when one is a symbolic link or junction, or when the real path of the parent
+ * (or the nearest existing ancestor) resolves outside the real path of `outRoot`; otherwise
+ * undefined. Call it before creating directories and again before writing.
+ */
+export function findUnsafeOutputParent(
+  outRoot: string,
+  outputFile: string,
+  fs: OutputFs,
+): string | undefined {
+  const parent = dirname(outputFile);
+  if (!isInsideDir(outRoot, parent)) return "output folder is outside the output root";
+  // Nothing exists below a root that does not exist yet; it is checked again after creation.
+  if (!fs.exists(outRoot)) return undefined;
+  const parts = relative(outRoot, parent).split(sep).filter(Boolean);
+  let current = outRoot;
+  let deepestExisting = outRoot;
+  for (const part of parts) {
+    current = join(current, part);
+    if (!fs.exists(current)) break;
+    if (fs.isSymbolicLink(current)) {
+      return `output folder ${relative(outRoot, current).split(sep).join("/")} is a symbolic link or junction`;
+    }
+    deepestExisting = current;
+  }
+  if (fs.exists(outputFile) && fs.isSymbolicLink(outputFile)) {
+    return "output file is a symbolic link";
+  }
+  const realRoot = fs.realpath(outRoot);
+  if (!isInsideDir(realRoot, fs.realpath(deepestExisting))) {
+    return "output folder resolves outside the output root";
+  }
+  return undefined;
 }

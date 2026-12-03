@@ -323,8 +323,8 @@ breathing posture, hands placed for the technique. No arrows, diagrams, or overl
 
 Meditation scenes show one calm adult seated (cushion or chair) or reclined, in a quiet, natural
 posture that matches the practice instructions. No religious symbols, statues, beads, candles, or
-altars; no glow, light bands, halos, hearts, or other symbolic effects; no arrows, diagrams, or
-overlays. The feeling of the practice comes only from posture and a calm, relaxed expression.
+altars; no mudras or ritual hand gestures; no glow, light bands, halos, hearts, or other symbolic
+effects; no arrows, diagrams, or overlays. The feeling of the practice comes only from posture and a calm, relaxed expression.
 
 ### `breath-awareness-meditation` · Breath Awareness Meditation
 
@@ -336,11 +336,11 @@ overlays. The feeling of the practice comes only from posture and a calm, relaxe
 
 - **Prompt:** A man in his forties with deep brown skin and a fuller build lies on his back on a mat with a thin cushion under his head and a rolled blanket under his knees, arms resting a little away from his sides with palms up, and eyes softly closed.
 - **Framing:** Reclined: slightly elevated three-quarter view, full body from head to feet including the blanket.
-- **Alt text (draft):** Photo of a person lying on their back on a mat with a cushion under the head, a rolled blanket under the knees, and arms resting by their sides.
+- **Alt text (draft):** Photo of a person lying on their back on a mat with a cushion under the head, a rolled blanket under the knees, and arms resting a little away from the sides, palms up.
 
 ### `loving-kindness-meditation` · Loving-Kindness Meditation
 
-- **Prompt:** A woman in her sixties with medium-brown skin and a slim build sits upright on a cushion with legs loosely crossed, hands resting one over the other in her lap, shoulders soft, eyes softly closed, and a gentle, warm, relaxed expression with a slight smile.
+- **Prompt:** A woman in her sixties with medium-brown skin and a slim build sits upright on a cushion with legs loosely crossed, relaxed hands resting one over the other in her lap with no formal hand gesture, shoulders soft, eyes softly closed, and a gentle, warm, relaxed expression with a slight smile.
 - **Framing:** Seated: front view at chest height, full body including the cushion; the face is clearly visible so the warm expression reads at card size.
 - **Alt text (draft):** Photo of a person sitting on a cushion with hands resting in the lap, eyes closed, and a gentle, warm expression.
 
@@ -352,12 +352,12 @@ delivered in two crops instead of 4:3.
 
 **Prompt:** A calm, sunlit, minimal studio in sage and cream tones with soft morning daylight from
 one side and a plain light wall. One adult, a man in his fifties with medium-brown skin and a
-medium build, sits in an easy, recognisable beginner pose (cross-legged on a cushion on a plain
+medium build, sits in an easy, recognizable beginner pose (cross-legged on a cushion on a plain
 mat, spine tall, hands resting on the knees, shoulders relaxed, calm expression). Uncluttered
 floor, perhaps one plain folded blanket beside the mat. Generous, low-detail negative space on one
 side of the frame for headline text.
 
-**Required crops** (two separate source files of the same scene; centre-cropped by the pipeline, so
+**Required crops** (two separate source files of the same scene; center-cropped by the pipeline, so
 compose each file the way it should appear):
 
 | File name | Aspect | Recommended source | Minimum source | Delivered |
@@ -389,26 +389,30 @@ The owner confirmed the following on **2026-12-03**. They replace the earlier de
 | Scope | All 41 practices (30 Yoga, 8 Breathwork, **including all 3 Meditation**) plus the Home hero. |
 | Garland Pose hand position | Forearms resting lightly against the inner knees, **hands loosely joined** in front of the chest (as in the entry above). |
 | Plank Pose depiction | **Full plank** on hands and toes, matching the practice instructions (not the knees-down variant). |
-| Provenance metadata | **Keep provenance metadata for every generated asset.** How this is done after WebP conversion is described in §10 and needs the owner's confirmation. |
+| Provenance metadata | Owner's words: "Keep provenance metadata for every generated asset". How this is met after WebP conversion is a proposed interpretation in §10, item 6, **owner to confirm**; it is not decided here. |
 | Generator choice and terms | **Chosen by the owner**, recorded per asset in `image-intake/provenance.json` and carried into `docs/image-provenance.json`. |
 | Disclosure wording | Image disclosure becomes "AI-generated visual" (UI change in Issue #58, not in this manifest). |
 | Fallback | All existing SVG illustrations stay in the repository as rollback and fallback. |
 
 ## 10. Owner intake guide
 
-How the owner hands generated images to the pipeline.
+How the owner hands generated images to the pipeline. The owner only adds the files and the
+provenance file described below; **after the owner adds them, the agent runs the pipeline steps in
+§11** (validation, conversion, tests) and reports back for review.
 
-1. **Folder.** Put the files in `image-intake/` at the repository root. This folder is in
-   `.gitignore`: nothing in it is committed, so source files never reach the public repository by
-   accident.
+1. **Folder.** Put the files in a folder named `image-intake` inside the main YogaFlow folder (the
+   one that contains `package.json`). This folder is in `.gitignore`: nothing in it is committed,
+   so source files never reach the public repository by accident.
 2. **File names.** Exactly one file per image, named by slug with a `.png`, `.jpg`, `.jpeg`, or
    `.webp` extension, for example `tree-pose.png`. The hero files are `home-hero-desktop.*` and
    `home-hero-mobile.*`. Any other name is rejected. Do not provide two files for the same name.
 3. **Source size.** Practices: at least **1600×1200**, 4:3 landscape preferred (the pipeline
-   centre-crops to 4:3, so other ratios lose part of the image and produce a warning). Hero: see the
+   center-crops to 4:3, so other ratios lose part of the image and produce a warning). Hero: see the
    table in §8.
-4. **Content.** One person per image; no text, logos, or watermarks; the pose matches the entry and
-   its beginner-safe variant. Reject and regenerate anything that fails the §4 negative prompt.
+4. **Content.** Only images you generated with your chosen AI generator — no photographs of real
+   people (including yourself) and no stock images. One person per image; no text, logos, or
+   watermarks; the pose matches the entry and its beginner-safe variant. Reject and regenerate
+   anything that fails the §4 negative prompt.
 5. **Provenance file (required).** Add `image-intake/provenance.json` describing **every** file:
 
    ```json
@@ -427,13 +431,16 @@ How the owner hands generated images to the pipeline.
    }
    ```
 
+   - `generated_on`: the generation date in the format `YYYY-MM-DD`, for example `2026-12-04`.
    - `prompt`: `"manifest"` when the §3 art direction + the entry prompt + the §4 negative prompt
      were used unchanged; otherwise the exact prompt text used.
    - `embedded_ai_provenance`: `"yes"`, `"no"`, or `"unknown"`, saying whether the original file
      carries embedded AI-provenance data (for example C2PA Content Credentials or an IPTC
      "AI-generated" field).
-   - No personal data (names, e-mail addresses, account IDs) and no secrets. The pipeline rejects
-     e-mail addresses and unexpected fields.
+   - No personal data (names, e-mail addresses, account IDs, file paths on your computer) and no
+     secrets. The pipeline rejects e-mail addresses, local file paths, links with a query string
+     (`?…=`), token- or key-like values, and unexpected fields, without repeating the value in
+     its message.
 6. **Provenance after conversion (owner to confirm).** Converting to WebP **re-encodes** the image.
    The new file does **not** carry over embedded metadata: EXIF, location data, **and any C2PA or
    other embedded AI-provenance data are removed**. Removing personal and location metadata is
@@ -443,25 +450,37 @@ How the owner hands generated images to the pipeline.
      output file: name, kind, output path, size, SHA-256 of the output, source file name, SHA-256
      of the source, source size, the crop, the WebP quality, and the owner's provenance fields
      above; and
-   - (b) the **owner keeps the original generated files** (outside the repository), so each
-     original can be matched to its record by its SHA-256.
+   - (b) the **owner keeps the original generated files** somewhere durable **outside the public
+     repository** (for example a private backup drive or private cloud folder, not only the
+     gitignored `image-intake` folder), so each original can be matched to its record by its
+     SHA-256.
 
-   The visible "AI-generated visual" disclosure on the page also stays. **The owner is asked to
-   confirm this approach** as the way decision "keep provenance metadata for every generated asset"
-   (§9) is met, or to ask for an alternative (for example, publishing the originals with their
-   embedded data, which would add files and weight to the public repository).
+   The visible "AI-generated visual" disclosure on the page also stays. This is a proposed
+   interpretation, **owner to confirm**: the owner is asked to confirm it as the way the decision
+   "Keep provenance metadata for every generated asset" (§9) is met, or to ask for an alternative
+   (for example, publishing the originals with their embedded data, which would add files and
+   weight to the public repository).
+7. **Read the provenance record before merge.** `docs/image-provenance.json` is committed to the
+   public repository. Before any pull request that changes it is merged, the owner reads its diff
+   to confirm it holds only the expected generator, date, terms, prompt, and file details, and
+   nothing personal.
+
+Size note: the pipeline targets **≤ 180 KB** per practice image (≤ 300 KB per hero crop); the tests
+allow up to 250 KB per practice image only as a hard ceiling.
 
 ## 11. Pipeline and integration checklist
 
-Run from the repository root. The script uses only Node and Playwright's bundled Chromium (an
-existing development dependency); it needs no network access or API key and never connects to
-Supabase.
+The agent runs these steps from the main YogaFlow folder (the one that contains `package.json`)
+after the owner has added the files. The script needs **Node 24 or later** (it relies on Node's
+built-in TypeScript type stripping; `package.json` declares `"engines": { "node": ">=24" }`) and
+uses only Node and Playwright's bundled Chromium (an existing development dependency); it needs no
+network access or API key and never connects to Supabase.
 
 1. **Pilot first.** Generate a few images (for example one standing, one floor, and one seated
    practice), place them and `provenance.json` in `image-intake/`, and validate:
    `npm run images:prepare -- --check --only mountain-pose,childs-pose,easy-pose`
 2. **Convert the pilot:** `npm run images:prepare -- --only mountain-pose,childs-pose,easy-pose`.
-   This writes `public/images/practices/<slug>.webp` (centre-crop 4:3, 1280×960, WebP quality 0.8
+   This writes `public/images/practices/<slug>.webp` (center-crop 4:3, 1280×960, WebP quality 0.8
    stepping down to 0.5 until the file is ≤ 180 KB) and updates `docs/image-provenance.json`.
    Hero files go to `public/images/home/home-hero-desktop.webp` (1920×1080) and
    `home-hero-mobile.webp` (1200×1500), each ≤ 300 KB. SVG files are never touched. If any file
