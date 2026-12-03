@@ -102,7 +102,7 @@ export async function renderPracticeDetailsPage(
 
   return (
     <>
-      <div className="mx-auto max-w-6xl min-w-0 px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+      <div className="mx-auto max-w-7xl min-w-0 px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
         <BackToLibraryLink type={type} />
       </div>
       {/* actions: Favorites (#16) and Routine (#17), inside PracticeActions. */}
@@ -138,7 +138,7 @@ export function PracticeNotFound({ type }: { type: PracticeType }) {
 /** Loading body for the detail routes (RC-09). */
 export function PracticeDetailsLoading() {
   return (
-    <div className="mx-auto max-w-6xl min-w-0 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto max-w-7xl min-w-0 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <LoadingState label="Loading practice" variant="detail" />
     </div>
   );

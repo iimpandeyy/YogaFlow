@@ -68,11 +68,11 @@ export function PracticeDetailLayout({
   return (
     <article
       aria-labelledby="practice-title"
-      className="mx-auto max-w-6xl min-w-0 px-4 pt-6 pb-4 sm:px-6 sm:pt-8 lg:px-8"
+      className="mx-auto max-w-7xl min-w-0 px-4 pt-6 pb-4 sm:px-6 sm:pt-8 lg:px-8"
     >
       <header
         data-section="header"
-        className="grid items-center gap-8 motion-safe:animate-enter lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12"
+        className="grid items-center gap-8 motion-safe:animate-enter md:rounded-[2rem] md:border md:border-sand-200 md:bg-white md:p-6 md:shadow-card lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12 lg:p-8 xl:gap-16 xl:p-10"
       >
         <div className="min-w-0">
           <div className="flex flex-wrap gap-2">
@@ -81,22 +81,22 @@ export function PracticeDetailLayout({
           </div>
           <h1
             id="practice-title"
-            className="mt-4 font-serif text-4xl font-semibold tracking-tight break-words text-ink sm:text-5xl"
+            className="mt-4 font-serif text-4xl font-semibold tracking-tight break-words text-ink sm:text-5xl xl:text-6xl"
           >
             {practice.title}
           </h1>
-          <p className="mt-4 max-w-prose text-lg leading-relaxed break-words text-muted">
+          <p className="mt-4 max-w-prose text-lg leading-relaxed break-words text-muted lg:mt-5 lg:text-xl lg:leading-relaxed">
             {practice.summary}
           </p>
           {practice.bodyFocus.length > 0 ? (
-            <div className="mt-5">
+            <div className="mt-6 border-t border-sand-200 pt-5">
               <BodyFocusList values={practice.bodyFocus} size="md" />
             </div>
           ) : null}
           {actions ? (
             <div
               data-slot="practice-actions"
-              className="mt-7 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-3"
+              className="mt-6 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-3"
             >
               {actions}
             </div>
@@ -113,12 +113,12 @@ export function PracticeDetailLayout({
         </div>
       </header>
 
-      <div className="mx-auto mt-12 max-w-3xl min-w-0 sm:mt-16">
+      <div className="mx-auto mt-12 max-w-3xl min-w-0 sm:mt-16 lg:max-w-4xl">
         {hasCautionSection ? (
           <section
             data-section="safety-caution"
             aria-labelledby="practice-caution"
-            className="rounded-2xl border-2 border-l-[6px] border-amber-200 border-l-amber-700 bg-amber-50 p-5 text-ink shadow-card sm:p-7"
+            className="rounded-[1.5rem] border-2 border-l-[6px] border-amber-200 border-l-amber-700 bg-amber-50 p-5 text-ink shadow-card sm:p-8"
           >
             <h2
               id="practice-caution"
@@ -154,20 +154,23 @@ export function PracticeDetailLayout({
         <section
           data-section="instructions"
           aria-labelledby="practice-instructions"
-          className={hasCautionSection ? "mt-12" : undefined}
+          className={hasCautionSection ? "mt-14" : undefined}
         >
           <h2
             id="practice-instructions"
-            className="font-serif text-3xl font-semibold tracking-tight text-ink"
+            className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
           >
             Instructions
           </h2>
           {/* Numbers come from a CSS counter, so each step's text stays exactly the step. */}
-          <ol role="list" className="mt-6 space-y-4 [counter-reset:step]">
+          <ol
+            role="list"
+            className="relative mt-7 space-y-3 [counter-reset:step] before:absolute before:top-6 before:bottom-6 before:left-[2.125rem] before:w-px before:bg-sage-200 sm:before:left-[2.375rem]"
+          >
             {practice.instructions.map((step, index) => (
               <li
                 key={index}
-                className="relative flex gap-4 rounded-2xl border border-sand-200 bg-white p-4 leading-relaxed break-words text-ink shadow-card [counter-increment:step] before:inline-flex before:h-9 before:w-9 before:shrink-0 before:items-center before:justify-center before:rounded-full before:bg-sage-700 before:font-serif before:text-lg before:font-semibold before:text-white before:content-[counter(step)] sm:p-5"
+                className="relative flex gap-4 rounded-2xl border border-sand-200 bg-white p-4 text-[1.0625rem] leading-relaxed break-words text-ink shadow-card transition-[border-color,box-shadow] duration-200 [counter-increment:step] before:inline-flex before:h-9 before:w-9 before:shrink-0 before:items-center before:justify-center before:rounded-full before:bg-sage-700 before:font-serif before:text-lg before:font-semibold before:text-white before:ring-4 before:ring-white before:content-[counter(step)] hover:border-sage-200 sm:gap-5 sm:p-5"
               >
                 <span className="min-w-0 self-center">{step}</span>
               </li>
@@ -178,7 +181,7 @@ export function PracticeDetailLayout({
         <section
           data-section="benefits"
           aria-labelledby="practice-benefits"
-          className="mt-12 rounded-2xl border border-sage-200 bg-sage-50 p-5 sm:p-7"
+          className="mt-14 rounded-[1.5rem] border border-sage-200 bg-sage-50 p-5 sm:p-8"
         >
           <h2
             id="practice-benefits"
@@ -193,7 +196,7 @@ export function PracticeDetailLayout({
           <section
             data-section="attribution"
             aria-labelledby="practice-attribution"
-            className="mt-12 border-t border-sand-200 pt-6 text-sm text-muted"
+            className="mt-14 rounded-[1.5rem] border border-sand-200 bg-sand-100/70 p-5 text-sm text-muted sm:p-7"
           >
             <h2 id="practice-attribution" className="text-base font-semibold text-ink">
               Source &amp; attribution
