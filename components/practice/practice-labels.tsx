@@ -101,7 +101,7 @@ export function BodyFocusList({
  */
 export function AiVisualLabel() {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white/85 px-2 py-0.5 text-[11px] leading-4 font-medium text-ink shadow-sm backdrop-blur-sm">
+    <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white/85 px-2 py-0.5 text-[0.6875rem] leading-4 font-medium text-ink shadow-sm backdrop-blur-sm">
       <svg
         aria-hidden="true"
         focusable="false"
