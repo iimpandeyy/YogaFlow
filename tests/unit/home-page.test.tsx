@@ -20,7 +20,7 @@ function succeedFor(type: PracticeType) {
 }
 
 async function renderHome() {
-  return render(await HomePage());
+  return render(<HomePage />);
 }
 
 beforeEach(() => {
@@ -102,34 +102,12 @@ describe("Home page", () => {
     }
   });
 
-  it("shows each library's practice count from the data-access layer", async () => {
+  it("explains that Favorites and the Routine are kept in this browser only", async () => {
     await renderHome();
-    const section = screen.getByRole("region", { name: "Explore practices" });
-    const link = (label: string) =>
-      within(section).getByRole("link", { name: new RegExp(`^${label}\\b`) });
-    expect(link("Yoga")).toHaveTextContent("30 practices");
-    expect(link("Breathwork")).toHaveTextContent(/(^|\D)1 practice(?!s)/);
-    expect(link("Meditation")).toHaveTextContent("4 practices");
-  });
-
-  it("still renders every entry point, without counts, when content cannot be loaded", async () => {
-    listPracticesMock.mockImplementation(async (type) =>
-      type === "Breathwork"
-        ? { ok: false, reason: "error", error: { kind: "query-failed", message: "boom" } }
-        : succeedFor(type),
-    );
-    await renderHome();
-    const section = screen.getByRole("region", { name: "Explore practices" });
-    const link = (label: string) =>
-      within(section).getByRole("link", { name: new RegExp(`^${label}\\b`) });
-    expect(link("Yoga")).toHaveTextContent("30 practices");
-    expect(link("Breathwork")).toHaveAttribute("href", "/breathwork");
-    expect(link("Breathwork")).not.toHaveTextContent(/\d+ practices?/);
-    expect(screen.queryByRole("alert")).toBeNull();
-
-    listPracticesMock.mockRejectedValue(new Error("network down"));
-    const { container } = await renderHome();
-    expect(within(container).getByRole("heading", { level: 1, name: "YogaFlow" })).toBeVisible();
-    expect(container).not.toHaveTextContent(/\d+ practices?/);
+    expect(
+      within(screen.getByRole("region", { name: "Your saved practices" })).getByText(
+        "Save practices you like and build a simple Routine in the order you add them. Both are kept in this browser only.",
+      ),
+    ).toBeInTheDocument();
   });
 });

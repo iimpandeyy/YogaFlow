@@ -1,14 +1,14 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import { connection } from "next/server";
-import type { ComponentType } from "react";
+import { Suspense, type ComponentType } from "react";
 import { preload } from "react-dom";
 import { focusRing } from "@/components/layout/focus-ring";
+import { PracticeCount } from "@/components/home/practice-count";
 import { ArrowRightIcon, HeartIcon, RoutineIcon } from "@/components/layout/icons";
 import { pageContainer } from "@/components/layout/page-header";
 import { AiVisualLabel } from "@/components/practice/practice-labels";
 import { TYPE_ICON, typeTheme } from "@/components/practice/type-theme";
-import { listPractices, PRACTICE_TYPES, type PracticeType } from "@/lib/content";
+import type { PracticeType } from "@/lib/content";
 
 type Entry = {
   href: string;
@@ -62,31 +62,6 @@ const SAVED: readonly (Entry & { Icon: ComponentType<{ className?: string }> })[
   },
 ];
 
-type PracticeCounts = Partial<Record<PracticeType, number>>;
-
-/**
- * Number of practices in each library, read through the data-access layer. Best effort only: a
- * type whose read fails is left out, and Home then simply shows no count for it. Home never shows
- * an error because of these counts.
- */
-async function loadPracticeCounts(): Promise<PracticeCounts> {
-  try {
-    const results = await Promise.all(PRACTICE_TYPES.map((type) => listPractices(type)));
-    const counts: PracticeCounts = {};
-    PRACTICE_TYPES.forEach((type, index) => {
-      const result = results[index];
-      if (result.ok) counts[type] = result.data.length;
-    });
-    return counts;
-  } catch {
-    return {};
-  }
-}
-
-function practiceCountLabel(count: number): string {
-  return `${count} ${count === 1 ? "practice" : "practices"}`;
-}
-
 /**
  * Home hero image (#57): one owner-provided AI scene, art-directed into two crops that contain only
  * the person and the studio (the image-crops.json crop config), so none of the image's own rendered text
@@ -128,15 +103,6 @@ function HeroImage() {
   });
   return (
     <div className="relative w-full max-w-xl motion-safe:animate-enter md:max-w-none">
-      {/* Decorative offset panel behind the photo (two-column layout only). */}
-      <div
-        aria-hidden="true"
-        className="absolute top-8 -right-3 -bottom-5 left-8 hidden rounded-[2.25rem] bg-sage-200/70 md:block lg:top-10 lg:-right-5 lg:-bottom-6 lg:left-10"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -top-5 -left-5 hidden h-20 w-20 rounded-full border border-clay-500/40 md:block lg:h-24 lg:w-24"
-      />
       <div className="relative aspect-[941/774] w-full overflow-hidden rounded-3xl bg-sand-100 shadow-card ring-1 ring-black/5 md:aspect-auto md:h-[440px] md:rounded-[2rem] md:shadow-lift lg:h-[520px] xl:h-[600px] min-[1400px]:h-[630px]">
         <picture>
           <source media={HERO_DESKTOP_MEDIA} srcSet={desktop.srcSet} sizes={HERO_DESKTOP_SIZES} />
@@ -160,10 +126,10 @@ function HeroImage() {
   );
 }
 
-const primaryButton = `inline-flex min-h-12 items-center gap-2 rounded-full bg-sage-700 px-6 py-3 text-base font-semibold text-white shadow-card transition-[background-color,box-shadow] duration-200 hover:bg-sage-800 hover:shadow-lift ${focusRing}`;
-const secondaryButton = `group inline-flex min-h-12 items-center gap-1.5 rounded-full px-4 py-3 font-semibold text-sage-800 transition-colors duration-200 hover:bg-white/80 hover:text-sage-900 ${focusRing}`;
+const primaryButton = `inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-sage-700 px-6 whitespace-nowrap py-3 text-base font-semibold text-white shadow-card transition-[background-color,box-shadow] duration-200 hover:bg-sage-800 hover:shadow-lift ${focusRing}`;
+const secondaryButton = `group inline-flex min-h-12 items-center gap-1.5 rounded-full px-1 py-3 font-semibold text-sage-800 transition-colors duration-200 xl:px-4 hover:bg-white/80 hover:text-sage-900 ${focusRing}`;
 
-function PracticeAreaCard({ area, count }: { area: PracticeArea; count: number | undefined }) {
+function PracticeAreaCard({ area }: { area: PracticeArea }) {
   const theme = typeTheme(area.type);
   const Icon = TYPE_ICON[area.type];
   return (
@@ -183,9 +149,10 @@ function PracticeAreaCard({ area, count }: { area: PracticeArea; count: number |
           </h3>
           <p className="mt-3 leading-relaxed text-muted">{area.description}</p>
           <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-6">
-            {count !== undefined ? (
-              <span className="text-sm font-medium text-muted">{practiceCountLabel(count)}</span>
-            ) : null}
+            {/* Streams in after the page; until then (or if the read fails) no count is shown. */}
+            <Suspense fallback={null}>
+              <PracticeCount type={area.type} />
+            </Suspense>
             <span
               className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-1 text-sm font-semibold ${theme.text}`}
             >
@@ -220,11 +187,7 @@ function PracticeAreaCard({ area, count }: { area: PracticeArea; count: number |
   );
 }
 
-export default async function HomePage() {
-  // Per-request rendering for the Supabase-backed practice counts (ARCHITECTURE §10 item 1).
-  await connection();
-  const counts = await loadPracticeCounts();
-
+export default function HomePage() {
   return (
     <div>
       <section className="relative overflow-hidden border-b border-sand-200 bg-gradient-to-br from-sage-100 via-sand-50 to-breath-50 md:bg-none md:bg-sand-50">
@@ -250,17 +213,23 @@ export default async function HomePage() {
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl lg:mt-6 lg:text-[1.375rem] lg:leading-relaxed">
               Discover yoga, breathwork, and meditation practices in one simple library.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3 lg:mt-10">
-              <Link href="/yoga" className={`${primaryButton} mr-2`}>
+            {/*
+              One primary action. Below xl the two quieter links sit on their own row, lined up
+              with the primary button's left edge; from xl all three share one row.
+            */}
+            <div className="mt-8 flex flex-col items-start gap-y-2 lg:mt-10 xl:flex-row xl:items-center xl:gap-x-4">
+              <Link href="/yoga" className={primaryButton}>
                 Browse Yoga
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
-              <Link href="/breathwork" className={secondaryButton}>
-                Browse Breathwork
-              </Link>
-              <Link href="/meditation" className={secondaryButton}>
-                Browse Meditation
-              </Link>
+              <div className="flex flex-wrap items-center gap-x-6 xl:gap-x-0">
+                <Link href="/breathwork" className={secondaryButton}>
+                  Browse Breathwork
+                </Link>
+                <Link href="/meditation" className={secondaryButton}>
+                  Browse Meditation
+                </Link>
+              </div>
             </div>
           </div>
           <HeroImage />
@@ -277,14 +246,14 @@ export default async function HomePage() {
           </h2>
           <ul role="list" className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-3 lg:gap-8">
             {PRACTICE_AREAS.map((area) => (
-              <PracticeAreaCard key={area.href} area={area} count={counts[area.type]} />
+              <PracticeAreaCard key={area.href} area={area} />
             ))}
           </ul>
         </section>
 
         <section
           aria-labelledby="saved-heading"
-          className="mt-16 grid gap-8 rounded-[2rem] bg-sage-800 p-6 text-white shadow-card sm:mt-20 sm:p-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:items-center lg:gap-12 lg:p-12"
+          className="mt-16 grid gap-8 rounded-[2rem] bg-sage-800 p-6 text-white shadow-card sm:mt-20 sm:p-10 lg:p-12 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] xl:items-center xl:gap-12"
         >
           <div>
             <h2
@@ -293,8 +262,8 @@ export default async function HomePage() {
             >
               Your saved practices
             </h2>
-            <p className="mt-4 max-w-md leading-relaxed text-sage-100">
-              Save practices you like and build a simple routine in the order you add them. Both are
+            <p className="mt-4 max-w-2xl leading-relaxed text-sage-100 xl:max-w-md">
+              Save practices you like and build a simple Routine in the order you add them. Both are
               kept in this browser only.
             </p>
           </div>
