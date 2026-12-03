@@ -11,6 +11,13 @@ import {
   parseWebpDimensions,
   WEBP_PRACTICE_TEST_MAX_BYTES,
 } from "@/scripts/image-pipeline.mjs";
+import {
+  isPilotImageSlug,
+  PILOT_IMAGE_COLUMNS,
+  PILOT_IMAGE_MIGRATION,
+  PILOT_IMAGE_SLUGS,
+  PRE_PILOT_IMAGE_VALUES,
+} from "../fixtures/pilot-images";
 
 /**
  * Checks the original practice illustrations and their alt text (Issue #40, YF-20). Reads local
@@ -142,8 +149,13 @@ describe("practice image alt text", () => {
     const altRows = rows.filter((row) => ALT_MIGRATION_SLUGS.includes(row.slug));
     expect(altRows).toHaveLength(ALT_MIGRATION_SLUGS.length);
     for (const row of altRows) {
+      // The pilot-image migration (Issue #56) later replaced these rows' alt text; this
+      // migration still carries the SVG-era text.
+      const alt = isPilotImageSlug(row.slug)
+        ? PRE_PILOT_IMAGE_VALUES[row.slug].image_alt
+        : row.image_alt;
       expect(sql).toContain(
-        `update public.practices\n  set image_alt = ${sqlText(row.image_alt)}\n  where slug = ${sqlText(row.slug)};`,
+        `update public.practices\n  set image_alt = ${sqlText(alt)}\n  where slug = ${sqlText(row.slug)};`,
       );
     }
     const statements = sql
@@ -197,6 +209,75 @@ describe("Breathwork library expansion migration (Issue #51)", () => {
       /\b(create|drop|alter|truncate|delete|grant|revoke|policy|security|storage|auth)\b/,
     );
     expect(statements).not.toMatch(/\bupdate public\./);
+  });
+});
+
+describe("pilot practice images migration (Issue #56)", () => {
+  const sql = readFileSync(
+    join(ROOT, "supabase", "migrations", PILOT_IMAGE_MIGRATION),
+    "utf8",
+  ).replaceAll("\r\n", "\n");
+  const pilotRows = rows.filter((row) => isPilotImageSlug(row.slug));
+  const record = JSON.parse(readFileSync(join(ROOT, "docs", "image-provenance.json"), "utf8"));
+
+  it("is marked as proposed and not applied", () => {
+    expect(sql).toMatch(/PROPOSED\. NOT APPLIED\./);
+  });
+
+  it("covers exactly the 6 pilot practices, each now on its own full-frame 4:3 WebP", () => {
+    expect(pilotRows.map((row) => row.slug).sort()).toEqual([...PILOT_IMAGE_SLUGS].sort());
+    for (const row of pilotRows) {
+      expect(row.image_path).toBe(`/images/practices/${row.slug}.webp`);
+      expect(row.image_attribution).toBe(
+        "AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)",
+      );
+      expect(row.image_alt).toMatch(/^AI-generated wellness graphic of /);
+      // Still unreviewed AI content.
+      expect(row.is_placeholder).toBe(true);
+      // The original SVG stays in the repository as a fallback.
+      if (!isPilotImageSlug(row.slug)) throw new Error(`not a pilot slug: ${row.slug}`);
+      const svgPath = PRE_PILOT_IMAGE_VALUES[row.slug].image_path;
+      expect(existsSync(join(ROOT, "public", svgPath)), svgPath).toBe(true);
+      // The provenance record shows the whole source frame was kept (no crop).
+      const asset = record.assets.find((entry: { name: string }) => entry.name === row.slug);
+      expect(asset, row.slug).toBeDefined();
+      expect(asset.crop).toEqual({
+        x: 0,
+        y: 0,
+        width: asset.source_width,
+        height: asset.source_height,
+      });
+      const bytes = readFileSync(join(ROOT, "public", row.image_path));
+      expect(bytes.length).toBe(asset.bytes);
+      expect(createHash("sha256").update(bytes).digest("hex")).toBe(asset.sha256);
+    }
+  });
+
+  it("sets image_path, image_alt, and image_attribution to the seed values for each pilot row", () => {
+    for (const row of pilotRows) {
+      expect(sql).toContain(
+        `update public.practices\n  set image_path = ${sqlText(row.image_path)},\n      image_alt = ${sqlText(row.image_alt)},\n      image_attribution = ${sqlText(row.image_attribution ?? "")}\n  where slug = ${sqlText(row.slug)};`,
+      );
+    }
+  });
+
+  it("is content-only: 6 updates of the image columns in one transaction, nothing else", () => {
+    const statements = sql
+      .split("\n")
+      .filter((line) => line.trim() !== "" && !line.trim().startsWith("--"))
+      .join("\n")
+      // Ignore the quoted values; only the SQL keywords and column names matter here.
+      .replace(/'(?:[^']|'')*'/g, "''")
+      .toLowerCase();
+    expect(statements.startsWith("begin;")).toBe(true);
+    expect(statements.endsWith("commit;")).toBe(true);
+    expect(statements.match(/update public\.practices/g)).toHaveLength(PILOT_IMAGE_SLUGS.length);
+    const assigned = [...statements.matchAll(/\b([a-z_]+) = ''/g)].map((match) => match[1]);
+    expect(new Set(assigned)).toEqual(new Set([...PILOT_IMAGE_COLUMNS, "slug"]));
+    expect(statements).not.toMatch(
+      /\b(create|drop|alter|truncate|delete|insert|grant|revoke|policy|security|storage|auth)\b/,
+    );
+    expect(statements).not.toMatch(/is_placeholder/);
   });
 });
 

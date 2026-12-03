@@ -44,11 +44,11 @@ values
     ]::text[],
     'Encourages body awareness and a calm, upright stance. Often used as a starting point for other standing poses.',
     'Keep your knees soft rather than locked. If you feel dizzy or unsteady, stand near a wall or a chair for support. Stop if you feel pain.',
-    '/images/practices/mountain-pose.svg',
-    'Illustration of a person standing tall in Mountain Pose, arms relaxed at their sides',
+    '/images/practices/mountain-pose.webp',
+    'AI-generated wellness graphic of a man standing in Mountain Pose on a green mat in a sunlit studio, with the pose name and icons',
     'YogaFlow draft text (AI-written, not yet human-reviewed)',
     'Placeholder: not licensed for release until human review',
-    'Placeholder graphic created for YogaFlow',
+    'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
   ),
   (
@@ -122,11 +122,11 @@ values
     ]::text[],
     'Stretches the back of the legs and builds strength in the arms and shoulders.',
     'Bend your knees generously and let your heels stay lifted. Come down to your knees whenever you need a break. Stop if you feel pain in your wrists, shoulders, or back.',
-    '/images/practices/downward-facing-dog.svg',
-    'Illustration of a person in Downward-Facing Dog, hips lifted in an upside-down V with knees bent and heels lifted',
+    '/images/practices/downward-facing-dog.webp',
+    'AI-generated wellness graphic of a man in Downward-Facing Dog, hips lifted in an upside-down V on a green mat in a sunlit studio, with the pose name and icons',
     'YogaFlow draft text (AI-written, not yet human-reviewed)',
     'Placeholder: not licensed for release until human review',
-    'Placeholder graphic created for YogaFlow',
+    'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
   ),
   (
@@ -149,11 +149,11 @@ values
     ]::text[],
     'Builds strength and steadiness in the legs and encourages an open, steady stance.',
     'Keep your front knee in line with your ankle and toes, and shorten your stance if it feels too deep. Lower your arms if your shoulders tire. Stop if you feel pain.',
-    '/images/practices/warrior-ii.svg',
-    'Illustration of a person in Warrior II with feet wide apart, front knee bent, and arms stretched out to the sides',
+    '/images/practices/warrior-ii.webp',
+    'AI-generated wellness graphic of a man in Warrior II on a green mat in a sunlit studio, feet wide apart, front knee bent and arms stretched out to the sides, with the pose name and icons',
     'YogaFlow draft text (AI-written, not yet human-reviewed)',
     'Placeholder: not licensed for release until human review',
-    'Placeholder graphic created for YogaFlow',
+    'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
   ),
   (
@@ -279,11 +279,11 @@ values
     ]::text[],
     'Builds steadiness and focus while standing on one leg, and strengthens the standing leg.',
     'Stand near a wall or a chair and keep a hand on it for balance. Keep your toes on the floor if lifting your foot feels unsteady. Stop if you feel pain.',
-    '/images/practices/tree-pose.svg',
-    'Illustration of a person balancing in Tree Pose on one leg, the other foot resting on the inner calf and arms raised overhead',
+    '/images/practices/tree-pose.webp',
+    'AI-generated wellness graphic of a man balancing in Tree Pose on one leg on a green mat in a sunlit studio, palms pressed together at the chest, with the pose name and icons',
     'YogaFlow draft text (AI-written, not yet human-reviewed)',
     'Placeholder: not licensed for release until human review',
-    'Placeholder graphic created for YogaFlow',
+    'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
   ),
   (
@@ -837,11 +837,11 @@ values
     ]::text[],
     'Gives the mind a simple, steady rhythm to follow.',
     'Shorten the counts or skip the holds if they feel uncomfortable. If you feel lightheaded or short of breath, return to your normal breathing. Stop if you feel pain or unwell.',
-    '/images/practices/box-breathing.svg',
-    'Illustration of a rounded square with an arrow on each side around a calm center, one side for each equal part of a breath',
+    '/images/practices/box-breathing.webp',
+    'AI-generated wellness graphic of a man sitting cross-legged with eyes closed on a green mat in a sunlit studio, beside a square diagram of the inhale, hold, exhale, and hold steps of four counts each, with the practice name and icons',
     'YogaFlow draft text (AI-written, not yet human-reviewed)',
     'Placeholder: not licensed for release until human review',
-    'Placeholder graphic created for YogaFlow',
+    'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
   ),
   (
@@ -1021,11 +1021,11 @@ values
     ]::text[],
     'Builds the habit of noticing sensations in the body with curiosity and without judgment.',
     'Change position whenever you need to. If focusing on any area brings up discomfort or distress, move your attention elsewhere or open your eyes. Stop if you feel pain or unwell.',
-    '/images/practices/body-scan-meditation.svg',
-    'Illustration of a person lying on their back while a soft band of light passes along the body',
+    '/images/practices/body-scan-meditation.webp',
+    'AI-generated wellness graphic of a man lying on his back on a mat with his head on a bolster in a sunlit studio, below a softly glowing outline of a human figure, with the practice name and icons',
     'YogaFlow draft text (AI-written, not yet human-reviewed)',
     'Placeholder: not licensed for release until human review',
-    'Placeholder graphic created for YogaFlow',
+    'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
   ),
   (
