@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Practice } from "@/lib/content";
-import { PlaceholderLabel } from "./practice-labels";
+import { AiVisualLabel } from "./practice-labels";
 import { typeTheme } from "./type-theme";
 
 type PracticeImageProps = {
@@ -15,8 +15,8 @@ type PracticeImageProps = {
 
 /**
  * The practice's static repository image (ARCHITECTURE: static images are repository assets).
- * Alt text comes from the content record. Placeholder imagery is labelled in visible text
- * (RC-11). `next/image` serves `.svg` sources unoptimized.
+ * Alt text comes from the content record. Unreviewed AI imagery is labelled "AI-generated visual"
+ * in visible text (RC-11). `next/image` serves `.svg` sources unoptimized.
  */
 export function PracticeImage({
   practice,
@@ -44,8 +44,8 @@ export function PracticeImage({
         }`}
       />
       {practice.attribution.isPlaceholder ? (
-        <span className="absolute top-3 left-3 rounded-full shadow-sm">
-          <PlaceholderLabel />
+        <span className="absolute top-2 left-2">
+          <AiVisualLabel />
         </span>
       ) : null}
     </div>

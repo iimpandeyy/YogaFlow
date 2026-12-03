@@ -41,4 +41,18 @@ describe("Home page", () => {
       screen.queryByRole("link", { name: /sign in|log in|sign up|profile|account|share/i }),
     ).toBeNull();
   });
+
+  it("shows the AI-generated visual label on decorative images without adding it to link names", () => {
+    render(<HomePage />);
+    // Hero collage (one label) plus one per practice-area card.
+    const labels = screen.getAllByText("AI-generated visual");
+    expect(labels).toHaveLength(4);
+    for (const label of labels) {
+      expect(label).toBeVisible();
+      expect(label.closest('[aria-hidden="true"]')).not.toBeNull();
+    }
+    for (const link of screen.getAllByRole("link")) {
+      expect(link).not.toHaveAccessibleName(/AI-generated visual/);
+    }
+  });
 });
