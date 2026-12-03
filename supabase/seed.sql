@@ -813,11 +813,11 @@ values
     ]::text[],
     'Encourages slow, unhurried breathing and a moment of focused attention.',
     'Keep the breath gentle and never force it. If you feel lightheaded or uncomfortable, return to your normal breathing. Stop if you feel pain or unwell.',
-    '/images/practices/belly-breathing.svg',
-    'Illustration of a person lying on their back with knees bent and a hand on the belly, with soft waves rising above',
+    '/images/practices/belly-breathing.webp',
+    'AI-generated wellness graphic of a man sitting cross-legged on a green mat in a sunlit studio with one hand on his chest and one on his belly, with the practice name and icons',
     'YogaFlow draft text (AI-written, not yet human-reviewed)',
     'Placeholder: not licensed for release until human review',
-    'Placeholder graphic created for YogaFlow',
+    'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
   ),
   (

@@ -1,5 +1,5 @@
 /**
- * The 6 practices that the proposed pilot-image migration (Issue #56, YF-26,
+ * The 7 practices that the proposed pilot-image migration (Issue #56, YF-26,
  * supabase/migrations/20261204000000_pilot_practice_images.sql) moves to the owner's AI-generated
  * WebP images. Earlier content migrations still carry these rows' original SVG values, so their
  * tests compare against the values below; the pilot migration then brings the rows to the seed.
@@ -11,6 +11,7 @@ export const PILOT_IMAGE_SLUGS = [
   "warrior-ii",
   "tree-pose",
   "downward-facing-dog",
+  "belly-breathing",
   "box-breathing",
   "body-scan-meditation",
 ] as const;
@@ -45,6 +46,12 @@ export const PRE_PILOT_IMAGE_VALUES: Record<
     image_path: "/images/practices/downward-facing-dog.svg",
     image_alt:
       "Illustration of a person in Downward-Facing Dog, hips lifted in an upside-down V with knees bent and heels lifted",
+    image_attribution: "Placeholder graphic created for YogaFlow",
+  },
+  "belly-breathing": {
+    image_path: "/images/practices/belly-breathing.svg",
+    image_alt:
+      "Illustration of a person lying on their back with knees bent and a hand on the belly, with soft waves rising above",
     image_attribution: "Placeholder graphic created for YogaFlow",
   },
   "box-breathing": {

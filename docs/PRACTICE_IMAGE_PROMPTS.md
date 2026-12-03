@@ -566,4 +566,20 @@ Both are WebP files at their native cropped size (about 93 KB and 63 KB). They a
 - A small Buddha statue remains in both hero crops and cannot be removed without cutting the person.
 - The subject looks younger than the approved concept ("a man in his fifties", §8).
 
+**Owner correction (2026-12-04): practice images shown in full.** The owner then chose to show
+all 7 practice images whole, with no text-removing crop. This replaces the crop rule and the
+"not shipped" result above for these 7 practices (the Home hero crops are unchanged). Each source is
+converted full frame (`{x 0, y 0, w 1448, h 1086}` in `scripts/image-crops.json`) to a 1280×960
+WebP and displayed at 4:3 with `object-contain`. The "AI-generated visual" label stays visible,
+`is_placeholder` stays true, and the practice text is unchanged. The seed carries the new paths,
+and `supabase/migrations/20261204000000_pilot_practice_images.sql` is PROPOSED for the owner to
+apply.
+
+- Owner-approved exception (2026-12-04, POLICY §2): these 7 images are shown in full, including
+  text printed inside them (for example "Reduces Stress & Anxiety", "Calms the Nervous System",
+  "Improves Rest & Sleep", "Supports Spinal Health"). The printed statements are part of designed
+  visuals approved by the owner. They are not YogaFlow's own practice content, the app's practice
+  text and alt text make no such claims, and the general-wellness disclaimer (not medical advice)
+  remains on every page.
+
 **Fallback.** Every SVG illustration stays in the repository as rollback and fallback (§9).

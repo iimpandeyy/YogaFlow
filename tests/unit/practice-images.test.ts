@@ -224,7 +224,7 @@ describe("pilot practice images migration (Issue #56)", () => {
     expect(sql).toMatch(/PROPOSED\. NOT APPLIED\./);
   });
 
-  it("covers exactly the 6 pilot practices, each now on its own full-frame 4:3 WebP", () => {
+  it("covers exactly the 7 pilot practices, each now on its own full-frame 4:3 WebP", () => {
     expect(pilotRows.map((row) => row.slug).sort()).toEqual([...PILOT_IMAGE_SLUGS].sort());
     for (const row of pilotRows) {
       expect(row.image_path).toBe(`/images/practices/${row.slug}.webp`);
@@ -261,7 +261,7 @@ describe("pilot practice images migration (Issue #56)", () => {
     }
   });
 
-  it("is content-only: 6 updates of the image columns in one transaction, nothing else", () => {
+  it("is content-only: 7 updates of the image columns in one transaction, nothing else", () => {
     const statements = sql
       .split("\n")
       .filter((line) => line.trim() !== "" && !line.trim().startsWith("--"))
