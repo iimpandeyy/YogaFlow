@@ -5,10 +5,18 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { PracticeRow } from "@/lib/content/types";
 import { buildUpsertSql, readSeedRows } from "@/scripts/generate-seed";
+import {
+  isWebp,
+  parseWebpDimensions,
+  WEBP_PRACTICE_TEST_MAX_BYTES,
+} from "@/scripts/image-pipeline.mjs";
 
 /**
  * Checks the original practice illustrations and their alt text (Issue #40, YF-20). Reads local
  * repository files only; never connects to Supabase.
+ *
+ * A practice image is either an original SVG illustration (current rules) or, once the owner
+ * applies the realistic-imagery migration (Issue #56, YF-26), a 1280x960 WebP photo-style image.
  */
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -65,12 +73,33 @@ function sqlText(value: string): string {
   return `'${value.replaceAll("'", "''")}'`;
 }
 
+const SVG_PATH = /^\/images\/practices\/[a-z0-9-]+\.svg$/;
+const WEBP_PATH = /^\/images\/practices\/[a-z0-9-]+\.webp$/;
+
 describe("practice illustrations", () => {
+  it("uses only an SVG or a WebP file under /images/practices", () => {
+    for (const row of rows) {
+      expect(SVG_PATH.test(row.image_path) || WEBP_PATH.test(row.image_path), row.image_path).toBe(
+        true,
+      );
+    }
+  });
+
   it.each(rows.map((row) => [row.slug, row] as const))(
-    "%s has a small, self-contained SVG with no text, scripts, or external references",
+    "%s has a small, self-contained SVG, or a valid 1280x960 WebP within the size budget",
     (_slug, row) => {
       const path = join(ROOT, "public", row.image_path);
       expect(existsSync(path), row.image_path).toBe(true);
+
+      if (WEBP_PATH.test(row.image_path)) {
+        const bytes = readFileSync(path);
+        expect(bytes.length, row.image_path).toBeLessThanOrEqual(WEBP_PRACTICE_TEST_MAX_BYTES);
+        expect(isWebp(bytes), `${row.image_path} has a RIFF/WEBP header`).toBe(true);
+        expect(parseWebpDimensions(bytes), row.image_path).toEqual({ width: 1280, height: 960 });
+        return;
+      }
+
+      expect(row.image_path).toMatch(SVG_PATH);
       expect(statSync(path).size).toBeLessThanOrEqual(MAX_BYTES);
 
       const svg = readFileSync(path, "utf8");
@@ -84,7 +113,10 @@ describe("practice illustrations", () => {
   );
 
   it("uses a distinct illustration for every practice", () => {
-    const contents = rows.map((row) => readFileSync(join(ROOT, "public", row.image_path), "utf8"));
+    // Compare raw bytes so the check works for SVG text and binary WebP files alike.
+    const contents = rows.map((row) =>
+      readFileSync(join(ROOT, "public", row.image_path)).toString("base64"),
+    );
     expect(new Set(contents).size).toBe(rows.length);
   });
 });
