@@ -391,7 +391,7 @@ The owner confirmed the following on **2026-12-03**. They replace the earlier de
 | Scope | All 41 practices (30 Yoga, 8 Breathwork, **including all 3 Meditation**) plus the Home hero. |
 | Garland Pose hand position | Forearms resting lightly against the inner knees, **hands loosely joined** in front of the chest (as in the entry above). |
 | Plank Pose depiction | **Full plank** on hands and toes, matching the practice instructions (not the knees-down variant). |
-| Provenance metadata | Owner's words: "Keep provenance metadata for every generated asset". How this is met after WebP conversion is a proposed interpretation in §10, item 6, **owner to confirm**; it is not decided here. |
+| Provenance metadata | Owner's words: "Keep provenance metadata for every generated asset". **Approach accepted by the owner on 2026-12-04** (§10, item 6): committed `docs/image-provenance.json` with source and output SHA-256 and the owner's provenance fields, plus the owner keeping the original files outside the public repository, plus the visible disclosure. |
 | Generator choice and terms | **Chosen by the owner**, recorded per asset in `image-intake/provenance.json` and carried into `docs/image-provenance.json`. |
 | Disclosure wording | Image disclosure becomes "AI-generated visual" (UI change in Issue #58, not in this manifest). Recorded in POLICY §6 as the approved label; the detail page adds "This practice's text and visual were created with AI and have not yet been reviewed by a person." only while `is_placeholder = true`. |
 | Home hero concept | **Approved** as proposed in §8: a realistic synthetic man in his fifties in Easy Pose, in a calm sunlit sage-and-cream wellness studio, with generous negative space for the YogaFlow headline and calls to action. |
@@ -444,7 +444,7 @@ provenance file described below; **after the owner adds them, the agent runs the
      secrets. The pipeline rejects e-mail addresses, local file paths, links with a query string
      (`?…=`), token- or key-like values, and unexpected fields, without repeating the value in
      its message.
-6. **Provenance after conversion (owner to confirm).** Converting to WebP **re-encodes** the image.
+6. **Provenance after conversion (accepted by the owner, 2026-12-04).** Converting to WebP **re-encodes** the image.
    The new file does **not** carry over embedded metadata: EXIF, location data, **and any C2PA or
    other embedded AI-provenance data are removed**. Removing personal and location metadata is
    intended; losing the embedded AI marking is a side effect. Provenance is therefore kept in two
@@ -458,11 +458,10 @@ provenance file described below; **after the owner adds them, the agent runs the
      gitignored `image-intake` folder), so each original can be matched to its record by its
      SHA-256.
 
-   The visible "AI-generated visual" disclosure on the page also stays. This is a proposed
-   interpretation, **owner to confirm**: the owner is asked to confirm it as the way the decision
-   "Keep provenance metadata for every generated asset" (§9) is met, or to ask for an alternative
-   (for example, publishing the originals with their embedded data, which would add files and
-   weight to the public repository).
+   The visible "AI-generated visual" disclosure on the page also stays. **The owner accepted this
+   approach on 2026-12-04** as the way the decision "Keep provenance metadata for every generated
+   asset" (§9) is met: the committed record (a) plus the owner-kept originals (b) plus the visible
+   disclosure. Embedded C2PA data is not carried into the published WebP files.
 7. **Read the provenance record before merge.** `docs/image-provenance.json` is committed to the
    public repository. Before any pull request that changes it is merged, the owner reads its diff
    to confirm it holds only the expected generator, date, terms, prompt, and file details, and
