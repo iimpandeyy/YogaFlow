@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,7 +17,7 @@ import {
  * repository files only; never connects to Supabase.
  *
  * A practice image is either an original SVG illustration (current rules) or, once the owner
- * applies the realistic-imagery migration (Issue #56, YF-26), a 1280x960 WebP photo-style image.
+ * applies the realistic-imagery migration (Issue #56, YF-26), a 4:3 WebP photo-style image (640 to 1280 px wide, at most 250 KB).
  */
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -86,7 +87,7 @@ describe("practice illustrations", () => {
   });
 
   it.each(rows.map((row) => [row.slug, row] as const))(
-    "%s has a small, self-contained SVG, or a valid 1280x960 WebP within the size budget",
+    "%s has a small, self-contained SVG, or a valid 4:3 WebP within the size budget",
     (_slug, row) => {
       const path = join(ROOT, "public", row.image_path);
       expect(existsSync(path), row.image_path).toBe(true);
@@ -95,7 +96,13 @@ describe("practice illustrations", () => {
         const bytes = readFileSync(path);
         expect(bytes.length, row.image_path).toBeLessThanOrEqual(WEBP_PRACTICE_TEST_MAX_BYTES);
         expect(isWebp(bytes), `${row.image_path} has a RIFF/WEBP header`).toBe(true);
-        expect(parseWebpDimensions(bytes), row.image_path).toEqual({ width: 1280, height: 960 });
+        const dims = parseWebpDimensions(bytes);
+        expect(dims, row.image_path).toBeDefined();
+        const { width, height } = dims!;
+        // 4:3 within 1 px, 640 to 1280 px wide (never upscaled; see scripts/image-crops.json).
+        expect(Math.abs(height - (width * 3) / 4), row.image_path).toBeLessThanOrEqual(1);
+        expect(width, row.image_path).toBeGreaterThanOrEqual(640);
+        expect(width, row.image_path).toBeLessThanOrEqual(1280);
         return;
       }
 
@@ -191,4 +198,38 @@ describe("Breathwork library expansion migration (Issue #51)", () => {
     );
     expect(statements).not.toMatch(/\bupdate public\./);
   });
+});
+
+type HeroRecord = {
+  name: string;
+  kind: string;
+  output: string;
+  width: number;
+  height: number;
+  bytes: number;
+  sha256: string;
+};
+
+describe("Home hero images (Issue #57)", () => {
+  const record = JSON.parse(readFileSync(join(ROOT, "docs", "image-provenance.json"), "utf8"));
+  const heroes = (record.assets as HeroRecord[]).filter((asset) => asset.kind === "hero");
+
+  it("records both hero crops", () => {
+    expect(heroes.map((asset) => asset.name).sort()).toEqual([
+      "home-hero-desktop",
+      "home-hero-mobile",
+    ]);
+  });
+
+  it.each(heroes.map((asset) => [asset.name, asset] as const))(
+    "%s is a WebP within 300 KB whose size and hash match the provenance record",
+    (_name, asset) => {
+      const bytes = readFileSync(join(ROOT, asset.output));
+      expect(isWebp(bytes)).toBe(true);
+      expect(bytes.length).toBeLessThanOrEqual(300 * 1024);
+      expect(bytes.length).toBe(asset.bytes);
+      expect(parseWebpDimensions(bytes)).toEqual({ width: asset.width, height: asset.height });
+      expect(createHash("sha256").update(bytes).digest("hex")).toBe(asset.sha256);
+    },
+  );
 });

@@ -35,6 +35,26 @@ describe("Home page", () => {
     );
   });
 
+  it("shows the decorative, art-directed hero image from the two cropped WebP files", () => {
+    const { container } = render(<HomePage />);
+    const pictures = container.querySelectorAll("picture");
+    expect(pictures).toHaveLength(1);
+    const source = pictures[0].querySelector("source");
+    expect(source).toHaveAttribute("media", "(min-width: 768px)");
+    expect(source?.getAttribute("srcset")).toContain("home-hero-desktop.webp");
+    const img = pictures[0].querySelector("img");
+    expect(img).toHaveAttribute("alt", "");
+    expect(img?.getAttribute("src")).toContain("home-hero-mobile.webp");
+    expect(img).toHaveAttribute("loading", "eager");
+    expect(img).toHaveAttribute("width", "941");
+    expect(img).toHaveAttribute("height", "774");
+    // The former SVG collage is gone; the category cards keep their SVG illustrations.
+    const svgImages = [...container.querySelectorAll("img")].filter((el) =>
+      (el.getAttribute("src") ?? "").includes(".svg"),
+    );
+    expect(svgImages).toHaveLength(3);
+  });
+
   it("has no sign-in, profile, or social entry", () => {
     render(<HomePage />);
     expect(
@@ -44,7 +64,7 @@ describe("Home page", () => {
 
   it("shows the AI-generated visual label on decorative images without adding it to link names", () => {
     render(<HomePage />);
-    // Hero collage (one label) plus one per practice-area card.
+    // Hero image (one label) plus one per practice-area card.
     const labels = screen.getAllByText("AI-generated visual");
     expect(labels).toHaveLength(4);
     for (const label of labels) {

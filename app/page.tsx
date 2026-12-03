@@ -1,6 +1,7 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import type { ComponentType } from "react";
+import { preload } from "react-dom";
 import { focusRing } from "@/components/layout/focus-ring";
 import { ArrowRightIcon, HeartIcon, RoutineIcon } from "@/components/layout/icons";
 import { pageContainer } from "@/components/layout/page-header";
@@ -60,15 +61,67 @@ const SAVED: readonly (Entry & { Icon: ComponentType<{ className?: string }> })[
   },
 ];
 
-/** Decorative hero composition built from existing practice illustrations. */
-const HERO_IMAGES = [
-  { src: "/images/practices/mountain-pose.svg", frame: "col-span-4 row-span-2 rounded-3xl" },
-  { src: "/images/practices/belly-breathing.svg", frame: "col-span-2 aspect-[4/3] rounded-2xl" },
-  {
-    src: "/images/practices/body-scan-meditation.svg",
-    frame: "col-span-2 aspect-[4/3] rounded-2xl",
-  },
-] as const;
+/**
+ * Home hero image (#57): one owner-provided AI scene, art-directed into two crops that contain only
+ * the person and the studio (the image-crops.json crop config), so none of the image's own rendered text
+ * shows next to the real headline. Sizes are the actual WebP sizes (docs/image-provenance.json).
+ * Decorative (alt=""): the real headline and supporting text carry the meaning.
+ */
+const HERO_DESKTOP = { src: "/images/home/home-hero-desktop.webp", width: 852, height: 941 };
+const HERO_MOBILE = { src: "/images/home/home-hero-mobile.webp", width: 941, height: 774 };
+/** The desktop crop is used from the `md` breakpoint (two-column hero) up. */
+const HERO_DESKTOP_MEDIA = "(min-width: 768px)";
+const HERO_DESKTOP_SIZES = "(min-width: 1280px) 520px, 45vw";
+const HERO_MOBILE_SIZES = "(min-width: 640px) 576px, calc(100vw - 2rem)";
+
+function HeroImage() {
+  const desktop = getImageProps({
+    ...HERO_DESKTOP,
+    alt: "",
+    sizes: HERO_DESKTOP_SIZES,
+  }).props;
+  const mobile = getImageProps({
+    ...HERO_MOBILE,
+    alt: "",
+    sizes: HERO_MOBILE_SIZES,
+  }).props;
+  // The hero is the Largest Contentful Paint image: preload only the crop each viewport uses.
+  preload(desktop.src, {
+    as: "image",
+    imageSrcSet: desktop.srcSet,
+    imageSizes: HERO_DESKTOP_SIZES,
+    media: HERO_DESKTOP_MEDIA,
+    fetchPriority: "high",
+  });
+  preload(mobile.src, {
+    as: "image",
+    imageSrcSet: mobile.srcSet,
+    imageSizes: HERO_MOBILE_SIZES,
+    media: "(max-width: 767.98px)",
+    fetchPriority: "high",
+  });
+  return (
+    <div className="relative aspect-[941/774] w-full max-w-xl overflow-hidden rounded-3xl bg-sand-100 shadow-card ring-1 ring-black/5 motion-safe:animate-enter md:aspect-[852/941] md:max-w-none">
+      <picture>
+        <source media={HERO_DESKTOP_MEDIA} srcSet={desktop.srcSet} sizes={HERO_DESKTOP_SIZES} />
+        <img
+          {...mobile}
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </picture>
+      {/*
+        Unreviewed AI imagery keeps its visible label (RC-11). Top right keeps it clear of the face
+        in both crops. The image is decorative, so the label is hidden from assistive tech.
+      */}
+      <span aria-hidden="true" className="absolute top-2 right-2">
+        <AiVisualLabel />
+      </span>
+    </div>
+  );
+}
 
 const primaryButton = `inline-flex min-h-11 items-center gap-2 rounded-full bg-sage-700 px-5 py-2.5 font-semibold text-white shadow-card transition-colors duration-150 hover:bg-sage-800 ${focusRing}`;
 const secondaryButton = `inline-flex min-h-11 items-center gap-2 rounded-full border border-sage-200 bg-white/80 px-4 py-2.5 font-semibold text-sage-800 transition-colors duration-150 hover:border-sage-700 hover:bg-white ${focusRing}`;
@@ -132,7 +185,7 @@ export default function HomePage() {
           className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-calm-100/70 blur-3xl"
         />
         <div
-          className={`${pageContainer} relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-14 lg:py-20`}
+          className={`${pageContainer} relative grid items-center gap-10 py-12 sm:py-16 md:grid-cols-[1.1fr_1fr] md:gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14 lg:py-20`}
         >
           <div className="motion-safe:animate-enter">
             <p className="text-sm font-semibold tracking-wide text-sage-700">
@@ -157,30 +210,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="grid w-full max-w-xl grid-cols-6 grid-rows-2 gap-3 sm:gap-4 motion-safe:animate-enter lg:max-w-none">
-            {HERO_IMAGES.map((image, index) => (
-              <div
-                key={image.src}
-                className={`relative overflow-hidden bg-white shadow-card ring-1 ring-black/5 ${image.frame}`}
-              >
-                <Image
-                  src={image.src}
-                  alt=""
-                  width={640}
-                  height={480}
-                  sizes="(min-width: 1024px) 480px, 70vw"
-                  preload={image.src.includes("mountain")}
-                  className="h-full w-full object-cover"
-                />
-                {/* One visible label for the whole collage of unreviewed illustrations (RC-11). */}
-                {index === 0 ? (
-                  <span aria-hidden="true" className="absolute top-2 left-2">
-                    <AiVisualLabel />
-                  </span>
-                ) : null}
-              </div>
-            ))}
-          </div>
+          <HeroImage />
         </div>
       </section>
 
