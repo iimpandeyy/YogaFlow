@@ -4,7 +4,7 @@ import type { ComponentType } from "react";
 import { focusRing } from "@/components/layout/focus-ring";
 import { ArrowRightIcon, HeartIcon, RoutineIcon } from "@/components/layout/icons";
 import { pageContainer } from "@/components/layout/page-header";
-import { PlaceholderLabel } from "@/components/practice/practice-labels";
+import { AiVisualLabel } from "@/components/practice/practice-labels";
 import { TYPE_ICON, typeTheme } from "@/components/practice/type-theme";
 import type { PracticeType } from "@/lib/content";
 
@@ -114,8 +114,8 @@ function PracticeAreaCard({ area }: { area: PracticeArea }) {
             The image itself is decorative (alt=""), so its label is hidden from assistive tech to
             keep the link's accessible name to the category and its description.
           */}
-          <span aria-hidden="true" className="absolute top-3 left-3 rounded-full shadow-sm">
-            <PlaceholderLabel />
+          <span aria-hidden="true" className="absolute top-2 left-2">
+            <AiVisualLabel />
           </span>
         </div>
       </Link>
@@ -174,8 +174,8 @@ export default function HomePage() {
                 />
                 {/* One visible label for the whole collage of unreviewed illustrations (RC-11). */}
                 {index === 0 ? (
-                  <span aria-hidden="true" className="absolute top-3 left-3 rounded-full shadow-sm">
-                    <PlaceholderLabel />
+                  <span aria-hidden="true" className="absolute top-2 left-2">
+                    <AiVisualLabel />
                   </span>
                 ) : null}
               </div>

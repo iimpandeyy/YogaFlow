@@ -82,12 +82,12 @@ describe("PracticeCard", () => {
 
   it("labels placeholder visuals in visible text", () => {
     render(<PracticeCard practice={yoga} href="/x" />);
-    expect(screen.getByText("Placeholder")).toBeVisible();
+    expect(screen.getByText("AI-generated visual")).toBeVisible();
   });
 
   it("shows no placeholder label for reviewed content", () => {
     render(<PracticeCard practice={reviewedYoga} href="/x" />);
-    expect(screen.queryByText("Placeholder")).toBeNull();
+    expect(screen.queryByText("AI-generated visual")).toBeNull();
   });
 
   it("supports another heading level for different page outlines", () => {
@@ -222,18 +222,22 @@ describe("PracticeDetailLayout", () => {
   it("labels placeholder content and shows human-readable credits", () => {
     render(<PracticeDetailLayout practice={yoga} />);
     const section = screen.getByRole("region", { name: "Source & attribution" });
-    expect(within(section).getByText("Placeholder")).toBeVisible();
+    expect(within(section).getByText("AI-generated visual")).toBeVisible();
+    // The disclosure covers the practice text as well as the image.
+    expect(section).toHaveTextContent(
+      "This practice's text and visual are AI-drafted and have not yet been reviewed.",
+    );
     expect(section).toHaveTextContent("Source: Test source");
     expect(section).toHaveTextContent("License: Test license");
     expect(section).toHaveTextContent("Image credit: Test image attribution");
     // The image is labelled as a placeholder too.
-    expect(within(detailHeader()).getByText("Placeholder")).toBeVisible();
+    expect(within(detailHeader()).getByText("AI-generated visual")).toBeVisible();
     expect(document.body.textContent).not.toMatch(RAW_FIELD_NAMES);
   });
 
   it("shows no placeholder label for reviewed content", () => {
     render(<PracticeDetailLayout practice={reviewedYoga} />);
-    expect(screen.queryByText("Placeholder")).toBeNull();
+    expect(screen.queryByText("AI-generated visual")).toBeNull();
     expect(screen.getByRole("region", { name: "Source & attribution" })).toHaveTextContent(
       "Source: Test source",
     );

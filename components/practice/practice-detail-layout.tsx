@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { WELLNESS_DISCLAIMER } from "@/components/layout/wellness-copy";
 import type { Practice } from "@/lib/content";
 import { PracticeImage } from "./practice-image";
-import { BodyFocusList, DifficultyLabel, PlaceholderLabel, TypeLabel } from "./practice-labels";
+import { AiVisualLabel, BodyFocusList, DifficultyLabel, TypeLabel } from "./practice-labels";
 
 /**
  * Decorative "info" mark beside the Safety & Caution heading. The heading text carries the
@@ -200,8 +200,11 @@ export function PracticeDetailLayout({
             </h2>
             {attribution.isPlaceholder ? (
               <p className="mt-2 flex flex-wrap items-center gap-2">
-                <PlaceholderLabel />
-                <span>This practice&apos;s text or image has not yet been reviewed.</span>
+                <AiVisualLabel />
+                <span>
+                  This practice&apos;s text and visual are AI-drafted and have not yet been
+                  reviewed.
+                </span>
               </p>
             ) : null}
             {credits.length > 0 ? (

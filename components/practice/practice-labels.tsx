@@ -91,11 +91,29 @@ export function BodyFocusList({
   );
 }
 
-/** Visible marker for AI-written or not-yet-reviewed text and imagery (RC-11, OQ-02). */
-export function PlaceholderLabel() {
+/**
+ * Visible disclosure for AI-made, not-yet-reviewed content (RC-11, OQ-02), shown on every
+ * `is_placeholder` practice image and in the detail page's Source & attribution section.
+ *
+ * A small translucent pill so it stays subtle on photography. The meaning is carried by the
+ * visible text alone (never color). Ink text on the near-opaque white fill stays >= 4.5:1 even
+ * over a black image area, so legibility does not depend on the picture behind it.
+ */
+export function AiVisualLabel() {
   return (
-    <span className={`${badge} border-dashed border-amber-800 bg-amber-50 text-amber-950`}>
-      Placeholder
+    <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white/85 px-2 py-0.5 text-[11px] leading-4 font-medium text-ink shadow-sm backdrop-blur-sm">
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 12 12"
+        className="h-2.5 w-2.5 shrink-0 text-sage-700"
+      >
+        <path
+          d="M6 0.5 L7.1 4.9 L11.5 6 L7.1 7.1 L6 11.5 L4.9 7.1 L0.5 6 L4.9 4.9 Z"
+          fill="currentColor"
+        />
+      </svg>
+      AI-generated visual
     </span>
   );
 }
