@@ -11,7 +11,7 @@ import {
   type PracticeRow,
 } from "@/lib/content/types";
 import { buildSeedSql, buildUpsertSql, readSeedRows, SEED_SQL_PATH } from "@/scripts/generate-seed";
-import { isPilotImageSlug, PRE_PILOT_IMAGE_VALUES } from "../fixtures/pilot-images";
+import { isPracticeImageSlug, PRE_WEBP_IMAGE_VALUES } from "../fixtures/practice-images";
 
 /**
  * Validates the seed content (Issue #8) from its single source, supabase/seed/practices.json, and
@@ -237,10 +237,10 @@ describe("Yoga Library expansion migration (Issue #50)", () => {
   });
 
   it("inserts values identical to the seed rows and nothing else, in one transaction", () => {
-    // tree-pose's image columns were later moved to its WebP image by the pilot-image migration
+    // tree-pose's image columns were later moved to its WebP image by the practice-image migration
     // (Issue #56); this migration still carries its original SVG values.
     const expectedRows = newRows.map((row) =>
-      isPilotImageSlug(row.slug) ? { ...row, ...PRE_PILOT_IMAGE_VALUES[row.slug] } : row,
+      isPracticeImageSlug(row.slug) ? { ...row, ...PRE_WEBP_IMAGE_VALUES[row.slug] } : row,
     );
     expect(statements).toBe(`begin;\n\n${buildUpsertSql(expectedRows)}\n\ncommit;`);
   });

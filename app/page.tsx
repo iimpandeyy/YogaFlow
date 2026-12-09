@@ -6,7 +6,6 @@ import { focusRing } from "@/components/layout/focus-ring";
 import { PracticeCount } from "@/components/home/practice-count";
 import { ArrowRightIcon, HeartIcon, RoutineIcon } from "@/components/layout/icons";
 import { pageContainer } from "@/components/layout/page-header";
-import { AiVisualLabel } from "@/components/practice/practice-labels";
 import { TYPE_ICON, typeTheme } from "@/components/practice/type-theme";
 import type { PracticeType } from "@/lib/content";
 
@@ -29,21 +28,21 @@ const PRACTICE_AREAS: readonly PracticeArea[] = [
     label: "Yoga",
     type: "Yoga",
     description: "Browse a curated set of yoga poses.",
-    image: "/images/practices/warrior-ii.svg",
+    image: "/images/practices/warrior-ii.webp",
   },
   {
     href: "/breathwork",
     label: "Breathwork",
     type: "Breathwork",
     description: "Explore beginner-friendly breathing exercises.",
-    image: "/images/practices/box-breathing.svg",
+    image: "/images/practices/box-breathing.webp",
   },
   {
     href: "/meditation",
     label: "Meditation",
     type: "Meditation",
     description: "Read guided meditation practice descriptions.",
-    image: "/images/practices/breath-awareness-meditation.svg",
+    image: "/images/practices/breath-awareness-meditation.webp",
   },
 ];
 
@@ -63,9 +62,8 @@ const SAVED: readonly (Entry & { Icon: ComponentType<{ className?: string }> })[
 ];
 
 /**
- * Home hero image (#57): one owner-provided AI scene, art-directed into two crops that contain only
- * the person and the studio (the image-crops.json crop config), so none of the image's own rendered text
- * shows next to the real headline. Sizes are the actual WebP sizes (docs/image-provenance.json).
+ * Home hero image (#57): two owner-provided AI scenes (desktop and mobile), each cropped to the
+ * person and the studio by the image-crops.json crop config. Sizes are the actual WebP sizes (docs/image-provenance.json).
  * Decorative (alt=""): the real headline and supporting text carry the meaning.
  */
 const HERO_DESKTOP = { src: "/images/home/home-hero-desktop.webp", width: 852, height: 941 };
@@ -114,13 +112,6 @@ function HeroImage() {
             className="absolute inset-0 h-full w-full object-cover md:object-[32%_40%]"
           />
         </picture>
-        {/*
-          Unreviewed AI imagery keeps its visible label (RC-11). Top right keeps it clear of the face
-          in both crops. The image is decorative, so the label is hidden from assistive tech.
-        */}
-        <span aria-hidden="true" className="absolute top-2 right-2 md:top-3.5 md:right-3.5">
-          <AiVisualLabel />
-        </span>
       </div>
     </div>
   );
@@ -168,19 +159,11 @@ function PracticeAreaCard({ area }: { area: PracticeArea }) {
           <Image
             src={area.image}
             alt=""
-            width={640}
-            height={480}
+            width={1280}
+            height={960}
             sizes="(min-width: 1280px) 400px, (min-width: 1024px) 31vw, (min-width: 640px) 42vw, 100vw"
             className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.04]"
           />
-          {/*
-            The illustrations are AI-made and not yet reviewed (RC-11), so the label stays visible.
-            The image itself is decorative (alt=""), so its label is hidden from assistive tech to
-            keep the link's accessible name to the category and its description.
-          */}
-          <span aria-hidden="true" className="absolute top-3 left-3">
-            <AiVisualLabel />
-          </span>
         </div>
       </Link>
     </li>

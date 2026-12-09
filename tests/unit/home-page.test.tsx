@@ -74,11 +74,12 @@ describe("Home page", () => {
     expect(img).toHaveAttribute("loading", "eager");
     expect(img).toHaveAttribute("width", "941");
     expect(img).toHaveAttribute("height", "774");
-    // The former SVG collage is gone; the category cards keep their SVG illustrations.
-    const svgImages = [...container.querySelectorAll("img")].filter((el) =>
-      (el.getAttribute("src") ?? "").includes(".svg"),
-    );
-    expect(svgImages).toHaveLength(3);
+    // No SVG illustration remains on Home: the category cards use the practices' WebP images.
+    const images = [...container.querySelectorAll("img")].map((el) => el.getAttribute("src") ?? "");
+    expect(images.filter((src) => src.includes(".svg"))).toHaveLength(0);
+    for (const slug of ["warrior-ii", "box-breathing", "breath-awareness-meditation"]) {
+      expect(images.some((src) => src.includes(`${slug}.webp`))).toBe(true);
+    }
   });
 
   it("has no sign-in, profile, or social entry", async () => {
@@ -88,18 +89,9 @@ describe("Home page", () => {
     ).toBeNull();
   });
 
-  it("shows the AI-generated visual label on decorative images without adding it to link names", async () => {
+  it("shows no AI-generated visual badge on the hero or practice-area images (owner decision 2026-12-09)", async () => {
     await renderHome();
-    // Hero image (one label) plus one per practice-area card.
-    const labels = screen.getAllByText("AI-generated visual");
-    expect(labels).toHaveLength(4);
-    for (const label of labels) {
-      expect(label).toBeVisible();
-      expect(label.closest('[aria-hidden="true"]')).not.toBeNull();
-    }
-    for (const link of screen.getAllByRole("link")) {
-      expect(link).not.toHaveAccessibleName(/AI-generated visual/);
-    }
+    expect(screen.queryByText("AI-generated visual")).toBeNull();
   });
 
   it("explains that Favorites and the Routine are kept in this browser only", async () => {

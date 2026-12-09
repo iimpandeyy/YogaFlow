@@ -80,13 +80,8 @@ describe("PracticeCard", () => {
     expect(card).not.toHaveTextContent("Body focus");
   });
 
-  it("labels placeholder visuals in visible text", () => {
+  it("shows no AI-generated visual badge on the card image (owner decision 2026-12-09)", () => {
     render(<PracticeCard practice={yoga} href="/x" />);
-    expect(screen.getByText("AI-generated visual")).toBeVisible();
-  });
-
-  it("shows no placeholder label for reviewed content", () => {
-    render(<PracticeCard practice={reviewedYoga} href="/x" />);
     expect(screen.queryByText("AI-generated visual")).toBeNull();
   });
 
@@ -222,7 +217,6 @@ describe("PracticeDetailLayout", () => {
   it("labels placeholder content and shows human-readable credits", () => {
     render(<PracticeDetailLayout practice={yoga} />);
     const section = screen.getByRole("region", { name: "Source & attribution" });
-    expect(within(section).getByText("AI-generated visual")).toBeVisible();
     // The disclosure covers the practice text as well as the image.
     expect(section).toHaveTextContent(
       "This practice's text and visual were created with AI and have not yet been reviewed by a person.",
@@ -230,8 +224,8 @@ describe("PracticeDetailLayout", () => {
     expect(section).toHaveTextContent("Source: Test source");
     expect(section).toHaveTextContent("License: Test license");
     expect(section).toHaveTextContent("Image credit: Test image attribution");
-    // The image is labelled as a placeholder too.
-    expect(within(detailHeader()).getByText("AI-generated visual")).toBeVisible();
+    // No image badge (owner decision 2026-12-09); the sentence above is the disclosure.
+    expect(screen.queryByText("AI-generated visual")).toBeNull();
     expect(document.body.textContent).not.toMatch(RAW_FIELD_NAMES);
   });
 
@@ -255,14 +249,14 @@ describe("PracticeImage (Issue #56 full-frame WebP images)", () => {
     ...yogaRow,
     slug: "test-webp-pose",
     image_path: "/images/practices/test-webp-pose.webp",
-    image_alt: "AI-generated wellness graphic of a test pose",
+    image_alt: "AI-generated image of a test pose",
   });
 
   it.each([
     ["card", () => render(<PracticeCard practice={webpYoga} href="/details/test-webp-pose" />)],
     ["detail", () => render(<PracticeDetailLayout practice={webpYoga} />)],
   ] as const)(
-    "shows a WebP image whole in the %s view: 4:3, contained, no zoom, badge bottom-right",
+    "shows a WebP image whole in the %s view: 4:3, contained, no zoom, no badge",
     (_view, renderView) => {
       renderView();
       const img = screen.getByRole("img", { name: webpYoga.image.alt });
@@ -272,23 +266,18 @@ describe("PracticeImage (Issue #56 full-frame WebP images)", () => {
       const frame = img.parentElement!;
       expect(frame).toHaveAttribute("data-image-fit", "contain");
       expect(frame).toHaveClass("aspect-[4/3]", "w-full", "bg-sand-50");
-      const badge = within(frame).getByText("AI-generated visual");
-      expect(badge).toBeVisible();
-      expect(badge.parentElement).toHaveClass("right-2", "bottom-2");
+      expect(within(frame).queryByText("AI-generated visual")).toBeNull();
     },
   );
 
-  it("keeps the SVG illustration look: cover fit, type surface, badge top-left", () => {
+  it("keeps the SVG illustration look (rollback): cover fit, type surface, no badge", () => {
     render(<PracticeCard practice={yoga} href="/details/test-yoga-pose" />);
     const img = screen.getByRole("img", { name: yoga.image.alt });
     expect(img).toHaveClass("object-cover");
     const frame = img.parentElement!;
     expect(frame).toHaveAttribute("data-image-fit", "cover");
     expect(frame).not.toHaveClass("bg-sand-50");
-    expect(within(frame).getByText("AI-generated visual").parentElement).toHaveClass(
-      "top-2",
-      "left-2",
-    );
+    expect(within(frame).queryByText("AI-generated visual")).toBeNull();
   });
 });
 

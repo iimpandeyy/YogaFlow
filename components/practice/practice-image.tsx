@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { Practice } from "@/lib/content";
-import { AiVisualLabel } from "./practice-labels";
 import { typeTheme } from "./type-theme";
 
 type PracticeImageProps = {
@@ -15,13 +14,13 @@ type PracticeImageProps = {
 
 /**
  * The practice's static repository image (ARCHITECTURE: static images are repository assets).
- * Alt text comes from the content record. Unreviewed AI imagery is labelled "AI-generated visual"
- * in visible text (RC-11). `next/image` serves `.svg` sources unoptimized.
+ * Alt text comes from the content record. AI disclosure for unreviewed content is the sentence in
+ * the detail page's Source & attribution section (owner decision 2026-12-09: no image badge).
+ * `next/image` serves `.svg` sources unoptimized (SVGs stay for rollback).
  *
- * WebP images (Issue #56) are the owner's designed 4:3 graphics, with the pose name and icons
- * printed on them, so they are always shown in full: `object-contain` on a cream backdrop and no
- * hover zoom, so no edge is ever clipped. Their badge sits bottom-right, over the floor, away from
- * the logo (top-left) and the icon panel (right). SVG illustrations keep their original look.
+ * WebP images (Issue #56) are the owner's 4:3 photo-style images, shown whole with `object-contain`
+ * (same aspect as the frame, so nothing is letterboxed) and no hover zoom. SVG illustrations keep
+ * their original look.
  */
 export function PracticeImage({
   practice,
@@ -53,11 +52,6 @@ export function PracticeImage({
         preload={preload}
         className={`block h-full w-full ${fit} ${hoverZoom}`}
       />
-      {practice.attribution.isPlaceholder ? (
-        <span className={`absolute ${fullFrame ? "right-2 bottom-2" : "top-2 left-2"}`}>
-          <AiVisualLabel />
-        </span>
-      ) : null}
     </div>
   );
 }
