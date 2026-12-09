@@ -46,14 +46,14 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sand-200 bg-sand-50/95 backdrop-blur-md supports-[backdrop-filter]:bg-sand-50/85 [@media(max-height:32rem)]:static">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-3 sm:px-6 md:py-3.5 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-sand-200/80 bg-sand-50/95 shadow-[0_10px_30px_-24px_rgb(13_31_25/0.45)] backdrop-blur-md supports-[backdrop-filter]:bg-sand-50/85 [@media(max-height:32rem)]:static">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-3 sm:px-6 md:py-4 lg:px-8">
         <Link
           href="/"
-          className={`inline-flex items-center gap-2 rounded-lg font-serif text-[1.625rem] leading-none font-semibold tracking-tight text-forest-900 transition-opacity duration-200 hover:opacity-80 ${focusRing}`}
+          className={`inline-flex items-center gap-2.5 rounded-lg py-0.5 font-serif text-[1.75rem] leading-none font-semibold tracking-tight text-forest-900 transition-opacity duration-200 hover:opacity-80 ${focusRing}`}
         >
-          <LogoMark className="h-9 w-9 text-sage-700" />
-          <span>
+          <LogoMark className="h-10 w-10 shrink-0 text-sage-700" />
+          <span className="translate-y-px">
             Yoga<span className="font-normal text-sage-700 italic">Flow</span>
           </span>
         </Link>

@@ -28,13 +28,3 @@ export function Landscape({ className = "" }: { className?: string }) {
     </svg>
   );
 }
-
-/** Soft sunrise glow (decorative). Position it with `className`. */
-export function SunriseGlow({ className = "" }: { className?: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none absolute rounded-full bg-[radial-gradient(circle,rgb(236_210_155/0.55)_0%,rgb(220_180_106/0.22)_38%,transparent_70%)] blur-2xl ${className}`}
-    />
-  );
-}

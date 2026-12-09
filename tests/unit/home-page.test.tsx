@@ -103,10 +103,10 @@ describe("Home page", () => {
     expect(img).toHaveAttribute("alt", "");
     expect(img?.getAttribute("src")).toContain("home-hero-mobile.webp");
     expect(img).toHaveAttribute("loading", "eager");
-    // Shown whole and never stretched; edges are faded, not cropped.
-    expect(img).toHaveClass("object-contain");
-    expect(img).toHaveAttribute("width", "941");
-    expect(img).toHaveAttribute("height", "774");
+    // One full-bleed scene: covers the hero without stretching (object-cover keeps the ratio).
+    expect(img).toHaveClass("object-cover");
+    expect(img).toHaveAttribute("width", "1122");
+    expect(img).toHaveAttribute("height", "1402");
     // No SVG illustration remains on Home: the category cards use the practices' WebP images.
     const images = [...container.querySelectorAll("img")].map((el) => el.getAttribute("src") ?? "");
     expect(images.filter((src) => src.includes(".svg"))).toHaveLength(0);

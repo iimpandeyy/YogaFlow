@@ -3,26 +3,32 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { preload } from "react-dom";
 import { PracticeCount } from "@/components/home/practice-count";
-import { Landscape, SunriseGlow } from "@/components/home/landscape";
 import { ArrowRightIcon } from "@/components/layout/icons";
 import { pageContainer } from "@/components/layout/page-header";
 import { TYPE_ICON } from "@/components/practice/type-theme";
 import type { PracticeType } from "@/lib/content";
 
 /**
- * Home hero image (#57): two owner-provided AI scenes (desktop and mobile), each cropped to the
- * person and the studio by the image-crops.json crop config. Sizes are the actual WebP sizes
- * (docs/image-provenance.json). Decorative (alt=""): the headline and supporting text carry the
- * meaning. The image is shown whole (`object-contain`, never stretched) and its edges are faded
- * into the forest background with a mask, so a wider landscape asset can replace it later by
- * changing only these constants.
+ * Home hero scene (#57). One full-bleed, decorative photograph (alt=""): the headline and
+ * supporting text carry the meaning. Desktop uses the wide scene with the subject on the right
+ * and the text over the left; mobile uses the portrait scene below the text. Dark-green gradients
+ * are applied only where text sits, for readability.
+ *
+ * To swap in a new cinematic hero, replace the two WebP files (via `npm run images:prepare`) and
+ * update the sizes and `HERO_FOCUS` below; nothing else depends on the image.
  */
-const HERO_DESKTOP = { src: "/images/home/home-hero-desktop.webp", width: 852, height: 941 };
-const HERO_MOBILE = { src: "/images/home/home-hero-mobile.webp", width: 941, height: 774 };
-/** The desktop crop is used from the `md` breakpoint (two-column hero) up. */
+export const HERO_DESKTOP = {
+  src: "/images/home/home-hero-desktop.webp",
+  width: 1672,
+  height: 941,
+};
+export const HERO_MOBILE = { src: "/images/home/home-hero-mobile.webp", width: 1122, height: 1402 };
+/** Where the subject sits, so `object-cover` keeps it in frame (desktop, mobile). */
+const HERO_FOCUS = "object-[50%_30%] md:object-[100%_15%] lg:object-[78%_15%]";
+/** The wide scene is used from the `md` breakpoint (text over the image) up. */
 const HERO_DESKTOP_MEDIA = "(min-width: 768px)";
-const HERO_DESKTOP_SIZES = "(min-width: 1280px) 560px, 46vw";
-const HERO_MOBILE_SIZES = "(min-width: 640px) 576px, calc(100vw - 2rem)";
+const HERO_DESKTOP_SIZES = "100vw";
+const HERO_MOBILE_SIZES = "100vw";
 
 const STATS: readonly { type: PracticeType; href: string }[] = [
   { type: "Yoga", href: "/yoga" },
@@ -33,10 +39,10 @@ const STATS: readonly { type: PracticeType; href: string }[] = [
 const onDarkFocus =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300";
 
-function HeroImage() {
+function HeroScene() {
   const desktop = getImageProps({ ...HERO_DESKTOP, alt: "", sizes: HERO_DESKTOP_SIZES }).props;
   const mobile = getImageProps({ ...HERO_MOBILE, alt: "", sizes: HERO_MOBILE_SIZES }).props;
-  // The hero is the Largest Contentful Paint image: preload only the crop each viewport uses.
+  // The hero is the Largest Contentful Paint image: preload only the version each viewport uses.
   preload(desktop.src, {
     as: "image",
     imageSrcSet: desktop.srcSet,
@@ -52,36 +58,25 @@ function HeroImage() {
     fetchPriority: "high",
   });
   return (
-    <div className="relative mx-auto w-full max-w-xl motion-safe:animate-[enter_0.8s_cubic-bezier(0.2,0.7,0.2,1)_0.1s_both] md:max-w-none">
-      {/* Halo behind the subject (decorative). */}
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        viewBox="0 0 200 200"
-        className="pointer-events-none absolute top-[2%] left-1/2 hidden w-[78%] -translate-x-1/2 text-gold-400/45 md:block"
-        fill="none"
-        stroke="currentColor"
-      >
-        <circle cx="100" cy="100" r="96" strokeWidth="0.8" />
-        <circle cx="100" cy="100" r="88" strokeWidth="0.4" strokeDasharray="2 5" />
-      </svg>
-      <div className="relative aspect-[941/774] w-full [mask-image:radial-gradient(closest-side,#000_62%,transparent_100%)] md:aspect-[852/941]">
-        <picture>
-          <source media={HERO_DESKTOP_MEDIA} srcSet={desktop.srcSet} sizes={HERO_DESKTOP_SIZES} />
-          <img
-            {...mobile}
-            alt=""
-            loading="eager"
-            fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-contain"
-          />
-        </picture>
-        {/* Warm wash so the cream studio sits in the forest-and-sunrise palette. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-forest-900/70 via-transparent to-gold-400/10"
+    <div
+      aria-hidden="true"
+      className="absolute inset-x-0 bottom-0 h-[26rem] sm:h-[32rem] md:inset-y-0 md:h-auto"
+    >
+      <picture>
+        <source media={HERO_DESKTOP_MEDIA} srcSet={desktop.srcSet} sizes={HERO_DESKTOP_SIZES} />
+        <img
+          {...mobile}
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          className={`absolute inset-0 h-full w-full object-cover motion-safe:animate-hero-in ${HERO_FOCUS}`}
         />
-      </div>
+      </picture>
+      {/* Readability: mobile fades the scene up into the text; desktop darkens the text side only. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-forest-900 from-5% via-forest-900/40 via-40% to-forest-950/50 md:hidden" />
+      <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-forest-950)_0%,rgb(13_31_25/0.92)_34%,rgb(13_31_25/0.6)_52%,rgb(13_31_25/0.1)_70%,transparent_82%)] md:block lg:bg-[linear-gradient(90deg,var(--color-forest-950)_0%,rgb(13_31_25/0.92)_28%,rgb(13_31_25/0.55)_48%,rgb(13_31_25/0.08)_68%,transparent_80%)]" />
+      {/* A soft warm grade and a gentle floor fade tie the photo into the forest palette. */}
+      <div className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgb(220_180_106/0.10)_0%,transparent_40%,rgb(13_31_25/0.45)_100%)] md:block" />
     </div>
   );
 }
@@ -90,14 +85,13 @@ export function HomeHero() {
   return (
     <section
       aria-labelledby="home-hero-heading"
-      className="relative isolate overflow-hidden bg-forest-900 bg-[radial-gradient(ellipse_at_80%_10%,#2a4a3c_0%,transparent_55%),linear-gradient(160deg,#142b23_0%,#0d1f19_100%)] text-white"
+      className="relative isolate overflow-hidden bg-forest-900 text-white"
     >
-      <SunriseGlow className="-top-24 right-[6%] h-80 w-80 md:h-[28rem] md:w-[28rem]" />
-      <Landscape className="h-24 sm:h-32 md:h-40" />
+      <HeroScene />
       <div
-        className={`${pageContainer} relative grid grid-cols-[minmax(0,1fr)] items-center gap-8 pt-12 pb-20 sm:pt-16 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-10 md:pb-24 lg:gap-14 lg:pt-14 lg:pb-28`}
+        className={`${pageContainer} relative pt-12 pb-[22rem] sm:pt-16 sm:pb-[27rem] md:flex md:min-h-[34rem] md:items-center md:py-16 lg:min-h-[38rem] xl:min-h-[40rem]`}
       >
-        <div className="motion-safe:animate-[enter_0.7s_cubic-bezier(0.2,0.7,0.2,1)_both]">
+        <div className="max-w-xl motion-safe:animate-[enter_0.7s_cubic-bezier(0.2,0.7,0.2,1)_both] md:max-w-[26rem] lg:max-w-xl">
           <p className="text-xs font-semibold tracking-[0.22em] text-gold-300 uppercase sm:text-sm md:text-xs md:tracking-[0.18em] lg:text-sm lg:tracking-[0.28em]">
             Move • Breathe • Meditate • Reset
           </p>
@@ -112,14 +106,14 @@ export function HomeHero() {
           </p>
           <Link
             href="/yoga"
-            className={`group mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-sage-600 px-7 py-3 text-base font-semibold text-white shadow-[0_10px_30px_-10px_rgb(59_112_88/0.8)] ring-1 ring-white/15 transition-[background-color,box-shadow,translate] duration-200 hover:bg-sage-700 hover:shadow-[0_14px_34px_-10px_rgb(59_112_88/0.9)] motion-safe:hover:-translate-y-0.5 ${onDarkFocus}`}
+            className={`group mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-sage-600 px-7 py-3 text-base font-semibold text-white shadow-[0_10px_30px_-12px_rgb(13_31_25/0.9)] ring-1 ring-white/15 transition-[background-color,box-shadow,translate] duration-200 hover:bg-sage-700 hover:shadow-[0_14px_34px_-12px_rgb(13_31_25/0.95)] motion-safe:hover:-translate-y-0.5 ${onDarkFocus}`}
           >
             Start Your Practice
             <ArrowRightIcon className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5" />
           </Link>
           <ul
             role="list"
-            className="mt-10 grid max-w-md grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/10 bg-white/[0.04] py-4 backdrop-blur-sm"
+            className="mt-10 grid max-w-md grid-cols-3 md:max-w-[22rem] lg:max-w-md divide-x divide-white/15 rounded-2xl border border-white/10 bg-forest-950/45 py-4 backdrop-blur-sm"
           >
             {STATS.map(({ type, href }) => {
               const Icon = TYPE_ICON[type];
@@ -147,7 +141,6 @@ export function HomeHero() {
             })}
           </ul>
         </div>
-        <HeroImage />
       </div>
     </section>
   );
