@@ -27,9 +27,10 @@ export function YogaLibraryHero({ count }: { count: number | null }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[56%] md:block lg:w-[50%]"
       >
-        <div className="absolute top-[-40%] left-[-5%] h-[180%] w-[140%] rounded-[50%] bg-sage-600/15" />
-        <div className="absolute top-[-36%] left-[0%] h-[172%] w-[135%] rounded-[50%] border-2 border-gold-400/70" />
-        <div className="absolute top-[-36%] left-[2%] h-[172%] w-[135%] rounded-[50%] bg-[radial-gradient(ellipse_at_30%_50%,#1d4a39_0%,#123d2d_45%,#0e3326_100%)] shadow-[inset_14px_0_30px_rgb(0_0_0/0.2)]" />
+        <div className="absolute top-[-44%] left-[-9%] h-[188%] w-[146%] rounded-[50%] bg-sage-600/15 blur-2xl" />
+        <div className="absolute top-[-40%] left-[-4%] h-[180%] w-[140%] rounded-[50%] bg-sage-600/12 blur-md" />
+        <div className="absolute top-[-36%] left-[0%] h-[172%] w-[135%] rounded-[50%] border border-gold-400/60" />
+        <div className="absolute top-[-36%] left-[2%] h-[172%] w-[135%] rounded-[50%] bg-[radial-gradient(ellipse_at_30%_50%,#1d4a39_0%,#123d2d_45%,#0e3326_100%)] shadow-[inset_18px_0_40px_rgb(143_167_141/0.18)]" />
       </div>
 
       <div
@@ -72,7 +73,7 @@ export function YogaLibraryHero({ count }: { count: number | null }) {
             className="absolute inset-x-[-0.75rem] inset-y-[-0.75rem] -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_40%_50%,#1d4a39_0%,#0e3326_100%)] ring-2 ring-gold-400/50 md:hidden"
           />
           <LotusLine className="absolute top-1/2 left-0 hidden h-36 w-16 -translate-y-1/2 text-gold-400 md:block lg:left-[3%] lg:h-44 lg:w-20" />
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] border-2 border-gold-400/90 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.55)] md:ml-auto md:max-w-[26rem] md:rounded-[46%/50%] xl:max-w-[27rem]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] border-2 border-gold-400/90 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.55)] md:ml-auto md:max-w-[27.75rem] md:rounded-[46%/50%] xl:max-w-[29rem]">
             <Image
               src="/images/practices/tree-pose.webp"
               alt=""

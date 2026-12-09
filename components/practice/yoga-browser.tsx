@@ -32,10 +32,29 @@ const buttonClass = `inline-flex min-h-9 items-center gap-1.5 rounded-full borde
 const labelClass = "block text-sm font-semibold text-forest-900";
 /** Quick filter chip: a toggle (aria-pressed) for one existing difficulty or body-focus value. */
 const chipOn =
-  "border-forest-900 bg-forest-900 text-white shadow-[0_6px_14px_-8px_rgb(13_31_25/0.8)]";
+  "border-forest-900 bg-forest-900 font-semibold text-white shadow-[0_6px_16px_-8px_rgb(13_31_25/0.9)]";
 const chipOff =
-  "border-sage-200 bg-[#f1ece0] text-forest-900 hover:border-sage-600 hover:bg-sage-50";
-const quickChipClass = `inline-flex min-h-9 shrink-0 items-center rounded-full border px-4 py-1.5 text-sm font-medium transition-[background-color,border-color,color,box-shadow] duration-200 ${focusRing}`;
+  "border-sage-200 bg-[#f4efe4] text-forest-900 hover:border-sage-600 hover:bg-sage-50";
+
+/** Shown on a pressed chip, so its state never depends on color alone. */
+function ChipCheck() {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="-ml-0.5 h-3.5 w-3.5 shrink-0 text-gold-300"
+    >
+      <path d="m3.5 8.5 3 3 6-7" />
+    </svg>
+  );
+}
+const quickChipClass = `inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-medium transition-[background-color,border-color,color,box-shadow] duration-200 ${focusRing}`;
 
 function SelectChevron() {
   return (
@@ -139,7 +158,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
         role="search"
         aria-label="Search and filter Yoga practices"
         onSubmit={(event) => event.preventDefault()}
-        className="mx-auto grid gap-4 rounded-[1.75rem] border border-gold-300/60 bg-[#fdfaf4]/95 p-4 shadow-[0_26px_50px_-26px_rgb(13_31_25/0.4),0_3px_10px_rgb(120_90_40/0.08)] backdrop-blur-sm sm:grid-cols-2 sm:gap-5 sm:p-5 lg:w-[86%] lg:grid-cols-[minmax(0,1.6fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6 lg:rounded-[2rem] lg:px-8 lg:py-5"
+        className="mx-auto grid gap-4 rounded-[1.75rem] border border-gold-300/60 bg-[#fdfaf4]/95 p-4 shadow-[0_18px_40px_-24px_rgb(13_31_25/0.28),0_2px_6px_rgb(120_90_40/0.06)] backdrop-blur-sm sm:grid-cols-2 sm:gap-5 sm:p-5 lg:w-[86%] lg:grid-cols-[minmax(0,1.6fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6 lg:rounded-[2rem] lg:px-8 lg:py-5"
       >
         <div className="min-w-0 sm:col-span-2 lg:col-span-1">
           <label htmlFor={ids.search} className={labelClass}>
@@ -227,6 +246,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
               onClick={() => update({ difficulty: pressed ? null : level })}
               className={`${quickChipClass} ${pressed ? chipOn : chipOff}`}
             >
+              {pressed ? <ChipCheck /> : null}
               {level}
             </button>
           );
@@ -241,6 +261,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
               onClick={() => update({ bodyFocus: pressed ? null : value })}
               className={`${quickChipClass} ${pressed ? chipOn : chipOff}`}
             >
+              {pressed ? <ChipCheck /> : null}
               {value}
             </button>
           );
