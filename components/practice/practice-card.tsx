@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { focusRing } from "@/components/layout/focus-ring";
 import { ArrowRightIcon } from "@/components/layout/icons";
@@ -95,8 +96,52 @@ export function PracticeCard({
 }
 
 const IMAGE_SIZES =
-  "(min-width: 1280px) 400px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw";
+  "(min-width: 1280px) 440px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw";
 
+/** Small line icons for the feature card's metadata row (decorative; the text carries meaning). */
+function LevelGlyph() {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" className="h-4 w-4 shrink-0">
+      {/* Rising bars: a level, not a time. */}
+      <rect x="2" y="9.5" width="3" height="4.5" rx="0.8" fill="currentColor" />
+      <rect
+        x="6.5"
+        y="6"
+        width="3"
+        height="8"
+        rx="0.8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="11"
+        y="2.5"
+        width="3"
+        height="11.5"
+        rx="0.8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+    </svg>
+  );
+}
+function FocusGlyph() {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" className="h-4 w-4 shrink-0">
+      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="8" cy="8" r="3.3" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="8" cy="8" r="0.9" fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * Yoga Library card: the image fills the card, and the title and real metadata (difficulty,
+ * body focus) sit on a deep forest gradient over its lower part. The title link is stretched over
+ * the whole card; the gold arrow circle is part of that same link target (no extra tab stop).
+ */
 function FeatureCard({
   practice,
   href,
@@ -107,43 +152,64 @@ function FeatureCard({
   Heading: "h2" | "h3" | "h4";
 }) {
   return (
-    <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-sand-200 bg-white shadow-[0_1px_2px_rgb(13_31_25/0.04),0_12px_28px_-18px_rgb(13_31_25/0.30)] transition-[box-shadow,border-color,translate] duration-300 ease-out hover:border-sage-200 hover:shadow-[0_2px_4px_rgb(13_31_25/0.05),0_22px_40px_-18px_rgb(13_31_25/0.38)] has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-sage-800 motion-safe:hover:-translate-y-1">
-      <div className="relative overflow-hidden [&_img]:motion-safe:transition-transform [&_img]:motion-safe:duration-500 [&_img]:motion-safe:ease-out motion-safe:group-hover:[&_img]:scale-[1.04]">
-        <PracticeImage practice={practice} sizes={IMAGE_SIZES} />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-forest-950/30 to-transparent"
-        />
-      </div>
-      <div className="flex flex-1 flex-col px-5 pt-5 pb-5 sm:px-6 sm:pb-6">
-        <Heading className="font-serif text-2xl leading-snug font-semibold tracking-tight break-words text-forest-900">
-          <Link
-            href={href}
-            className={`rounded transition-colors duration-200 group-hover:text-sage-700 after:absolute after:inset-0 after:rounded-[1.5rem] after:content-[''] ${focusRing} supports-[selector(:has(*))]:focus-visible:outline-none`}
-          >
-            {practice.title}
-          </Link>
-        </Heading>
-        {/* Sits on the image, but after the title in reading order. */}
-        {practice.difficulty ? (
-          <div className="absolute top-3 left-3 rounded-full shadow-sm">
-            <DifficultyLabel difficulty={practice.difficulty} />
-          </div>
-        ) : null}
-        <p className="mt-2 line-clamp-2 text-[0.9375rem] leading-relaxed break-words text-muted">
-          {practice.summary}
-        </p>
-        <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-          <div className="min-w-0">
-            {practice.bodyFocus.length > 0 ? <BodyFocusList values={practice.bodyFocus} /> : null}
-          </div>
-          <span
-            aria-hidden="true"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage-50 text-forest-900 ring-1 ring-sage-200 transition-colors duration-200 group-hover:bg-forest-900 group-hover:text-white group-hover:ring-forest-900"
-          >
-            <ArrowRightIcon className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5" />
-          </span>
+    <article className="group relative isolate aspect-[4/3] min-w-0 overflow-hidden rounded-[1.5rem] bg-forest-900 shadow-[0_2px_4px_rgb(13_31_25/0.06),0_16px_32px_-16px_rgb(13_31_25/0.45)] ring-1 ring-black/5 transition-[box-shadow,translate] duration-300 ease-out hover:shadow-[0_4px_8px_rgb(13_31_25/0.08),0_26px_44px_-18px_rgb(13_31_25/0.55)] has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-sage-800 sm:aspect-[3/2] motion-safe:hover:-translate-y-1">
+      <Image
+        src={practice.image.path}
+        alt={practice.image.alt}
+        fill
+        sizes={IMAGE_SIZES}
+        className="-z-10 object-cover object-[50%_40%] motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(14_51_38/0.96)_0%,rgb(18_61_45/0.86)_18%,rgb(18_61_45/0.45)_33%,transparent_50%)]"
+      />
+      {practice.difficulty ? (
+        <div className="absolute top-3.5 left-3.5 rounded-full shadow-[0_2px_8px_rgb(0_0_0/0.15)]">
+          <DifficultyLabel difficulty={practice.difficulty} />
         </div>
+      ) : null}
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 px-5 pb-4 sm:px-6 sm:pb-5">
+        <div className="min-w-0">
+          <Heading className="font-serif text-[1.6rem] leading-tight font-semibold tracking-tight break-words text-[#fbf7ef] [text-shadow:0_1px_8px_rgb(0_0_0/0.35)]">
+            <Link
+              href={href}
+              className={`rounded after:absolute after:inset-0 after:content-[''] ${focusRing} supports-[selector(:has(*))]:focus-visible:outline-none`}
+            >
+              {practice.title}
+            </Link>
+          </Heading>
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-[#f4efe4]">
+            {practice.difficulty ? (
+              <>
+                <span aria-hidden="true" className="inline-flex items-center gap-1.5">
+                  <span className="text-gold-300">
+                    <LevelGlyph />
+                  </span>
+                  {practice.difficulty}
+                </span>
+                {practice.bodyFocus.length > 0 ? (
+                  <span aria-hidden="true" className="h-3.5 w-px bg-[#f4efe4]/50" />
+                ) : null}
+              </>
+            ) : null}
+            {practice.bodyFocus.length > 0 ? (
+              <span className="inline-flex min-w-0 items-center gap-1.5">
+                <span className="text-gold-300">
+                  <FocusGlyph />
+                </span>
+                <span className="sr-only">Body focus: </span>
+                <span className="min-w-0 break-words">{practice.bodyFocus.join(", ")}</span>
+              </span>
+            ) : null}
+          </p>
+        </div>
+        <span
+          aria-hidden="true"
+          className="mb-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-gold-300 bg-forest-900/30 text-gold-300 transition-[background-color,box-shadow] duration-200 group-hover:bg-forest-900/60 group-hover:shadow-[0_0_16px_rgb(236_210_155/0.45)]"
+        >
+          <ArrowRightIcon className="h-5 w-5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5" />
+        </span>
       </div>
     </article>
   );

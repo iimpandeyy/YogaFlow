@@ -62,7 +62,14 @@ describe("Yoga Library page", () => {
       const card = cards[index];
       // h2 under the page h1: no skipped heading level.
       expect(within(card).getByRole("heading", { level: 2, name: practice.title })).toBeVisible();
-      expect(within(card).getByText(practice.difficulty!, { exact: true })).toBeInTheDocument();
+      // The badge carries the difficulty for assistive tech ("Difficulty: Beginner"); the
+      // metadata row repeats it visually only (aria-hidden), next to the real body focus.
+      expect(within(card).getByText("Difficulty:").parentElement).toHaveTextContent(
+        `Difficulty: ${practice.difficulty!}`,
+      );
+      expect(within(card).getByText("Body focus:").parentElement).toHaveTextContent(
+        practice.bodyFocus.join(", "),
+      );
     });
   });
 

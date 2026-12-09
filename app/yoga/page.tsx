@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { pageContainer } from "@/components/layout/page-header";
+import { yogaContainer } from "@/components/practice/yoga-decor";
 import { PracticeLibrary } from "@/components/practice/practice-library";
 import { YogaBrowser } from "@/components/practice/yoga-browser";
 import { YogaLibraryHero } from "@/components/practice/yoga-library-hero";
@@ -23,7 +24,7 @@ export default async function YogaPage() {
       {hasPractices ? (
         // Search and filters (#12) only when there is something to search. The filter panel
         // floats over the hero's lower edge.
-        <div className={`${pageContainer} relative z-10 -mt-12 pb-8 sm:-mt-14 sm:pb-12`}>
+        <div className={`${yogaContainer} relative z-10 -mt-14 pb-10 sm:-mt-12 sm:pb-14`}>
           <YogaBrowser
             practices={result.data}
             basePath="/yoga"
