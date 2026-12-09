@@ -34,8 +34,16 @@ export function LotusLine({ className = "" }: { className?: string }) {
   );
 }
 
-/** A soft sprig of leaves (decorative edge foliage). */
-export function LeafSprig({ className = "" }: { className?: string }) {
+/** A soft sprig of leaves (decorative edge foliage). "light" is pale sage for soft edges. */
+export function LeafSprig({
+  className = "",
+  tone = "deep",
+}: {
+  className?: string;
+  tone?: "deep" | "light";
+}) {
+  const [stem, a, b] =
+    tone === "light" ? ["#8fa78d", "#9fb59a", "#b7c8b1"] : ["#2f5f49", "#3b7058", "#5f8a6f"];
   return (
     <svg
       aria-hidden="true"
@@ -46,7 +54,7 @@ export function LeafSprig({ className = "" }: { className?: string }) {
       <path
         d="M10 10 C 60 60 90 110 120 195"
         fill="none"
-        stroke="#2f5f49"
+        stroke={stem}
         strokeWidth="2.4"
         strokeLinecap="round"
         opacity="0.7"
@@ -66,7 +74,7 @@ export function LeafSprig({ className = "" }: { className?: string }) {
           rx="9"
           ry="22"
           transform={`rotate(${r} ${x} ${y})`}
-          fill={index % 2 === 0 ? "#3b7058" : "#5f8a6f"}
+          fill={index % 2 === 0 ? a : b}
           opacity={0.75 - index * 0.06}
         />
       ))}
