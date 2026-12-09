@@ -50,10 +50,12 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-3 sm:px-6 md:py-3.5 lg:px-8">
         <Link
           href="/"
-          className={`inline-flex items-center gap-2.5 rounded-lg font-serif text-2xl font-semibold tracking-tight text-ink transition-opacity duration-200 hover:opacity-80 ${focusRing}`}
+          className={`inline-flex items-center gap-2 rounded-lg font-serif text-[1.625rem] leading-none font-semibold tracking-tight text-forest-900 transition-opacity duration-200 hover:opacity-80 ${focusRing}`}
         >
-          <LogoMark className="h-9 w-9" />
-          YogaFlow
+          <LogoMark className="h-9 w-9 text-sage-700" />
+          <span>
+            Yoga<span className="font-normal text-sage-700 italic">Flow</span>
+          </span>
         </Link>
         <button
           ref={toggleRef}

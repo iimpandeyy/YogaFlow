@@ -64,7 +64,7 @@ describe("Home practice counts (streamed)", () => {
     // The counts never arrive: the shell must not depend on them.
     listPracticesMock.mockImplementation(() => new Promise(() => {}));
     const shell = await renderShell();
-    expect(shell).toContain(">YogaFlow</h1>");
+    expect(shell).toMatch(/<h1[^>]*>Yoga<span[^>]*>Flow<\/span><\/h1>/);
     for (const href of ["/yoga", "/breathwork", "/meditation", "/favorites", "/routine"]) {
       expect(shell).toContain(`href="${href}"`);
     }
@@ -73,14 +73,13 @@ describe("Home practice counts (streamed)", () => {
 
   it("streams in each library's count from the data-access layer", async () => {
     const html = await renderAll();
-    expect(html).toContain("30 practices");
-    expect(html).toMatch(/>1 practice</);
-    expect(html).toContain("4 practices");
-    expect(listPracticesMock.mock.calls.map(([type]) => type).sort()).toEqual([
-      "Breathwork",
-      "Meditation",
-      "Yoga",
-    ]);
+    // Shown in the hero and on each practice-area card, in title case.
+    expect(html.match(/>30 Practices</g)).toHaveLength(2);
+    expect(html.match(/>1 Practice</g)).toHaveLength(2);
+    expect(html.match(/>4 Practices</g)).toHaveLength(2);
+    expect(new Set(listPracticesMock.mock.calls.map(([type]) => type))).toEqual(
+      new Set(["Breathwork", "Meditation", "Yoga"]),
+    );
   });
 
   it("omits a count, and renders no error, when its read fails or throws", async () => {
@@ -92,9 +91,9 @@ describe("Home practice counts (streamed)", () => {
       return succeedFor(type);
     });
     const html = await renderAll();
-    expect(html).toContain("30 practices");
-    expect(html).not.toMatch(/>1 practice</);
-    expect(html).not.toContain("4 practices");
+    expect(html).toContain("30 Practices");
+    expect(html).not.toMatch(/>1 Practice</);
+    expect(html).not.toContain("4 Practices");
     expect(html).not.toContain("boom");
     expect(html).not.toContain("network down");
     expect(html).not.toContain('role="alert"');

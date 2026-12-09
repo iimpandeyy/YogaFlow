@@ -36,7 +36,7 @@ describe("Home page", () => {
 
   it("offers entry points to Yoga, Breathwork, and Meditation", async () => {
     await renderHome();
-    const section = screen.getByRole("region", { name: "Explore practices" });
+    const section = screen.getByRole("region", { name: "Explore Practices" });
     for (const [label, href] of [
       ["Yoga", "/yoga"],
       ["Breathwork", "/breathwork"],
@@ -48,16 +48,47 @@ describe("Home page", () => {
     }
   });
 
-  it("offers access to Favorites and Routine", async () => {
+  it("offers access to Favorites, Routine, and Yoga search from the routine section", async () => {
     await renderHome();
-    const section = screen.getByRole("region", { name: "Your saved practices" });
-    expect(within(section).getByRole("link", { name: /^Favorites\b/ })).toHaveAttribute(
+    const section = screen.getByRole("region", { name: "Build Your Wellness Routine" });
+    expect(within(section).getByRole("link", { name: "Save Favorites" })).toHaveAttribute(
       "href",
       "/favorites",
     );
-    expect(within(section).getByRole("link", { name: /^Routine\b/ })).toHaveAttribute(
+    expect(within(section).getByRole("link", { name: "Create Routines" })).toHaveAttribute(
       "href",
       "/routine",
+    );
+    expect(within(section).getByRole("link", { name: "Search & Filter" })).toHaveAttribute(
+      "href",
+      "/yoga",
+    );
+    expect(within(section).getByRole("link", { name: "View My Routine" })).toHaveAttribute(
+      "href",
+      "/routine",
+    );
+    // Only features that exist: no progress tracking is offered.
+    expect(section).not.toHaveTextContent(/track|progress/i);
+  });
+
+  it("shows the Routine preview as one labelled example image, not a working list", async () => {
+    await renderHome();
+    const preview = screen.getByRole("img", { name: /^Example Routine: 1\. Mountain Pose/ });
+    expect(preview).toBeInTheDocument();
+    expect(screen.getByText(/^Example\. Your Routine shows the practices you add/)).toBeVisible();
+  });
+
+  it("leads the hero with one primary action to the Yoga library and the library links", async () => {
+    await renderHome();
+    const hero = screen.getByRole("region", { name: "YogaFlow" });
+    expect(within(hero).getByRole("link", { name: "Start Your Practice" })).toHaveAttribute(
+      "href",
+      "/yoga",
+    );
+    // The counts stream in (covered in home-page-counts.test.tsx).
+    expect(within(hero).getByRole("link", { name: /^Breathwork\b/ })).toHaveAttribute(
+      "href",
+      "/breathwork",
     );
   });
 
@@ -72,12 +103,14 @@ describe("Home page", () => {
     expect(img).toHaveAttribute("alt", "");
     expect(img?.getAttribute("src")).toContain("home-hero-mobile.webp");
     expect(img).toHaveAttribute("loading", "eager");
+    // Shown whole and never stretched; edges are faded, not cropped.
+    expect(img).toHaveClass("object-contain");
     expect(img).toHaveAttribute("width", "941");
     expect(img).toHaveAttribute("height", "774");
     // No SVG illustration remains on Home: the category cards use the practices' WebP images.
     const images = [...container.querySelectorAll("img")].map((el) => el.getAttribute("src") ?? "");
     expect(images.filter((src) => src.includes(".svg"))).toHaveLength(0);
-    for (const slug of ["warrior-ii", "box-breathing", "breath-awareness-meditation"]) {
+    for (const slug of ["warrior-ii", "belly-breathing", "breath-awareness-meditation"]) {
       expect(images.some((src) => src.includes(`${slug}.webp`))).toBe(true);
     }
   });
@@ -97,8 +130,8 @@ describe("Home page", () => {
   it("explains that Favorites and the Routine are kept in this browser only", async () => {
     await renderHome();
     expect(
-      within(screen.getByRole("region", { name: "Your saved practices" })).getByText(
-        "Save practices you like and build a simple Routine in the order you add them. Both are kept in this browser only.",
+      within(screen.getByRole("region", { name: "Build Your Wellness Routine" })).getByText(
+        "Favorites and your Routine are kept in this browser only.",
       ),
     ).toBeInTheDocument();
   });

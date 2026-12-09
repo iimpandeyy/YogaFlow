@@ -25,13 +25,34 @@ function Svg({ className = "h-5 w-5", children }: IconProps & { children: ReactN
 }
 
 /** YogaFlow mark: two leaves over a soft circle. Original, non-religious shapes. */
+/**
+ * YogaFlow lotus mark: five line-drawn petals over a soft base line. Drawn in `currentColor`
+ * (the outline) with a sunrise-gold center petal, so it reads on cream and on forest green.
+ */
 export function LogoMark({ className = "h-8 w-8" }: IconProps) {
   return (
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" className={className}>
-      <circle cx="16" cy="16" r="16" fill="#E6EFE9" />
-      <path d="M16 24.5c-5.2-1.6-7.6-6.1-6.4-12.2 4.9 1.1 7.4 5.1 6.4 12.2z" fill="#3B7058" />
-      <path d="M16 24.5c5.2-1.6 7.6-6.1 6.4-12.2-4.9 1.1-7.4 5.1-6.4 12.2z" fill="#2F6670" />
-      <circle cx="16" cy="8.6" r="2.4" fill="#C9785A" />
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path
+        d="M16 6.5c-2.6 3-3.6 6.2-3 9.6.5 2.8 1.6 4.6 3 6 1.4-1.4 2.5-3.2 3-6 .6-3.4-.4-6.6-3-9.6z"
+        fill="#DCB46A"
+        fillOpacity="0.28"
+        stroke="#C99A45"
+      />
+      <path d="M13.2 21.6c-3-1-5.1-3.2-6-6.6 2.6-.4 4.8.2 6.6 1.6" />
+      <path d="M18.8 21.6c3-1 5.1-3.2 6-6.6-2.6-.4-4.8.2-6.6 1.6" />
+      <path d="M12.2 22.4c-3.6.2-6.4-.9-8.4-3.4 2-1.3 4.2-1.7 6.6-1.3" />
+      <path d="M19.8 22.4c3.6.2 6.4-.9 8.4-3.4-2-1.3-4.2-1.7-6.6-1.3" />
+      <path d="M8.5 25.5h15" />
     </svg>
   );
 }

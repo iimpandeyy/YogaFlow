@@ -28,6 +28,16 @@
   --color-sand-100: #f7f3ec;
   --color-sand-200: #efe6d8;
 
+  /* Deep forest (Home redesign): hero, closing band, footer. White text on 900/950 is >= 12:1. */
+  --color-forest-800: #1d3a30;
+  --color-forest-900: #142b23;
+  --color-forest-950: #0d1f19;
+
+  /* Sunrise accents. gold-300 is text-safe on forest-900/950 only; gold-400/500 are decorative. */
+  --color-gold-300: #ecd29b;
+  --color-gold-400: #dcb46a;
+  --color-gold-500: #c99a45;
+
   --color-clay-500: #c9785a;
   --color-clay-700: #9a4f33;
 
@@ -35,11 +45,13 @@
   --color-breath-100: #e3f0f1;
   --color-breath-200: #c9e1e4;
   --color-breath-700: #2f6670;
+  --color-breath-900: #173c42;
 
   --color-calm-50: #f4f2f9;
   --color-calm-100: #ece8f4;
   --color-calm-200: #d9d2ea;
   --color-calm-700: #5a4a85;
+  --color-calm-900: #362a57;
 
   --shadow-card: 0 1px 2px rgb(31 42 38 / 0.05), 0 2px 8px -2px rgb(31 42 38 / 0.06);
   --shadow-lift: 0 2px 4px rgb(31 42 38 / 0.05), 0 14px 28px -10px rgb(31 42 38 / 0.18);
