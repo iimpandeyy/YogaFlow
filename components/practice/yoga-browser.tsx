@@ -24,11 +24,13 @@ type YogaBrowserProps = {
   selectHint?: string;
 };
 
-const controlClass = `block h-12 w-full min-w-0 rounded-xl border border-field bg-sand-50 px-4 text-base text-ink transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-muted hover:border-sage-700 hover:bg-white focus-visible:bg-white ${focusRing}`;
+const controlClass = `block h-12 w-full min-w-0 rounded-2xl border border-field bg-sand-50 px-4 text-base text-ink transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-muted hover:border-sage-700 hover:bg-white focus-visible:bg-white ${focusRing}`;
 /** Native select with its own chevron (the select keeps its label, value, and keyboard behaviour). */
 const selectClass = `${controlClass} cursor-pointer appearance-none pr-11`;
 const buttonClass = `inline-flex min-h-9 items-center gap-1.5 rounded-full border border-field bg-white px-4 py-1.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-sage-700 hover:bg-sage-50 ${focusRing}`;
-const labelClass = "block text-sm font-semibold text-ink";
+const labelClass = "block text-sm font-semibold text-forest-900";
+/** Quick filter chip: a toggle (aria-pressed) for one existing difficulty or body-focus value. */
+const quickChipClass = `inline-flex min-h-9 items-center rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors duration-200 ${focusRing}`;
 
 function SelectChevron() {
   return (
@@ -132,7 +134,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
         role="search"
         aria-label="Search and filter Yoga practices"
         onSubmit={(event) => event.preventDefault()}
-        className="grid gap-4 rounded-[1.25rem] border border-sand-200 bg-white p-4 shadow-card sm:grid-cols-2 sm:gap-5 sm:p-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]"
+        className="grid gap-4 rounded-[1.75rem] border border-white/70 bg-white/95 p-4 shadow-[0_24px_48px_-24px_rgb(13_31_25/0.35),0_2px_6px_rgb(13_31_25/0.05)] ring-1 ring-sand-200 backdrop-blur-sm sm:grid-cols-2 sm:gap-5 sm:p-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] lg:p-6"
       >
         <div className="min-w-0 sm:col-span-2 lg:col-span-1">
           <label htmlFor={ids.search} className={labelClass}>
@@ -203,15 +205,55 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
         </div>
       </form>
 
-      <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p
-          role="status"
-          aria-live="polite"
-          data-result-count
-          className="font-serif text-xl font-semibold text-ink"
-        >
-          {resultCountLabel(shown.length, practices.length)}
-        </p>
+      <div
+        role="group"
+        aria-label="Quick filters"
+        className="mt-6 flex flex-wrap items-center gap-2"
+      >
+        {difficulties.map((level) => {
+          const pressed = filters.difficulty === level;
+          return (
+            <button
+              key={level}
+              type="button"
+              aria-pressed={pressed}
+              onClick={() => update({ difficulty: pressed ? null : level })}
+              className={`${quickChipClass} ${pressed ? "border-forest-900 bg-forest-900 text-white" : "border-sand-200 bg-white text-forest-900 hover:border-sage-600 hover:bg-sage-50"}`}
+            >
+              {level}
+            </button>
+          );
+        })}
+        <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-sand-200 sm:block" />
+        {bodyFocusValues.map((value) => {
+          const pressed = filters.bodyFocus === value;
+          return (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={pressed}
+              onClick={() => update({ bodyFocus: pressed ? null : value })}
+              className={`${quickChipClass} ${pressed ? "border-sage-700 bg-sage-700 text-white" : "border-sand-200 bg-sand-50 text-sage-800 hover:border-sage-600 hover:bg-sage-50"}`}
+            >
+              {value}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-end gap-x-4 gap-y-2">
+        <div className="min-w-0">
+          {/* Text stays "30 practices" for assistive tech; unfiltered it is shown title-cased. */}
+          <p
+            role="status"
+            aria-live="polite"
+            data-result-count
+            className={`font-serif text-3xl font-semibold tracking-tight text-forest-900 sm:text-4xl ${filtered ? "" : "capitalize"}`}
+          >
+            {resultCountLabel(shown.length, practices.length)}
+          </p>
+          {selectHint && shown.length > 0 ? <p className="mt-1 text-muted">{selectHint}</p> : null}
+        </div>
         {filtered ? (
           <button type="button" onClick={clearAll} className={buttonClass}>
             Clear all
@@ -253,8 +295,7 @@ export function YogaBrowser({ practices, basePath, selectHint }: YogaBrowserProp
       <div id={ids.results} className="mt-6">
         {shown.length > 0 ? (
           <>
-            {selectHint ? <p className="mb-5 text-muted">{selectHint}</p> : null}
-            <PracticeGrid practices={shown} basePath={basePath} />
+            <PracticeGrid practices={shown} basePath={basePath} variant="feature" />
           </>
         ) : (
           <div

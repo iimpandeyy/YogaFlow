@@ -63,9 +63,12 @@ export function PracticeLibrary({ type, result, basePath, selectHint }: Practice
 export function PracticeGrid({
   practices,
   basePath,
+  variant = "default",
 }: {
   practices: readonly Practice[];
   basePath: string;
+  /** "feature" is the Yoga Library's larger card style; other libraries keep the default. */
+  variant?: "default" | "feature";
 }) {
   return (
     <ul
@@ -78,6 +81,7 @@ export function PracticeGrid({
             practice={practice}
             href={`${basePath}/${encodeURIComponent(practice.slug)}`}
             headingLevel={2}
+            variant={variant}
           />
         </li>
       ))}
