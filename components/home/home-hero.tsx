@@ -15,7 +15,7 @@ import type { PracticeType } from "@/lib/content";
  * are applied only where text sits, for readability.
  *
  * To swap in a new cinematic hero, replace the two WebP files (via `npm run images:prepare`) and
- * update the sizes and `HERO_FOCUS` below; nothing else depends on the image.
+ * update the sizes and `HERO_PLACEMENT` below; nothing else depends on the image.
  */
 export const HERO_DESKTOP = {
   src: "/images/home/home-hero-desktop.webp",
@@ -23,8 +23,14 @@ export const HERO_DESKTOP = {
   height: 941,
 };
 export const HERO_MOBILE = { src: "/images/home/home-hero-mobile.webp", width: 1122, height: 1402 };
-/** Where the subject sits, so `object-cover` keeps it in frame (desktop, mobile). */
-const HERO_FOCUS = "object-[50%_30%] md:object-[100%_15%] lg:object-[78%_15%]";
+/**
+ * Placement. Mobile: `object-cover` below the text. From `md`: the wide scene is sized to the
+ * hero's height (111% from lg, top offset -3%, so the whole seated posture shows from head to mat, at
+ * about 85% of the earlier full-width scale), anchored right, and its left edge is masked into
+ * the forest background so photo and background read as one scene.
+ */
+const HERO_PLACEMENT =
+  "inset-0 h-full w-full object-cover object-[50%_30%] md:inset-auto md:top-0 md:right-[-12%] md:aspect-[1672/941] md:h-full md:w-auto md:max-w-none lg:top-[-3%] lg:right-0 lg:h-[111%] md:[mask-image:linear-gradient(90deg,transparent_0%,rgb(0_0_0/0.35)_14%,#000_40%)]";
 /** The wide scene is used from the `md` breakpoint (text over the image) up. */
 const HERO_DESKTOP_MEDIA = "(min-width: 768px)";
 const HERO_DESKTOP_SIZES = "100vw";
@@ -69,14 +75,15 @@ function HeroScene() {
           alt=""
           loading="eager"
           fetchPriority="high"
-          className={`absolute inset-0 h-full w-full object-cover motion-safe:animate-hero-in ${HERO_FOCUS}`}
+          className={`absolute motion-safe:animate-hero-in ${HERO_PLACEMENT}`}
         />
       </picture>
       {/* Readability: mobile fades the scene up into the text; desktop darkens the text side only. */}
       <div className="absolute inset-0 bg-gradient-to-b from-forest-900 from-5% via-forest-900/40 via-40% to-forest-950/50 md:hidden" />
-      <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-forest-950)_0%,rgb(13_31_25/0.92)_34%,rgb(13_31_25/0.6)_52%,rgb(13_31_25/0.1)_70%,transparent_82%)] md:block lg:bg-[linear-gradient(90deg,var(--color-forest-950)_0%,rgb(13_31_25/0.92)_28%,rgb(13_31_25/0.55)_48%,rgb(13_31_25/0.08)_68%,transparent_80%)]" />
-      {/* A soft warm grade and a gentle floor fade tie the photo into the forest palette. */}
-      <div className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgb(220_180_106/0.10)_0%,transparent_40%,rgb(13_31_25/0.45)_100%)] md:block" />
+      <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(13_31_25/0.85)_0%,rgb(13_31_25/0.55)_30%,rgb(13_31_25/0.12)_50%,transparent_62%)] md:block" />
+      {/* Very subtle warm light behind the subject, and a gentle floor fade into the forest. */}
+      <div className="absolute inset-0 hidden bg-[radial-gradient(ellipse_32%_48%_at_76%_34%,rgb(236_210_155/0.16)_0%,transparent_100%)] mix-blend-soft-light md:block" />
+      <div className="absolute inset-0 hidden bg-[linear-gradient(180deg,transparent_55%,rgb(13_31_25/0.55)_100%)] md:block" />
     </div>
   );
 }
@@ -85,11 +92,11 @@ export function HomeHero() {
   return (
     <section
       aria-labelledby="home-hero-heading"
-      className="relative isolate overflow-hidden bg-forest-900 text-white"
+      className="relative isolate overflow-hidden bg-forest-900 bg-[linear-gradient(90deg,var(--color-forest-950)_0%,var(--color-forest-900)_45%,#1b3029_100%)] text-white"
     >
       <HeroScene />
       <div
-        className={`${pageContainer} relative pt-12 pb-[22rem] sm:pt-16 sm:pb-[27rem] md:flex md:min-h-[34rem] md:items-center md:py-16 lg:min-h-[38rem] xl:min-h-[40rem]`}
+        className={`${pageContainer} relative pt-12 pb-[22rem] sm:pt-16 sm:pb-[27rem] md:flex md:min-h-[33rem] md:items-center md:py-14 lg:min-h-[36rem] xl:min-h-[38rem]`}
       >
         <div className="max-w-xl motion-safe:animate-[enter_0.7s_cubic-bezier(0.2,0.7,0.2,1)_both] md:max-w-[26rem] lg:max-w-xl">
           <p className="text-xs font-semibold tracking-[0.22em] text-gold-300 uppercase sm:text-sm md:text-xs md:tracking-[0.18em] lg:text-sm lg:tracking-[0.28em]">

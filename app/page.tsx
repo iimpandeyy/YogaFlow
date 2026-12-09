@@ -14,7 +14,7 @@ export default function HomePage() {
     <div className="bg-[radial-gradient(ellipse_at_top_right,var(--color-sage-50)_0%,transparent_45%)]">
       <HomeHero />
       <div
-        className={`${pageContainer} space-y-16 pt-16 pb-6 sm:space-y-20 sm:pt-20 sm:pb-8 lg:space-y-24`}
+        className={`${pageContainer} space-y-14 pt-14 pb-6 sm:space-y-16 sm:pt-16 sm:pb-8 lg:space-y-20`}
       >
         <ExplorePractices />
         <RoutineShowcase />
