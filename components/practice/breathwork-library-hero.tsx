@@ -28,7 +28,7 @@ export function BreathworkLibraryHero({ count }: { count: number | null }) {
       {/* The figure, blended into the scene (md and up). */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-9%] bottom-0 -z-10 hidden aspect-[4/3] h-[78%] md:block lg:right-[2%] lg:-bottom-6 lg:h-[116%] min-[87.5rem]:right-[5%]"
+        className="pointer-events-none absolute right-[-9%] bottom-0 -z-10 hidden aspect-[4/3] h-[73%] md:block lg:right-[2.5%] lg:-bottom-6 lg:h-[108%] min-[87.5rem]:right-[5%]"
       >
         <Image
           src="/images/practices/coherent-breathing.webp"

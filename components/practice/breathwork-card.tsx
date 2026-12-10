@@ -30,7 +30,7 @@ export function BreathworkCard({ practice, href }: { practice: Practice; href: s
         </div>
       </div>
       <div className="flex min-w-0 flex-1 flex-col py-3 pr-3 pl-4 sm:pl-5">
-        <h2 className="font-serif text-[1.25rem] leading-snug font-semibold tracking-tight break-words text-[#143b2f]">
+        <h2 className="font-serif text-[1.2rem] leading-[1.2] font-semibold tracking-tight text-balance break-words text-[#143b2f] sm:text-[1.25rem]">
           <Link
             href={href}
             className={`rounded after:absolute after:inset-0 after:content-[''] ${focusRing} supports-[selector(:has(*))]:focus-visible:outline-none`}
@@ -38,7 +38,7 @@ export function BreathworkCard({ practice, href }: { practice: Practice; href: s
             {practice.title}
           </Link>
         </h2>
-        <p className="mt-1.5 flex flex-wrap gap-1.5">
+        <p className="mt-2 flex flex-wrap gap-1.5">
           <span className={tag}>
             <BreathworkIcon className="h-3.5 w-3.5" />
             {practice.type}

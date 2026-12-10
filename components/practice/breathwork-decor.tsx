@@ -24,15 +24,15 @@ export function MistyRange({
     >
       <defs>
         <linearGradient id="breath-mist-far" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#b9d3cf" stopOpacity="0.55" />
+          <stop offset="0" stopColor="#b9d3cf" stopOpacity="0.68" />
           <stop offset="1" stopColor="#d9ebe8" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="breath-mist-mid" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#9fbfb8" stopOpacity="0.5" />
+          <stop offset="0" stopColor="#9fbfb8" stopOpacity="0.6" />
           <stop offset="1" stopColor="#d9ebe8" stopOpacity="0.05" />
         </linearGradient>
         <linearGradient id="breath-mist-near" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#afc1aa" stopOpacity="0.55" />
+          <stop offset="0" stopColor="#afc1aa" stopOpacity="0.64" />
           <stop offset="1" stopColor="#dde8dd" stopOpacity="0.2" />
         </linearGradient>
       </defs>

@@ -115,7 +115,7 @@ export function BreathworkBrowser({ practices, basePath, hint }: BreathworkBrows
         ) : null}
       </div>
 
-      <div id={ids.results} className="mt-5">
+      <div id={ids.results} className="mt-7 lg:mt-8">
         {shown.length > 0 ? (
           <ul
             role="list"
