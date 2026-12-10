@@ -31,34 +31,34 @@ export function FavoriteCard({ practice, href, onRemove, removeRef }: FavoriteCa
   const step = practice.difficulty ? DIFFICULTY_STEP[practice.difficulty] : 0;
   return (
     <article className="group relative flex min-w-0 flex-col gap-4 rounded-[1.375rem] border border-[#ebe6d9] bg-[#fcfaf5] p-2 shadow-[0_1px_2px_rgb(20_59_47/0.04),0_14px_32px_-20px_rgb(20_59_47/0.4)] transition-[box-shadow,translate] duration-300 ease-out hover:shadow-[0_2px_4px_rgb(20_59_47/0.06),0_22px_40px_-20px_rgb(20_59_47/0.45)] has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-sage-800 sm:flex-row sm:items-stretch sm:gap-0 motion-safe:hover:-translate-y-0.5">
-      <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[1rem] bg-[#efe9dc] sm:aspect-auto sm:min-h-[13.25rem] sm:w-[47%]">
+      <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[1rem] bg-[#efe9dc] sm:aspect-auto sm:min-h-[14rem] sm:w-[40%] lg:w-[36%]">
         <Image
           src={practice.image.path}
           alt={practice.image.alt}
           fill
-          sizes="(min-width: 1024px) 400px, (min-width: 640px) 47vw, 100vw"
-          className="object-cover object-[50%_12%]"
+          sizes="(min-width: 1024px) 310px, (min-width: 640px) 40vw, 100vw"
+          className="object-cover object-center"
         />
-      </div>
 
-      {/* Remove from Favorites: above the stretched title link, so it stays its own control. */}
-      <div className="absolute top-4 right-4 z-10 sm:right-[calc(53%+0.75rem)]">
-        <button
-          type="button"
-          ref={removeRef}
-          onClick={onRemove}
-          aria-label={`Remove ${practice.title} from Favorites`}
-          className={`peer inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#fcfaf5] text-[#143b2f] shadow-[0_4px_12px_-4px_rgb(20_59_47/0.45)] transition-[background-color,transform] duration-200 hover:bg-white motion-safe:hover:scale-105 ${focusRing}`}
-        >
-          <HeartIcon filled className="h-5 w-5" />
-        </button>
-        {/* Visual hint on hover/focus; the button's own name is what assistive tech reads. */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-full mr-2 -translate-y-1/2 rounded-full bg-[#143b2f] px-3 py-1 text-xs font-semibold whitespace-nowrap text-white opacity-0 shadow-sm transition-opacity duration-150 peer-hover:opacity-100 peer-focus-visible:opacity-100"
-        >
-          Remove from Favorites
-        </span>
+        {/* Remove from Favorites: above the stretched title link, so it stays its own control. */}
+        <div className="absolute top-3 right-3 z-10">
+          <button
+            type="button"
+            ref={removeRef}
+            onClick={onRemove}
+            aria-label={`Remove ${practice.title} from Favorites`}
+            className={`peer inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#fcfaf5] text-[#143b2f] shadow-[0_4px_12px_-4px_rgb(20_59_47/0.45)] transition-[background-color,transform] duration-200 hover:bg-white motion-safe:hover:scale-105 ${focusRing}`}
+          >
+            <HeartIcon filled className="h-5 w-5" />
+          </button>
+          {/* Visual hint on hover/focus; the button's own name is what assistive tech reads. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 right-full mr-2 -translate-y-1/2 rounded-full bg-[#143b2f] px-3 py-1 text-xs font-semibold whitespace-nowrap text-white opacity-0 shadow-sm transition-opacity duration-150 peer-hover:opacity-100 peer-focus-visible:opacity-100"
+          >
+            Remove from Favorites
+          </span>
+        </div>
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col px-3 pb-3 sm:py-2.5 sm:pr-3 sm:pl-7 lg:pr-5">
