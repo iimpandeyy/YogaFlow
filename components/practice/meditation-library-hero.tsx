@@ -42,14 +42,14 @@ export function MeditationLibraryHero({ count }: { count: number | null }) {
           fill
           sizes="(min-width: 1024px) 600px, 50vw"
           preload
-          className="object-cover [mask-image:radial-gradient(ellipse_50%_54%_at_50%_44%,black_46%,transparent_100%)]"
+          className="object-cover contrast-[1.07] saturate-[1.04] [mask-image:radial-gradient(ellipse_51%_55%_at_50%_44%,black_60%,transparent_100%)]"
         />
-        <BreathRings className="absolute top-[24%] left-1/2 w-[44%] -translate-x-1/2 -translate-y-1/2 opacity-80" />
+        <BreathRings className="absolute top-[24%] left-1/2 w-[44%] -translate-x-1/2 -translate-y-1/2 [filter:drop-shadow(0_0_1.5px_rgb(110_165_155/0.6))]" />
       </div>
 
       {/* Translucent waves drifting across the figure, and a botanical spray at the top right
           (decorative; md and up, kept clear of the text). */}
-      <BreathWaves className="absolute top-[30%] right-[3%] hidden h-32 w-[46%] opacity-90 [filter:drop-shadow(0_0_2px_rgb(110_165_155/0.55))] md:block lg:top-[33%]" />
+      <BreathWaves className="absolute top-[30%] right-[3%] hidden h-32 w-[46%] opacity-100 [filter:drop-shadow(0_0_2px_rgb(110_165_155/0.75))] md:block lg:top-[33%]" />
       <BroadLeaves className="absolute -top-6 -right-8 hidden h-56 w-48 scale-x-[-1] rotate-[-8deg] opacity-60 lg:block" />
 
       <div
@@ -92,7 +92,7 @@ export function MeditationLibraryHero({ count }: { count: number | null }) {
             alt=""
             fill
             sizes="(min-width: 640px) 448px, 100vw"
-            className="object-cover [mask-image:radial-gradient(ellipse_52%_52%_at_50%_48%,black_55%,transparent_100%)]"
+            className="object-cover contrast-[1.07] saturate-[1.04] [mask-image:radial-gradient(ellipse_52%_52%_at_50%_48%,black_64%,transparent_100%)]"
           />
         </div>
       </div>
