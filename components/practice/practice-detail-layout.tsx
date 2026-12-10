@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { WELLNESS_DISCLAIMER } from "@/components/layout/wellness-copy";
 import type { Practice } from "@/lib/content";
+import { BreathworkIcon, MeditationIcon } from "@/components/layout/icons";
 import { LotusGlyph } from "./breathwork-decor";
 import { PracticeImage } from "./practice-image";
 import { BodyFocusList, DifficultyLabel, TypeLabel } from "./practice-labels";
@@ -50,7 +51,7 @@ function SourceIcon() {
 }
 
 /** Soft sage waves at the right of the premium Benefits panel (decorative). */
-function BenefitWaves() {
+function BenefitWaves({ colors }: { colors: readonly [string, string] }) {
   return (
     <svg
       aria-hidden="true"
@@ -62,12 +63,12 @@ function BenefitWaves() {
     >
       <path
         d="M0 120C90 100 160 62 250 56C320 52 360 34 400 18V120Z"
-        fill="#cbd9c2"
+        fill={colors[0]}
         opacity="0.45"
       />
       <path
         d="M60 120C150 104 220 84 300 82C350 80 380 70 400 60V120Z"
-        fill="#b9ccb0"
+        fill={colors[1]}
         opacity="0.4"
       />
     </svg>
@@ -183,7 +184,7 @@ const STYLES: Record<
     stepText:
       "min-w-0 flex-1 rounded-[1.1rem] border border-[#ebe5d6] bg-[#fdfbf6] px-5 py-3.5 text-[1.0625rem] leading-relaxed break-words text-[#173229] shadow-[0_8px_20px_-16px_rgb(20_59_47/0.45)] sm:px-7 sm:py-4",
     benefits:
-      "relative isolate mt-12 overflow-hidden rounded-[1.5rem] border border-[#d5e0cb] bg-[linear-gradient(100deg,#eef2e6_0%,#f3f4ea_55%,#e7eedf_100%)] p-5 shadow-[0_12px_30px_-24px_rgb(20_59_47/0.45)] sm:px-9 sm:py-7",
+      "relative isolate mt-12 overflow-hidden rounded-[1.5rem] border p-5 shadow-[0_12px_30px_-24px_rgb(20_59_47/0.45)] sm:px-9 sm:py-7",
     benefitsHeading:
       "font-serif text-[1.85rem] leading-tight font-semibold tracking-tight text-[#143b2f] sm:text-[2rem]",
     benefitsText: "mt-1.5 leading-relaxed break-words text-[#173229] sm:text-[1.0625rem]",
@@ -192,6 +193,33 @@ const STYLES: Record<
     attributionHeading:
       "font-serif text-[1.6rem] leading-tight font-semibold tracking-tight text-[#143b2f] sm:text-[1.75rem]",
     attributionText: "mt-1 text-[0.9375rem]",
+  },
+};
+
+/**
+ * Category accents for the premium look. Everything else (structure, card, safety panel, steps,
+ * attribution) is shared; an accent only tints the Benefits panel and picks its icon.
+ */
+export type DetailAccent = "yoga" | "breathwork" | "meditation";
+
+const ACCENTS: Record<
+  DetailAccent,
+  { benefits: string; waves: readonly [string, string]; icon: ReactNode }
+> = {
+  yoga: {
+    benefits: "border-[#d5e0cb] bg-[linear-gradient(100deg,#eef2e6_0%,#f3f4ea_55%,#e7eedf_100%)]",
+    waves: ["#cbd9c2", "#b9ccb0"],
+    icon: <LotusGlyph className="h-9 w-9 sm:h-10 sm:w-10" />,
+  },
+  breathwork: {
+    benefits: "border-[#cfe0dc] bg-[linear-gradient(100deg,#eaf2f0_0%,#f1f5f0_55%,#e2ede9_100%)]",
+    waves: ["#bdd8d2", "#a9cbc4"],
+    icon: <BreathworkIcon className="h-8 w-8 sm:h-9 sm:w-9" />,
+  },
+  meditation: {
+    benefits: "border-[#d3e1d6] bg-[linear-gradient(100deg,#edf2ea_0%,#f2f4ee_55%,#e4ede6_100%)]",
+    waves: ["#c6d9cb", "#b2cbbb"],
+    icon: <MeditationIcon className="h-8 w-8 sm:h-9 sm:w-9" />,
   },
 };
 
@@ -230,6 +258,8 @@ type PracticeDetailLayoutProps = {
    * and content do not depend on it.
    */
   variant?: Variant;
+  /** Category tint for the premium look (Benefits panel and icon). Defaults to "yoga". */
+  accent?: DetailAccent;
 };
 
 /**
@@ -245,8 +275,10 @@ export function PracticeDetailLayout({
   actions,
   safetyNotice,
   variant = "standard",
+  accent = "yoga",
 }: PracticeDetailLayoutProps) {
   const s = STYLES[variant];
+  const a = ACCENTS[accent];
   const premium = variant === "premium";
   const { attribution } = practice;
   const hasCautionSection = practice.caution !== null || safetyNotice !== undefined;
@@ -310,7 +342,14 @@ export function PracticeDetailLayout({
             </div>
           ) : null}
           {actions ? (
-            <div data-slot="practice-actions" className={s.actions}>
+            <div
+              data-slot="practice-actions"
+              className={
+                premium && practice.bodyFocus.length === 0
+                  ? `${s.actions} border-t border-[#dcc79c]/70 pt-6`
+                  : s.actions
+              }
+            >
               {actions}
             </div>
           ) : null}
@@ -374,13 +413,15 @@ export function PracticeDetailLayout({
           </ol>
         </section>
 
-        <section data-section="benefits" aria-labelledby="practice-benefits" className={s.benefits}>
+        <section
+          data-section="benefits"
+          aria-labelledby="practice-benefits"
+          className={premium ? `${s.benefits} ${a.benefits}` : s.benefits}
+        >
           {premium ? (
             <>
-              <BenefitWaves />
-              <IconRow icon={<LotusGlyph className="h-9 w-9 sm:h-10 sm:w-10" />}>
-                {benefitsContent}
-              </IconRow>
+              <BenefitWaves colors={a.waves} />
+              <IconRow icon={a.icon}>{benefitsContent}</IconRow>
             </>
           ) : (
             benefitsContent

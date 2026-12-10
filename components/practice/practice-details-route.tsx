@@ -10,7 +10,8 @@ import { LoadingState } from "@/components/states/loading-state";
 import { getPracticeBySlug, type PracticeResult, type PracticeType } from "@/lib/content";
 import { PracticeActions } from "./practice-actions";
 import { PracticeDetailLayout } from "./practice-detail-layout";
-import { YogaDetailBackdrop } from "./yoga-detail-decor";
+import { DETAIL_PAGE_BG, DetailBackdrop } from "./detail-decor";
+import type { DetailAccent } from "./practice-detail-layout";
 
 /**
  * Shared Practice Details route logic for `/yoga/[slug]`, `/breathwork/[slug]`, and
@@ -64,10 +65,15 @@ export async function generatePracticeMetadata(
   return { title: "Practice could not be loaded | YogaFlow", robots: { index: false } };
 }
 
-function BackToLibraryLink({ type, premium = false }: { type: PracticeType; premium?: boolean }) {
-  const look = premium
-    ? "border-[#e6dfcf] bg-[#fdfbf6] text-[#143b2f] shadow-[0_6px_16px_-10px_rgb(20_59_47/0.4)] hover:border-[#275743] hover:bg-white"
-    : "border-sand-200 bg-white text-sage-800 shadow-sm hover:border-sage-700 hover:bg-sage-50";
+const DETAIL_ACCENT: Record<PracticeType, DetailAccent> = {
+  Yoga: "yoga",
+  Breathwork: "breathwork",
+  Meditation: "meditation",
+};
+
+function BackToLibraryLink({ type }: { type: PracticeType }) {
+  const look =
+    "border-[#e6dfcf] bg-[#fdfbf6] text-[#143b2f] shadow-[0_6px_16px_-10px_rgb(20_59_47/0.4)] hover:border-[#275743] hover:bg-white";
   return (
     <Link
       href={PRACTICE_LIBRARIES[type].href}
@@ -104,37 +110,25 @@ export async function renderPracticeDetailsPage(
     );
   }
 
-  // Yoga details use the reference-matched "premium" look (bridge-pose-detail-reference.png);
-  // Breathwork and Meditation keep the standard look. Content and section order are the same.
-  if (type === "Yoga") {
-    return (
-      <div className="relative isolate bg-[#faf6ee]">
-        <YogaDetailBackdrop />
-        <div className="mx-auto max-w-[80rem] min-w-0 px-4 pt-6 sm:px-6 sm:pt-7 lg:px-8">
-          <BackToLibraryLink type={type} premium />
-        </div>
-        <PracticeDetailLayout
-          practice={result.data}
-          safetyNotice={<p>{SAFETY_STOP_NOTICE}</p>}
-          actions={<PracticeActions practice={result.data} tone="forest" />}
-          variant="premium"
-        />
-      </div>
-    );
-  }
-
+  // Every practice type uses the approved premium details template
+  // (bridge-pose-detail-reference.png); only the category accent (tint and decoration) differs.
+  // Content and section order are the same for all types.
+  const accent = DETAIL_ACCENT[type];
   return (
-    <>
-      <div className="mx-auto max-w-7xl min-w-0 px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+    <div className={`relative isolate ${DETAIL_PAGE_BG[accent]}`}>
+      <DetailBackdrop accent={accent} />
+      <div className="mx-auto max-w-[80rem] min-w-0 px-4 pt-6 sm:px-6 sm:pt-7 lg:px-8">
         <BackToLibraryLink type={type} />
       </div>
       {/* actions: Favorites (#16) and Routine (#17), inside PracticeActions. */}
       <PracticeDetailLayout
         practice={result.data}
         safetyNotice={<p>{SAFETY_STOP_NOTICE}</p>}
-        actions={<PracticeActions practice={result.data} />}
+        actions={<PracticeActions practice={result.data} tone="forest" />}
+        variant="premium"
+        accent={accent}
       />
-    </>
+    </div>
   );
 }
 
