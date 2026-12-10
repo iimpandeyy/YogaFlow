@@ -70,7 +70,7 @@ Rules for the model:
    - Search covers the practice name/title and keyword fields from the approved content model.
    - Filters cover difficulty and body focus.
    - The page shows a result count, active filter state, reset, and no-results recovery (US-01–US-04; SDD §6.3; #11, #12).
-   - Search and filters exist on the **Yoga** library (SDD §6.1). Owner decision 2026-12-10: the **Breathwork** library also has the same title/summary keyword search (no filters, no new data). Meditation has neither.
+   - Search and filters exist on the **Yoga** library (SDD §6.1). Owner decision 2026-12-10: the **Breathwork** and **Meditation** libraries also have the same title/summary keyword search (no filters, no new data).
 2. **Practice Details:**
    - The page resolves a slug through the data-access layer and shows Safety & Caution **before** the step-by-step instructions.
    - The general-wellness disclaimer is visible (US-04, US-10; #13, #14).

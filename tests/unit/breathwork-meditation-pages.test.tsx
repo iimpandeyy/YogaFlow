@@ -53,9 +53,11 @@ const LIBRARIES = [
     Page: MeditationPage,
     Loading: MeditationLoading,
     basePath: "/meditation",
-    intro: "Read guided meditation practice descriptions.",
-    hint: "Select a practice to see its details.",
-    searchable: false,
+    intro:
+      "Explore beginner-friendly guided meditations for a quiet, focused moment — anytime you need it.",
+    hint: "Choose a meditation practice for your current state.",
+    // Owner request 2026-12-10: the same title/summary keyword search as Breathwork (no filters).
+    searchable: true,
     fixtures: [toPractice(meditationRow), toPractice(secondMeditationRow)],
   },
 ] as const;
@@ -192,6 +194,38 @@ describe("Breathwork Library search (owner decision 2026-12-10)", () => {
     expect(screen.queryAllByRole("article")).toHaveLength(0);
     expect(
       screen.getByRole("heading", { level: 2, name: "No Breathwork practices match your search" }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: "Clear search" })[0]);
+    expect(search).toHaveValue("");
+    expect(search).toHaveFocus();
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+  });
+});
+
+describe("Meditation Library search (owner request 2026-12-10)", () => {
+  const fixtures = [toPractice(meditationRow), toPractice(secondMeditationRow)];
+
+  it("shows the real count and level, and narrows by title/summary case-insensitively", async () => {
+    listPracticesMock.mockResolvedValue({ ok: true, data: fixtures });
+    render(await MeditationPage());
+
+    const hero = screen.getByRole("region", { name: "Meditation" });
+    expect(within(hero).getByText("2 Practices")).toBeInTheDocument();
+    const count = screen.getByRole("status");
+    expect(count).toHaveTextContent("2 practices");
+    // These fixtures have no difficulty, so no level is stated (never invented).
+    expect(screen.queryByText("Level:")).toBeNull();
+
+    const search = screen.getByRole("searchbox", { name: "Search Meditation" });
+    fireEvent.change(search, { target: { value: "ANOTHER" } });
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Another Test Meditation" })).toBeInTheDocument();
+    expect(count).toHaveTextContent("Showing 1 of 2 practices");
+
+    fireEvent.change(search, { target: { value: "no such practice" } });
+    expect(screen.queryAllByRole("article")).toHaveLength(0);
+    expect(
+      screen.getByRole("heading", { level: 2, name: "No Meditation practices match your search" }),
     ).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("button", { name: "Clear search" })[0]);
     expect(search).toHaveValue("");
