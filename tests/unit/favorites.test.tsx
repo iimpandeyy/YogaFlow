@@ -279,13 +279,13 @@ describe("Favorites page", () => {
       screen.getByRole("button", { name: `Remove ${breathwork.title} from Favorites` }),
     );
     expect(storage.saved().favorites).toEqual([]);
-    expect(screen.getByRole("heading", { level: 2, name: "No Favorites yet" })).toBeVisible();
-    const emptyHeading = screen.getByRole("heading", { level: 2, name: "No Favorites yet" });
+    expect(screen.getByRole("heading", { level: 3, name: "No Favorites yet" })).toBeVisible();
+    const emptyHeading = screen.getByRole("heading", { level: 3, name: "No Favorites yet" });
     expect(emptyHeading).toHaveAttribute("tabindex", "-1");
     expect(emptyHeading).toHaveFocus();
   });
 
-  it("shows the real saved count in the hero and a discovery panel for a small collection", async () => {
+  it("shows the real saved count in the hero and the discovery panel", async () => {
     useStorage({ favorites: [yoga.slug, "removed-practice"] });
     contentLoads();
     await renderFavoritesPage();
@@ -300,23 +300,23 @@ describe("Favorites page", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: `Remove ${yoga.title} from Favorites` }));
-    expect(within(hero).queryByText(/Saved Practice/)).toBeNull();
+    expect(within(hero).getByText("0 Saved Practices")).toBeInTheDocument();
   });
 
-  it("uses the plural count and drops the discovery panel from three saved practices", async () => {
+  it("uses the plural count and keeps the discovery panel for a larger collection", async () => {
     useStorage({ favorites: [yoga.slug, breathwork.slug, meditation.slug] });
     contentLoads();
     await renderFavoritesPage();
 
     expect(screen.getByText("3 Saved Practices")).toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: "Discover more practices" })).toBeNull();
+    expect(screen.getByRole("region", { name: "Discover more practices" })).toBeInTheDocument();
   });
 
   it("shows an empty state that explains Favorites and links to discovery", async () => {
     contentLoads();
     await renderFavoritesPage();
 
-    expect(screen.getByRole("heading", { level: 2, name: "No Favorites yet" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 3, name: "No Favorites yet" })).toBeVisible();
     expect(
       screen.getByText("Save practices you enjoy and they’ll appear here."),
     ).toBeInTheDocument();
@@ -338,7 +338,7 @@ describe("Favorites page", () => {
     useStorage({ favorites: ["removed-practice"] });
     contentLoads();
     await renderFavoritesPage();
-    expect(screen.getByRole("heading", { level: 2, name: "No Favorites yet" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 3, name: "No Favorites yet" })).toBeVisible();
     expect(storage.saved().favorites).toEqual(["removed-practice"]);
   });
 
@@ -370,7 +370,7 @@ describe("Favorites page", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     contentFails();
     await renderFavoritesPage();
-    expect(screen.getByRole("heading", { level: 2, name: "No Favorites yet" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 3, name: "No Favorites yet" })).toBeVisible();
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
@@ -398,6 +398,6 @@ describe("Favorites page", () => {
     unmount();
 
     await renderFavoritesPage();
-    expect(screen.getByRole("heading", { level: 2, name: "No Favorites yet" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 3, name: "No Favorites yet" })).toBeVisible();
   });
 });

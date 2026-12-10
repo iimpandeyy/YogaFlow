@@ -11,12 +11,12 @@ import {
   YogaIcon,
 } from "@/components/layout/icons";
 import { practiceDetailsHref } from "@/components/practice/practice-href";
-import { LeafSprig } from "@/components/practice/yoga-decor";
 import { FailureState } from "@/components/states/failure-state";
 import { LoadingState } from "@/components/states/loading-state";
 import type { Practice } from "@/lib/content";
 import { resolveSavedPractices, useSavedPractices } from "@/lib/saved";
 import { FavoriteCard } from "./favorite-card";
+import { LeafBranch } from "./favorites-decor";
 import { FavoritesHero, favoritesContainer } from "./favorites-hero";
 
 /**
@@ -25,40 +25,69 @@ import { FavoritesHero, favoritesContainer } from "./favorites-hero";
  */
 export type FavoritesContent = { ok: true; practices: Practice[] } | { ok: false };
 
-/** Discovery paths offered from an empty or small Favorites list (US-07; SDD §6.3 Flow 2). */
+/** Discovery paths shown under the collection (US-07; SDD §6.3 Flow 2). The first is primary. */
 const DISCOVERY_LINKS = [
   { href: "/yoga", label: "Browse Yoga", Icon: YogaIcon },
   { href: "/breathwork", label: "Browse Breathwork", Icon: BreathworkIcon },
   { href: "/meditation", label: "Browse Meditation", Icon: MeditationIcon },
 ] as const;
 
-/** Below this many saved practices, a short "Discover more practices" panel follows the list. */
-const SMALL_COLLECTION = 3;
-
-/**
- * Desktop layout for a small collection: the list takes as many of the three columns as it has
- * cards, and the discovery panel fills the rest, so one card never sits beside an empty page.
- * (Static class names, so Tailwind generates them.)
- */
-const SMALL_LAYOUT = {
-  1: { list: "lg:col-span-1 lg:grid-cols-1", panel: "lg:col-span-2" },
-  2: { list: "lg:col-span-2 lg:grid-cols-2", panel: "lg:col-span-1" },
-} as const;
-
 type PendingFocus = { kind: "item"; slug: string } | { kind: "empty" } | null;
 
-const browseLinkClass = `inline-flex min-h-11 items-center gap-2 rounded-full border border-[#d9d6ca] bg-white px-5 py-2.5 text-sm font-semibold text-[#143b2f] shadow-sm transition-colors duration-200 hover:border-[#275743] hover:bg-[#f3f6ef] ${focusRing}`;
+/** Narrow centered column for the saved cards and the empty state (reference: ~850px). */
+const collectionWidth = "mx-auto w-full max-w-[53.5rem]";
 
-function DiscoveryLinks() {
+const primaryButton = `inline-flex min-h-11 items-center justify-center gap-2.5 rounded-[0.6rem] bg-[#143b2f] px-6 py-2.5 font-semibold text-white shadow-[0_8px_18px_-10px_rgb(13_31_25/0.7)] transition-colors duration-200 hover:bg-[#275743] ${focusRing}`;
+const outlineButton = `inline-flex min-h-11 items-center justify-center gap-2.5 rounded-[0.6rem] border border-[#143b2f] bg-[#fcfaf5]/70 px-6 py-2.5 font-semibold text-[#143b2f] transition-colors duration-200 hover:bg-[#fcfaf5] ${focusRing}`;
+
+function SavedPracticesHeading() {
   return (
-    <div className="flex flex-wrap gap-3">
-      {DISCOVERY_LINKS.map(({ href, label, Icon }) => (
-        <Link key={href} href={href} className={browseLinkClass}>
-          <Icon className="h-4 w-4 text-[#275743]" />
-          {label}
-        </Link>
-      ))}
+    <div className="text-center">
+      <div className="flex items-center justify-center gap-3 sm:gap-6">
+        <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#c99a45]/70 sm:w-24" />
+        <h2 className="font-serif text-[1.8rem] leading-tight font-semibold tracking-tight whitespace-nowrap text-[#143b2f] sm:text-[2.4rem]">
+          Saved Practices
+        </h2>
+        <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#c99a45]/70 sm:w-24" />
+      </div>
+      <p className="mt-0.5 font-serif text-lg tracking-wide text-[#275743] italic">
+        Your personal collection.
+      </p>
     </div>
+  );
+}
+
+/** "Discover more practices" panel: links to the three libraries (existing routes only). */
+function DiscoverMore() {
+  return (
+    <section
+      aria-labelledby="discover-more-heading"
+      className="relative isolate overflow-hidden rounded-[1.5rem] bg-[linear-gradient(100deg,#e4e8d4_0%,#eeefe1_35%,#f1f0e4_65%,#e6e9d6_100%)] px-5 py-7 text-center shadow-[0_10px_28px_-22px_rgb(20_59_47/0.45)] sm:px-8 sm:py-6"
+    >
+      <LeafBranch className="absolute -top-8 -left-14 -z-10 hidden w-40 scale-x-[-1] rotate-[8deg] opacity-35 sm:block lg:-top-6 lg:-left-10 lg:w-60 lg:opacity-45" />
+      <LeafBranch className="absolute -right-12 -bottom-14 -z-10 w-40 rotate-[-28deg] opacity-30 sm:w-48 lg:w-56 lg:opacity-40" />
+      <h2
+        id="discover-more-heading"
+        className="font-serif text-[1.85rem] leading-tight font-semibold tracking-tight text-[#143b2f] sm:text-[2.15rem]"
+      >
+        Discover more practices
+      </h2>
+      <p className="mt-1 text-[#173229]/85 sm:text-[1.0625rem]">
+        Explore Yoga, Breathwork and Meditation to build your collection.
+      </p>
+      <div className="mx-auto mt-4 flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3 lg:gap-6">
+        {DISCOVERY_LINKS.map(({ href, label, Icon }, index) => (
+          <Link
+            key={href}
+            href={href}
+            className={`${index === 0 ? primaryButton : outlineButton} lg:min-w-[12.5rem]`}
+          >
+            <Icon className="h-5 w-5" />
+            {label}
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -67,53 +96,38 @@ function EmptyFavorites({ headingRef }: { headingRef: Ref<HTMLHeadingElement> })
   return (
     <div
       data-state="empty"
-      className="relative isolate mx-auto max-w-2xl overflow-hidden rounded-[1.75rem] border border-[#e7e4da] bg-[linear-gradient(160deg,#fcfaf5_0%,#f8f1ea_60%,#eef2ea_100%)] px-6 py-10 text-center shadow-[0_12px_30px_-20px_rgb(20_59_47/0.35)] sm:px-10 sm:py-12"
+      className={`${collectionWidth} rounded-[1.375rem] border border-[#ebe6d9] bg-[#fcfaf5] px-6 py-8 text-center shadow-[0_14px_32px_-20px_rgb(20_59_47/0.4)] sm:py-9`}
     >
-      <LeafSprig
-        tone="light"
-        className="absolute -bottom-6 -left-6 -z-10 w-28 rotate-[-10deg] opacity-50"
-      />
-      <LeafSprig
-        tone="light"
-        className="absolute -top-8 -right-6 -z-10 w-24 scale-x-[-1] rotate-[170deg] opacity-40"
-      />
       <div
         aria-hidden="true"
-        className="mx-auto inline-flex h-20 w-20 items-center justify-center rounded-full bg-[#fbf1ea] text-clay-700 ring-1 ring-gold-300/60"
+        className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#dde6ce]/80 text-[#275743]"
       >
-        <HeartIcon className="h-9 w-9" />
+        <HeartIcon className="h-8 w-8" />
       </div>
-      <h2
+      <h3
         ref={headingRef}
         tabIndex={-1}
-        className="mt-5 font-serif text-3xl font-semibold tracking-tight text-[#143b2f] outline-none sm:text-4xl"
+        className="mt-4 font-serif text-[1.75rem] font-semibold tracking-tight text-[#143b2f] outline-none sm:text-[2rem]"
       >
         No Favorites yet
-      </h2>
-      <p className="mx-auto mt-2 max-w-md leading-relaxed text-[#173229]/85">
+      </h3>
+      <p className="mx-auto mt-1.5 max-w-md leading-relaxed text-[#173229]/85">
         Save practices you enjoy and they&rsquo;ll appear here.
       </p>
       <p className="mx-auto mt-1 max-w-md text-sm text-[#173229]/70">
         Favorites are kept in this browser only.
       </p>
-      <Link
-        href="/yoga"
-        className={`mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#143b2f] px-6 py-2.5 font-semibold text-white shadow-[0_8px_20px_-10px_rgb(13_31_25/0.7)] transition-colors duration-200 hover:bg-[#275743] ${focusRing}`}
-      >
+      <Link href="/yoga" className={`mt-5 ${primaryButton} rounded-full`}>
         Explore Practices
         <ArrowRightIcon className="h-4 w-4" />
       </Link>
-      <div className="mt-6 flex flex-col items-center gap-3">
-        <p className="text-sm font-medium text-[#173229]/75">Or browse a library:</p>
-        <DiscoveryLinks />
-      </div>
     </div>
   );
 }
 
 /**
- * The Favorites page body (US-07; Issue #16): hero, saved collection, and empty/loading/failure
- * states. Behaviour is unchanged from #16:
+ * The Favorites page body (US-07; Issue #16): hero, saved collection, discovery panel, and
+ * empty/loading/failure states. Behaviour is unchanged from #16:
  *
  * - Before saved state has loaded in this browser it shows a loading state, never an "empty" flash.
  * - With nothing saved it shows the empty state with paths back to discovery. That needs no content.
@@ -148,10 +162,12 @@ export function FavoritesView({ content }: { content: FavoritesContent }) {
     setAnnouncement(`Removed ${practice.title} from Favorites`);
   }
 
+  const failed = hydrated && favorites.list.length > 0 && !content.ok;
+
   let body;
   if (!hydrated) {
     body = <LoadingState label="Loading your Favorites" />;
-  } else if (favorites.list.length > 0 && !content.ok) {
+  } else if (failed) {
     body = (
       <FailureState
         headingLevel={2}
@@ -162,77 +178,45 @@ export function FavoritesView({ content }: { content: FavoritesContent }) {
   } else if (items.length === 0) {
     body = <EmptyFavorites headingRef={emptyHeading} />;
   } else {
-    const layout = items.length < SMALL_COLLECTION ? SMALL_LAYOUT[items.length as 1 | 2] : null;
     body = (
-      <>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 lg:px-2">
-          <h2 className="font-serif text-4xl leading-tight font-semibold tracking-tight text-[#143b2f] sm:text-[2.6rem]">
-            Saved Practices
-          </h2>
-          <span aria-hidden="true" className="hidden h-8 w-px bg-gold-400/70 sm:block" />
-          <p className="font-serif text-lg text-[#173229]/80 italic">Your personal collection.</p>
-        </div>
-        <div className={`mt-7 ${layout ? "lg:grid lg:grid-cols-3 lg:gap-7" : ""}`}>
-          <ul
-            role="list"
-            aria-label="Saved practices"
-            className={`grid auto-rows-fr gap-6 sm:grid-cols-2 lg:gap-7 motion-safe:animate-enter ${layout ? layout.list : "lg:grid-cols-3"}`}
-          >
-            {items.map((practice) => (
-              <li key={practice.slug} className="min-w-0">
-                <FavoriteCard
-                  practice={practice}
-                  href={practiceDetailsHref(practice)}
-                  onRemove={() => remove(practice)}
-                  removeRef={(element) => {
-                    if (element) removeButtons.current.set(practice.slug, element);
-                    else removeButtons.current.delete(practice.slug);
-                  }}
-                />
-              </li>
-            ))}
-          </ul>
-          {layout ? (
-            <section
-              aria-labelledby="discover-more-heading"
-              className={`relative isolate mt-8 flex flex-col justify-center overflow-hidden rounded-[1.5rem] border border-[#e7e4da] bg-[linear-gradient(150deg,#fcfaf5_0%,#f8f1ea_50%,#e9f0e5_100%)] px-6 py-7 shadow-[0_12px_30px_-20px_rgb(20_59_47/0.35)] sm:px-8 lg:mt-0 lg:px-10 lg:py-10 ${layout.panel}`}
-            >
-              <LeafSprig
-                tone="light"
-                className="absolute -right-4 -bottom-8 -z-10 w-28 scale-x-[-1] rotate-[12deg] opacity-45"
-              />
-              <div>
-                <h2
-                  id="discover-more-heading"
-                  className="font-serif text-2xl font-semibold tracking-tight text-[#143b2f] sm:text-[1.85rem]"
-                >
-                  Discover more practices
-                </h2>
-                <p className="mt-1 text-[#173229]/80">
-                  Explore Yoga, Breathwork and Meditation to build your collection.
-                </p>
-              </div>
-              <div className="mt-5">
-                <DiscoveryLinks />
-              </div>
-            </section>
-          ) : null}
-        </div>
-      </>
+      <ul
+        role="list"
+        aria-label="Saved practices"
+        className={`${collectionWidth} flex flex-col gap-5 motion-safe:animate-enter`}
+      >
+        {items.map((practice) => (
+          <li key={practice.slug} className="min-w-0">
+            <FavoriteCard
+              practice={practice}
+              href={practiceDetailsHref(practice)}
+              onRemove={() => remove(practice)}
+              removeRef={(element) => {
+                if (element) removeButtons.current.set(practice.slug, element);
+                else removeButtons.current.delete(practice.slug);
+              }}
+            />
+          </li>
+        ))}
+      </ul>
     );
   }
 
-  const count = hydrated && content.ok ? items.length : null;
+  // The real count from saved state; unknown (no pill) until it can be resolved.
+  const count = !hydrated || failed ? null : items.length;
 
   return (
     <div data-favorites-view className="bg-[#fbf8f1]">
       <FavoritesHero count={count} />
-      <div className={`${favoritesContainer} py-10 sm:py-12`}>
+      <div className={`${favoritesContainer} pt-7 pb-8 sm:pt-8 sm:pb-10`}>
         {/* Always mounted so removals are announced (RC-06). */}
         <p role="status" className="sr-only">
           {announcement}
         </p>
-        {body}
+        <SavedPracticesHeading />
+        <div className="mt-5 sm:mt-6">{body}</div>
+        <div className="mt-8">
+          <DiscoverMore />
+        </div>
       </div>
     </div>
   );

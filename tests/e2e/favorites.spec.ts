@@ -29,7 +29,7 @@ for (const viewport of WIDTHS) {
         await page.goto("/favorites");
         await expect(page.getByRole("heading", { level: 1, name: "Favorites" })).toBeVisible();
         await expect(
-          page.getByRole("heading", { level: 2, name: "No Favorites yet" }),
+          page.getByRole("heading", { level: 3, name: "No Favorites yet" }),
         ).toBeVisible();
         await expectNoHorizontalOverflow(page);
 
