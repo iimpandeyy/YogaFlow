@@ -265,6 +265,13 @@ describe("Routine page", () => {
     expect(routineTitles()).toEqual([breathwork.title, yoga.title, meditation.title]);
     expect(container.querySelector("[data-routine-count]")).toHaveTextContent("3 practices");
     expect(screen.getByText("3 practices")).toBeVisible();
+    // The hero pill and the per-type summary use the same real Routine state.
+    expect(
+      within(screen.getByRole("region", { name: "Routine" })).getByText("3 Practices in Routine"),
+    ).toBeInTheDocument();
+    for (const label of ["1 Yoga", "1 Breathwork", "1 Meditation"]) {
+      expect(screen.getByText(label)).toBeVisible();
+    }
 
     const list = screen.getByRole("list", { name: "Practices in your Routine" });
     expect(list.tagName).toBe("OL");
@@ -303,6 +310,8 @@ describe("Routine page", () => {
     );
     expect(routineTitles()).toEqual([yoga.title, breathwork.title]);
     expect(screen.getByText("2 practices")).toBeVisible();
+    expect(screen.getByText("2 Practices in Routine")).toBeInTheDocument();
+    expect(screen.queryByText("1 Meditation")).toBeNull();
     expect(status).toHaveTextContent(
       `Removed ${meditation.title} from Routine. 2 practices in your Routine.`,
     );
@@ -343,9 +352,11 @@ describe("Routine page", () => {
 
     expect(screen.getByRole("heading", { level: 2, name: "Your Routine is empty" })).toBeVisible();
     expect(
-      screen.getByText(
-        "Add practices from their details pages to collect them here, in the order you add them. Your Routine is kept in this browser only.",
-      ),
+      screen.getByText("Add practices from Yoga, Breathwork or Meditation to build your sequence."),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Your Routine is kept in this browser only.")).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("region", { name: "Routine" })).getByText("0 Practices in Routine"),
     ).toBeInTheDocument();
     for (const [label, href] of [
       ["Browse Yoga", "/yoga"],
