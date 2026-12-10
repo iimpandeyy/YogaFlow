@@ -235,8 +235,10 @@ describe("Favorites page", () => {
     await renderFavoritesPage();
 
     const list = screen.getByRole("list", { name: "Saved practices" });
+    // Card titles sit under the "Saved Practices" h2.
+    expect(screen.getByRole("heading", { level: 2, name: "Saved Practices" })).toBeVisible();
     const titles = within(list)
-      .getAllByRole("heading", { level: 2 })
+      .getAllByRole("heading", { level: 3 })
       .map((heading) => heading.textContent);
     expect(titles).toEqual([meditation.title, yoga.title, breathwork.title]);
 
@@ -283,16 +285,46 @@ describe("Favorites page", () => {
     expect(emptyHeading).toHaveFocus();
   });
 
+  it("shows the real saved count in the hero and a discovery panel for a small collection", async () => {
+    useStorage({ favorites: [yoga.slug, "removed-practice"] });
+    contentLoads();
+    await renderFavoritesPage();
+
+    const hero = screen.getByRole("region", { name: "Favorites" });
+    // Stale slugs are not counted: the count matches the cards shown.
+    expect(within(hero).getByText("1 Saved Practice")).toBeInTheDocument();
+    const discover = screen.getByRole("region", { name: "Discover more practices" });
+    expect(within(discover).getByRole("link", { name: "Browse Breathwork" })).toHaveAttribute(
+      "href",
+      "/breathwork",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: `Remove ${yoga.title} from Favorites` }));
+    expect(within(hero).queryByText(/Saved Practice/)).toBeNull();
+  });
+
+  it("uses the plural count and drops the discovery panel from three saved practices", async () => {
+    useStorage({ favorites: [yoga.slug, breathwork.slug, meditation.slug] });
+    contentLoads();
+    await renderFavoritesPage();
+
+    expect(screen.getByText("3 Saved Practices")).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Discover more practices" })).toBeNull();
+  });
+
   it("shows an empty state that explains Favorites and links to discovery", async () => {
     contentLoads();
     await renderFavoritesPage();
 
     expect(screen.getByRole("heading", { level: 2, name: "No Favorites yet" })).toBeVisible();
     expect(
-      screen.getByText(
-        "Save a practice from its details page to find it here. Favorites are kept in this browser only.",
-      ),
+      screen.getByText("Save practices you enjoy and they’ll appear here."),
     ).toBeInTheDocument();
+    expect(screen.getByText("Favorites are kept in this browser only.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Explore Practices" })).toHaveAttribute(
+      "href",
+      "/yoga",
+    );
     for (const [label, href] of [
       ["Browse Yoga", "/yoga"],
       ["Browse Breathwork", "/breathwork"],

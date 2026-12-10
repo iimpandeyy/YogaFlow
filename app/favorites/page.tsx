@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { HeartIcon } from "@/components/layout/icons";
-import { PageHeader, pageContainer } from "@/components/layout/page-header";
 import { FavoritesView, type FavoritesContent } from "@/components/favorites/favorites-view";
 import { listPractices, PRACTICE_TYPES, type Practice } from "@/lib/content";
 
@@ -30,16 +28,6 @@ async function loadFavoritesContent(): Promise<FavoritesContent> {
 
 export default async function FavoritesPage() {
   const content = await loadFavoritesContent();
-  return (
-    <div>
-      <PageHeader
-        title="Favorites"
-        tone="sand"
-        icon={<HeartIcon className="h-6 w-6 sm:h-7 sm:w-7" />}
-      />
-      <div className={`${pageContainer} py-8 sm:py-12`}>
-        <FavoritesView content={content} />
-      </div>
-    </div>
-  );
+  // The view owns the hero too, so its count comes from the same saved state as the list.
+  return <FavoritesView content={content} />;
 }
