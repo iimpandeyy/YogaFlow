@@ -9,7 +9,7 @@ export default function BreathworkLoading() {
     <div>
       <PageHeader
         title="Breathwork"
-        intro="Explore beginner-friendly breathing exercises."
+        intro="Explore beginner-friendly breathing exercises for a calm, focused moment — anytime you need it."
         tone={TYPE_TONE.Breathwork}
         icon={<BreathworkIcon className="h-6 w-6 sm:h-7 sm:w-7" />}
       />

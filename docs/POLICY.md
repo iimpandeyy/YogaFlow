@@ -84,7 +84,7 @@ Core YogaFlow screens and interactions target **WCAG 2.2 AA** (Plan §1.4; RC-06
 | Allowed (MVP) | Prohibited without an SDD update or documented human decision |
 |---|---|
 | Browse the Yoga, Breathwork, and Meditation libraries | Sign-in, accounts, profiles, Supabase Authentication |
-| Keyword search and difficulty/body-focus filters on Yoga | Search or filters beyond Yoga |
+| Keyword search and difficulty/body-focus filters on Yoga; title/summary keyword search on Breathwork (owner decision 2026-12-10) | Filters beyond Yoga; search on Meditation |
 | Practice details with caution, instructions, and benefits/purpose | Medical claims, diagnosis, treatment, or personalized advice |
 | Save/remove Favorites; add/remove Routine items (no duplicates) | Routine reordering or drag-and-drop (OQ-03); multiple named routines |
 | Clear empty, loading, and failure states | Sharing, social features, comments, messaging |
