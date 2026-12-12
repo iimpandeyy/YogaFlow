@@ -41,7 +41,7 @@ const LIBRARIES = [
     basePath: "/breathwork",
     intro:
       "Explore beginner-friendly breathing exercises for a calm, focused moment — anytime you need it.",
-    hint: "Choose a breath practice for your current state.",
+    hint: "Choose a breath practice to explore.",
     // Owner decision 2026-12-10: Breathwork has the Yoga title/summary keyword search (no filters).
     searchable: true,
     // Deliberately not alphabetical: the page must keep the data-access layer's order.
@@ -54,8 +54,8 @@ const LIBRARIES = [
     Loading: MeditationLoading,
     basePath: "/meditation",
     intro:
-      "Explore beginner-friendly guided meditations for a quiet, focused moment — anytime you need it.",
-    hint: "Choose a meditation practice for your current state.",
+      "Explore beginner-friendly meditation practices for a quiet, focused moment — anytime you need it.",
+    hint: "Choose a meditation practice to explore.",
     // Owner request 2026-12-10: the same title/summary keyword search as Breathwork (no filters).
     searchable: true,
     fixtures: [toPractice(meditationRow), toPractice(secondMeditationRow)],
@@ -182,7 +182,9 @@ describe("Breathwork Library search (owner decision 2026-12-10)", () => {
     const count = screen.getByRole("status");
     expect(count).toHaveTextContent("2 practices");
     // The level is a statement of the levels in the data, not a filter.
-    expect(screen.getByText("Level:")).toBeInTheDocument();
+    expect(
+      screen.getByText((_, el) => el?.tagName === "P" && /^Difficulty:/.test(el.textContent ?? "")),
+    ).toBeInTheDocument();
 
     const search = screen.getByRole("searchbox", { name: "Search Breathwork" });
     fireEvent.change(search, { target: { value: "ANOTHER" } });
@@ -214,7 +216,7 @@ describe("Meditation Library search (owner request 2026-12-10)", () => {
     const count = screen.getByRole("status");
     expect(count).toHaveTextContent("2 practices");
     // These fixtures have no difficulty, so no level is stated (never invented).
-    expect(screen.queryByText("Level:")).toBeNull();
+    expect(screen.queryByText("Difficulty:")).toBeNull();
 
     const search = screen.getByRole("searchbox", { name: "Search Meditation" });
     fireEvent.change(search, { target: { value: "ANOTHER" } });

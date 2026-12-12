@@ -109,7 +109,7 @@ export function HomeHero() {
             Yoga<span className="font-normal text-sage-200 italic">Flow</span>
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-sand-100/90 sm:text-xl">
-            A simple space to build strength, calm your mind, and restore balance.
+            A simple space to build strength and find a moment of calm.
           </p>
           <Link
             href="/yoga"

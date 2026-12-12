@@ -55,7 +55,7 @@ describe("Home page", () => {
       "href",
       "/favorites",
     );
-    expect(within(section).getByRole("link", { name: "Create Routines" })).toHaveAttribute(
+    expect(within(section).getByRole("link", { name: "Build your Routine" })).toHaveAttribute(
       "href",
       "/routine",
     );

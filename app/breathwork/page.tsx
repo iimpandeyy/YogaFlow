@@ -28,7 +28,7 @@ export default async function BreathworkPage() {
           <BreathworkBrowser
             practices={result.data}
             basePath="/breathwork"
-            hint="Choose a breath practice for your current state."
+            hint="Choose a breath practice to explore."
           />
           <BreathworkPanels />
         </div>

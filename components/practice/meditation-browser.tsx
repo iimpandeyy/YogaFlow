@@ -77,7 +77,7 @@ export function MeditationBrowser({ practices, basePath, hint }: MeditationBrows
           <>
             <span aria-hidden="true" className="hidden h-8 w-px bg-[#e5dfcd] sm:block" />
             <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-[#173229]">
-              Level:
+              Difficulty:
               {levels.map((level) => (
                 <span
                   key={level}

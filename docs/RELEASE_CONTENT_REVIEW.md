@@ -13,7 +13,7 @@ proposes a content migration for you to review and apply. AiDev never marks cont
 
 - [ ] **Image provenance: confirm 34 entries** (table A1 below).
 - [ ] **Resolve eight image/instruction mismatches** (section B): two you reviewed, four more where the image shows what the safety text tells beginners to avoid (found by ux-policy-reviewer on 2026-12-13), and two minor ones. Nothing has been changed.
-- [ ] **New Home and library copy** (section C) and the "Level:" label: approve, or choose the suggested wording.
+- **Done (owner approved 2026-12-13):** the new Home and library copy and the "Level:" label now use the neutral wording in section C.
 - **Done by AiDev (not an owner check): POLICY §2 pilot exception retired** (2026-12-13, at your request). All 7 pilot practices now use the 2026-12-09 text-free images (verified: their recorded source hashes differ from the pilot originals).
 - [ ] **Source and license wording** to use for practices you approve (currently placeholder).
 - [ ] **Pending image migration** `supabase/migrations/20261209000000_practice_images.sql`
@@ -23,13 +23,18 @@ proposes a content migration for you to review and apply. AiDev never marks cont
       Coherent Breathing ~5-second pacing; Gentle Alternate Nostril blocked-nose and hand lines;
       Humming Breath mouth option; consistent Breathwork caution phrasing.
 
-### A1. Image provenance entries to confirm
+### A1. Image provenance entries
 
-AiDev added these 34 entries to `docs/image-provenance.json` from your 2026-12-09 intake. The
-generator, model version ("not exposed in chat"), date, and terms ("Generated using OpenAI image generation; use governed by applicable OpenAI terms.") were
-**copied from your own entries**, not supplied by you. The source file and its SHA-256 identify the
-exact PNG you dropped in `image-intake/`. Tick each row you confirm, or tell AiDev what to correct.
-The other 9 entries (`belly-breathing`, `body-scan-meditation`, `box-breathing`, `downward-facing-dog`, `home-hero-desktop`, `home-hero-mobile`, `mountain-pose`, `tree-pose`, `warrior-ii`) came from your own `provenance.json` and need no action.
+**Generator confirmed by the owner (2026-12-13):** all newly generated practice images were created
+with OpenAI ChatGPT image generation for YogaFlow. The 34 entries below now say so. They also say
+plainly what is **not** known: `generated_on` (2026-12-09) is the date each source file reached
+`image-intake/` (file timestamps 05:48–06:46 that day), not a confirmed generation date; ChatGPT
+does not show a model version; and the prompt text was not recorded (these images do not follow the
+`docs/PRACTICE_IMAGE_PROMPTS.md` prompts).
+
+- [ ] **Still to confirm:** may `generated_on: 2026-12-09` stand as the generation date for these 34,
+      or should each carry a different date you recorded?
+- [ ] **Your own 9 entries** (`belly-breathing`, `body-scan-meditation`, `box-breathing`, `downward-facing-dog`, `home-hero-desktop`, `home-hero-mobile`, `mountain-pose`, `tree-pose`, `warrior-ii`) say `prompt: "manifest"`. Please confirm, or AiDev changes them to "not recorded" like the others.
 
 | Entry | Source file | Generated on | Generator | Source SHA-256 (first 12) | Confirmed |
 |---|---|---|---|---|---|
@@ -69,6 +74,27 @@ The other 9 entries (`belly-breathing`, `body-scan-meditation`, `box-breathing`,
 | `warrior-i` | `warrior-i.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `14d2c13101f7` | [ ] |
 
 ## B. Image and instruction mismatches to resolve
+
+**Summary and recommendation (2026-12-13).** The owner prefers to keep the realistic images wherever
+they are accurate and safe. Nothing below is applied; no image is replaced until the owner decides.
+
+| # | Practice | Image file | Image shows | Instructions say | Safety-relevant | Recommendation |
+|---|---|---|---|---|---|---|
+| 1 | Figure Four Stretch | `figure-four-stretch.webp` | Seated, ankle over the opposite knee, hugging the shin | Lie on your back | No (both are safe variations) | **Keep image**; change text to the seated variation (wording below, needs approval) |
+| 2 | Reclined Bound Angle | `reclined-bound-angle.webp` | Knees dropped to one side, arms wide (a supine twist) | Soles together, knees falling open | No, but it shows the wrong pose (duplicates Supine Twist) | **Regenerate**; until then show the SVG |
+| 3 | Tree Pose (also Yoga Library hero) | `tree-pose.webp` | Raised foot at knee height | Calf or ankle, "never on the knee" | **Yes** | **Regenerate** with foot on calf or ankle; until then show the SVG |
+| 4 | Cobra Pose | `cobra-pose.webp` | Arms nearly straight, high lift, head tipped back | Small lift, elbows bent, neck long | **Yes** | **Regenerate** as a low cobra; until then show the SVG |
+| 5 | Extended Side Angle (Intermediate) | `extended-side-angle.webp` | Lower hand flat on the mat | Forearm on thigh, "rather than reaching for the floor" | Yes (deeper variation) | **Keep image**; change text to offer the hand-down variation after the forearm option (wording below) |
+| 6 | Seated Forward Fold (Beginner) | `seated-forward-fold.webp` | Straight legs, deeply rounded back, holding the feet | Knees bent slightly, back long | **Yes** | **Regenerate** with soft knees and a long back; until then show the SVG |
+| 7 | Mountain Pose | `mountain-pose.webp` | Feet together | Feet hip-width apart | No | **Keep image**; step 1: "Stand with your feet together or hip-width apart." |
+| 8 | Low Lunge | `low-lunge.webp` | Arms raised overhead | Hands on the front thigh | No | **Keep image**; step 3: "Lift your upper body and rest your hands on your right thigh, or reach your arms overhead if you feel steady." |
+
+Proposed text for #5 (Extended Side Angle) caution: "Rest your forearm on your thigh; place your
+hand on a block or the floor only if that feels easy. Shorten your stance if it feels too deep. Lower
+your top arm if your shoulder tires. Stop if you feel pain." Step 3 adds: "…or, if it feels easy,
+lower your right hand to a block or the floor outside your right foot."
+
+Details for each follow.
 
 You reviewed both images and approved their visual quality; they are kept and not regenerated. The
 written instructions were **not** changed. Both mismatches are genuine:
@@ -129,10 +155,10 @@ SVG, or an owner-approved text tweak.
 Each choice is a small content change (seed and the pending migration) that AiDev makes only after you approve it; for Tree Pose, the Yoga Library hero image would follow your choice.
 after you approve the exact wording.
 
-## C. New copy and labels that need your wording decision
+## C. New copy and labels (owner approved and applied 2026-12-13)
 
 The redesigns added these strings. None is a medical claim, but wellness wording needs your
-sign-off (CLAUDE.md §5). Suggested replacements come from ux-policy-reviewer; nothing has been changed.
+sign-off (CLAUDE.md §5). The owner approved ux-policy-reviewer's neutral wording on 2026-12-13 and it is now applied (Home hero reads "A simple space to build strength and find a moment of calm.", which drops a repeated "calm"). The "Difficulty:" label keeps its approved styling.
 
 | Where | Current | Concern | Suggested |
 |---|---|---|---|
@@ -143,7 +169,26 @@ sign-off (CLAUDE.md §5). Suggested replacements come from ux-policy-reviewer; n
 | `components/practice/meditation-library-hero.tsx`, `app/meditation/loading.tsx` | "guided meditations" | can suggest audio guidance | "meditation practices" (or keep "guided meditation practice descriptions") |
 | `components/practice/breathwork-browser.tsx`, `meditation-browser.tsx` | "Level:" pill | terminology is "Difficulty:"; pill looks like a filter but is static | "Difficulty:" with plain styling |
 
-## D. Per-practice review
+## D. Text findings from the full review (2026-12-13)
+
+AiDev read all 41 practices in full. Only these need a correction or your explicit approval; every
+other practice reads as clear, beginner-appropriate, with safety before the steps and a stop line.
+
+| Group | Practice | Finding | Type | Proposed |
+|---|---|---|---|---|
+| Meditation | `loving-kindness-meditation` | Step 5 says "before opening your eyes", but no step says to close them. | Correction | Step 1: "Sit comfortably, close your eyes or soften your gaze, and take a few slow, easy breaths." |
+| Breathwork | `belly-breathing`, `box-breathing`, `extended-exhale-breathing` | Caution lists fewer warning signs than the other 5 ("lightheaded or uncomfortable" / "lightheaded or short of breath"). | Approval | Use "If you feel lightheaded, dizzy, or short of breath, return to your normal breathing." in all 8. |
+| Breathwork | `coherent-breathing` | "about five seconds" per breath is a fixed pace (the caution already offers shorter breaths). | Approval | Keep, or "about four to six seconds". |
+| Breathwork | `humming-breath` | Mouth-breathing option in step 2. | Approval | Keep. |
+| Breathwork | `alternate-nostril-breathing` | Blocked-nose line and hand instructions. | Approval | Keep. |
+| Breathwork (images) | `coherent-breathing`, `equal-breathing`, `three-part-breath`, `humming-breath` (also `extended-exhale-breathing`) | Images carry graphic overlays (arrows, glowing waves, rings); the image guidelines ask for none. Not text or claims. | Approval | Keep (owner-approved visuals) or regenerate later. |
+| Yoga | `legs-up-the-wall` | "one to five minutes" duration. | Approval | Keep. |
+| Yoga | `chair-pose` | Benefit "warms up the body". | Approval | Keep, or "builds strength in the legs and core". |
+| Yoga | `bridge-pose` | "do not turn your head while your hips are lifted". | Approval | Keep (a standard neck-safety cue). |
+| Yoga | `downward-facing-dog` | Caution says "Bend your knees generously and let your heels stay lifted"; the image shows nearly straight legs. Step 4 allows "as much as you need". | Approval | Keep, or add "if your legs feel tight" to the caution. |
+| All | 41 practices | Source "AI-written, not yet human-reviewed" and license "Placeholder: not licensed for release until human review". | Owner decision | Tell AiDev the wording for each practice you approve. |
+
+## E. Per-practice review
 
 For each practice check: **Steps** are clear, safe, and beginner-friendly; **Safety** comes before
 the steps and says to stop if you feel pain; **Benefits** make no medical claim (no diagnose, treat,

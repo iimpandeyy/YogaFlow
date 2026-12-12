@@ -11,7 +11,7 @@ const CAPABILITIES: readonly {
   Icon: ComponentType<{ className?: string }>;
 }[] = [
   { href: "/favorites", label: "Save Favorites", Icon: HeartIcon },
-  { href: "/routine", label: "Create Routines", Icon: RoutineIcon },
+  { href: "/routine", label: "Build your Routine", Icon: RoutineIcon },
   { href: "/yoga", label: "Search & Filter", Icon: SearchIcon },
 ];
 
@@ -88,7 +88,7 @@ export function RoutineShowcase() {
             Build Your Wellness <span className="font-normal text-sage-700 italic">Routine</span>
           </h2>
           <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">
-            Save the practices you enjoy and organize them into a simple routine.
+            Save the practices you enjoy and add them to your Routine.
           </p>
           <p className="mt-2 max-w-lg text-sm text-muted">
             Favorites and your Routine are kept in this browser only.

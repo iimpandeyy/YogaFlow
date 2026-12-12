@@ -9,7 +9,7 @@ export default function MeditationLoading() {
     <div>
       <PageHeader
         title="Meditation"
-        intro="Explore beginner-friendly guided meditations for a quiet, focused moment — anytime you need it."
+        intro="Explore beginner-friendly meditation practices for a quiet, focused moment — anytime you need it."
         tone={TYPE_TONE.Meditation}
         icon={<MeditationIcon className="h-6 w-6 sm:h-7 sm:w-7" />}
       />

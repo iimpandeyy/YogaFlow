@@ -49,9 +49,7 @@ describe("Yoga Library page", () => {
     expect(within(hero).getByText("Move with strength, balance & intention.")).toBeInTheDocument();
     // The library size comes from the data-access layer, never a fixed number.
     expect(
-      within(hero).getByText(
-        "Explore 2 guided practices for mobility, strength, balance and recovery.",
-      ),
+      within(hero).getByText("Explore 2 guided practices for mobility, strength, and balance."),
     ).toBeInTheDocument();
     expect(within(hero).getByText("2 Practices")).toBeInTheDocument();
     expect(screen.getByText("Find your next movement.")).toBeInTheDocument();

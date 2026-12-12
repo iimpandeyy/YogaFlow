@@ -125,8 +125,8 @@ export function YogaLibraryHero({ count }: { count: number | null }) {
           </p>
           <p className="mt-2 max-w-xl leading-relaxed text-ink lg:max-w-[31rem] min-[87.5rem]:max-w-xl">
             {count === null
-              ? "Explore guided practices for mobility, strength, balance and recovery."
-              : `Explore ${count} guided practices for mobility, strength, balance and recovery.`}
+              ? "Explore guided practices for mobility, strength, and balance."
+              : `Explore ${count} guided practices for mobility, strength, and balance.`}
           </p>
           {countLabel ? (
             <p className="mt-4 inline-flex items-center gap-2.5 rounded-full bg-forest-900 px-5 py-2.5 text-base font-semibold text-sand-50 shadow-[0_8px_20px_-10px_rgb(13_31_25/0.7)] ring-1 ring-gold-400/60">

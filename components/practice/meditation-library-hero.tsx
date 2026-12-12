@@ -71,7 +71,7 @@ export function MeditationLibraryHero({ count }: { count: number | null }) {
             Build calm, clarity &amp; inner balance.
           </p>
           <p className="mt-2 max-w-[33rem] leading-relaxed text-[#173229]/85">
-            Explore beginner-friendly guided meditations for a quiet, focused moment — anytime you
+            Explore beginner-friendly meditation practices for a quiet, focused moment — anytime you
             need it.
           </p>
           {countLabel ? (

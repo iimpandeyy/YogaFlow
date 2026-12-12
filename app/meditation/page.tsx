@@ -28,7 +28,7 @@ export default async function MeditationPage() {
           <MeditationBrowser
             practices={result.data}
             basePath="/meditation"
-            hint="Choose a meditation practice for your current state."
+            hint="Choose a meditation practice to explore."
           />
           <MeditationPanels />
         </div>
