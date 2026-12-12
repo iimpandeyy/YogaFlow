@@ -12,7 +12,7 @@
 --
 -- The original SVG illustrations stay in the repository. To roll back, run the proposed
 -- supabase/rollbacks/20261209000000_practice_images_rollback.sql, which restores the previous .svg
--- image_path, image_alt, and image_attribution for all 41 rows (generated from the dev seed before
+-- image_path, image_alt, and image_attribution of the 41 rows (generated from the dev seed before
 -- this change) and touches nothing else. Do not re-run the earlier expansion migrations to roll
 -- back: they are upserts that would also reset practice text and is_placeholder. Safe to re-run.
 -- NOT FINAL: the owner is still deciding how to resolve image/instruction mismatches for several
