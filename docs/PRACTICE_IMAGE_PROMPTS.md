@@ -559,6 +559,10 @@ the image's headline, subtitle, button, icons, or logo:
   headline, which ends at about x 795, but it also cuts the man's left hand and forearm.
 - `home-hero-mobile` uses crop `{x 0, y 506, w 941, h 774}` below `md`. It shows the whole figure.
 
+> **Superseded 2026-12-09:** the owner replaced the pilot hero and practice images with text-free,
+> photo-style images; the shipped Home hero has no Buddha statue, and the "AI-generated visual"
+> label was removed everywhere (POLICY §6). The notes below describe the 2026-12-04 pilot only.
+
 Both are WebP files at their native cropped size (about 93 KB and 63 KB). They are decorative
 (`alt=""`) because the real Home headline carries the meaning, and they keep the visible
 "AI-generated visual" label. Owner-visible notes:

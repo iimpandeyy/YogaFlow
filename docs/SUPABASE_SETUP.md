@@ -83,8 +83,14 @@ alt text in this file; apply the updated file. Steps:
    `select count(*) from public.practices where is_placeholder;` still shows 41; and
    `npm run verify:supabase` passes.
 
-Rollback: re-run the `image_path`, `image_alt`, and `image_attribution` values from the earlier
-content migrations (`.svg` paths), as described in the migration's header.
+**Not final yet:** the owner is still deciding how to resolve the image/instruction mismatches in
+`docs/RELEASE_CONTENT_REVIEW.md` section B, which may change rows in this file. Apply only the final
+version.
+
+Rollback: run the proposed `supabase/rollbacks/20261209000000_practice_images_rollback.sql` the same
+way. It restores the previous `.svg` `image_path`, `image_alt`, and `image_attribution` for all 41
+rows and touches nothing else. Do not re-run the earlier expansion migrations to roll back: they are
+upserts that would also reset practice text and `is_placeholder`.
 
 ## 4. Find the two values
 

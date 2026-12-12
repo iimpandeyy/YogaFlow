@@ -12,7 +12,8 @@ proposes a content migration for you to review and apply. AiDev never marks cont
 ## A. Release-wide items
 
 - [ ] **Image provenance: confirm 34 entries** (table A1 below).
-- [ ] **Resolve two image/instruction mismatches** (section B). You approved both images; nothing has been changed.
+- [ ] **Resolve eight image/instruction mismatches** (section B): two you reviewed, four more where the image shows what the safety text tells beginners to avoid (found by ux-policy-reviewer on 2026-12-13), and two minor ones. Nothing has been changed.
+- [ ] **New Home and library copy** (section C) and the "Level:" label: approve, or choose the suggested wording.
 - **Done by AiDev (not an owner check): POLICY §2 pilot exception retired** (2026-12-13, at your request). All 7 pilot practices now use the 2026-12-09 text-free images (verified: their recorded source hashes differ from the pilot originals).
 - [ ] **Source and license wording** to use for practices you approve (currently placeholder).
 - [ ] **Pending image migration** `supabase/migrations/20261209000000_practice_images.sql`
@@ -90,6 +91,12 @@ The alt text already describes the image accurately. Safe options:
 - (b) Keep the lying text and show the original SVG illustration (`figure-four-stretch.svg`, which
   shows the lying version) for this practice.
 
+Reviewer notes (ux-policy-reviewer) on option (a): the image shows the lower knee hugged close to the chest, a deeper
+variation than step 3, so adding "only as far as feels comfortable" may help; the image shows a
+relaxed, pointed foot, so "flex the foot of your crossed leg" still will not match; and the proposed
+caution adds "back" to the stop line, which is new safety wording. **Option (b) adds no new safety
+wording and is the lowest-risk choice.**
+
 **2. Reclined Bound Angle (`reclined-bound-angle`).** The image shows the knees **lowered to one side
 with arms out wide**: a supine twist, the same position as the Supine Twist image. The text describes
 soles together with both knees falling open to the sides. A text change cannot make these agree
@@ -102,10 +109,41 @@ without turning this practice into a duplicate of Supine Twist. Safe options:
 - (b) Keep the image and accept the mismatch (not recommended: a beginner would see a twist while
   reading about a hip opener).
 
-Either choice is a one-row content change that AiDev makes in the seed and the pending migration only
+**3–6. Images that show what the safety text tells beginners to avoid** (found by ux-policy-reviewer,
+confirmed by AiDev on 2026-12-13). Changing the text to match these images would drop a beginner
+safety cue, so that is **not recommended**. Options per practice: **(a) recommended: show the original
+SVG illustration** (it matches the text), (b) regenerate the image, or (c) keep it and accept the
+contradiction (not recommended).
+
+| # | Practice | Image shows | Text says |
+|---|---|---|---|
+| 3 | `tree-pose` (also the Yoga Library hero) | Raised foot resting at knee height on the inner thigh | "place your right foot on your inner left calf or ankle, never on the knee" |
+| 4 | `cobra-pose` | Arms nearly straight, high lift, head tipped back | "Keep the lift small… with your elbows bent. Keep your neck long and look at the floor slightly ahead"; alt says "chest gently lifted" |
+| 5 | `extended-side-angle` | Lower hand flat on the mat | "Keep your forearm on your thigh rather than reaching for the floor" |
+| 6 | `seated-forward-fold` | Straight legs, deeply rounded back, holding the feet | "Bend your knees slightly"; "keep your back long" |
+
+**7–8. Minor (not safety):** `mountain-pose` image shows feet together, steps say hip-width apart;
+`low-lunge` image shows arms overhead, steps say hands on the front thigh. Options: accept, show the
+SVG, or an owner-approved text tweak.
+
+Each choice is a small content change (seed and the pending migration) that AiDev makes only after you approve it; for Tree Pose, the Yoga Library hero image would follow your choice.
 after you approve the exact wording.
 
-## C. Per-practice review
+## C. New copy and labels that need your wording decision
+
+The redesigns added these strings. None is a medical claim, but wellness wording needs your
+sign-off (CLAUDE.md §5). Suggested replacements come from ux-policy-reviewer; nothing has been changed.
+
+| Where | Current | Concern | Suggested |
+|---|---|---|---|
+| `components/practice/yoga-library-hero.tsx` (Yoga Library hero) | "…for mobility, strength, balance and recovery." | "recovery" suggests rehabilitation | "…for mobility, strength, and balance." |
+| `components/home/home-hero.tsx` (Home hero) | "…calm your mind, and restore balance." | borderline restorative claim | "…and find a moment of calm." |
+| `app/breathwork/page.tsx`, `app/meditation/page.tsx` | "Choose a … practice for your current state." | implies state-based recommendations | "Choose a practice to explore." |
+| `components/home/routine-showcase.tsx` | "Create Routines"; "…and organize them into a simple routine" | implies several routines or reordering | "Build your Routine"; "…and add them to your Routine" |
+| `components/practice/meditation-library-hero.tsx`, `app/meditation/loading.tsx` | "guided meditations" | can suggest audio guidance | "meditation practices" (or keep "guided meditation practice descriptions") |
+| `components/practice/breathwork-browser.tsx`, `meditation-browser.tsx` | "Level:" pill | terminology is "Difficulty:"; pill looks like a filter but is static | "Difficulty:" with plain styling |
+
+## D. Per-practice review
 
 For each practice check: **Steps** are clear, safe, and beginner-friendly; **Safety** comes before
 the steps and says to stop if you feel pain; **Benefits** make no medical claim (no diagnose, treat,
@@ -114,7 +152,7 @@ cure, or prevent); **Image** matches the steps and the alt text; **Source** and 
 
 ### Yoga
 
-#### 1. Mountain Pose (`mountain-pose`)
+#### 1. Mountain Pose (`mountain-pose`) ⚠ image and text disagree (B)
 
 Difficulty: Beginner. Body focus: Full Body. Page: `/yoga/mountain-pose`
 
@@ -283,7 +321,7 @@ Difficulty: Beginner. Body focus: Legs, Hips. Page: `/yoga/triangle-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 9. Extended Side Angle (`extended-side-angle`)
+#### 9. Extended Side Angle (`extended-side-angle`) ⚠ image and text disagree (B)
 
 Difficulty: Intermediate. Body focus: Legs, Core. Page: `/yoga/extended-side-angle`
 
@@ -304,7 +342,7 @@ Difficulty: Intermediate. Body focus: Legs, Core. Page: `/yoga/extended-side-ang
 - [ ] Image
 - [ ] Source and license
 
-#### 10. Tree Pose (`tree-pose`)
+#### 10. Tree Pose (`tree-pose`) ⚠ image and text disagree (B)
 
 Difficulty: Beginner. Body focus: Legs, Core. Page: `/yoga/tree-pose`
 
@@ -367,7 +405,7 @@ Difficulty: Intermediate. Body focus: Legs, Hips. Page: `/yoga/high-lunge`
 - [ ] Image
 - [ ] Source and license
 
-#### 13. Low Lunge (`low-lunge`)
+#### 13. Low Lunge (`low-lunge`) ⚠ image and text disagree (B)
 
 Difficulty: Beginner. Body focus: Hips, Legs. Page: `/yoga/low-lunge`
 
@@ -472,7 +510,7 @@ Difficulty: Beginner. Body focus: Shoulders, Back. Page: `/yoga/puppy-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 18. Cobra Pose (`cobra-pose`)
+#### 18. Cobra Pose (`cobra-pose`) ⚠ image and text disagree (B)
 
 Difficulty: Beginner. Body focus: Back. Page: `/yoga/cobra-pose`
 
@@ -619,7 +657,7 @@ Difficulty: Beginner. Body focus: Hips. Page: `/yoga/butterfly-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 25. Seated Forward Fold (`seated-forward-fold`)
+#### 25. Seated Forward Fold (`seated-forward-fold`) ⚠ image and text disagree (B)
 
 Difficulty: Beginner. Body focus: Back, Legs. Page: `/yoga/seated-forward-fold`
 
