@@ -23,6 +23,10 @@ playwright/.cache/
 # Owner-provided source images for the image pipeline (Issues #56, #57); never committed
 /image-intake/
 
+# Owner-only local folders: design reference screenshots and replaced original images; never committed
+/design-reference/
+/old-images-backup/
+
 # OS and logs
 .DS_Store
 npm-debug.log*

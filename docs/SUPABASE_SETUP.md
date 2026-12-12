@@ -61,6 +61,31 @@ live Supabase on 2026-12-03. With both applied,
 `select type, count(*) from public.practices group by type;` shows Yoga 30, Breathwork 8,
 Meditation 3, and `npm run verify:supabase` passes.
 
+#### Pending: practice images (`20261209000000_practice_images.sql`, #56)
+
+**Proposed, not applied.** Only the owner reviews and applies it. It points all 41 practices at
+their WebP images in `public/images/practices/` and updates `image_alt` and `image_attribution`. It
+sets only those three columns: no schema, policy, or privilege change, and `is_placeholder` and every
+practice text column stay as they are. It runs in one transaction (`begin` … `commit`) and is safe to
+re-run. `supabase/seed.sql` and `supabase/seed/practices.json` already carry the same values, and a
+unit test keeps the three in sync.
+
+Apply it only after the release pull request that adds the WebP files is approved (the old SVGs stay
+in the repository, so the live site keeps working before and after). Two practice images
+(`figure-four-stretch`, `reclined-bound-angle`) are due to be replaced first, which also changes their
+alt text in this file; apply the updated file. Steps:
+
+1. Before: `select count(*) filter (where image_path like '%.svg') as svg, count(*) filter (where image_path like '%.webp') as webp from public.practices;`
+   should show `svg = 41`, `webp = 0`.
+2. Paste the whole file into a new SQL Editor query and click **Run** (test project first, then
+   production).
+3. After: the same query shows `svg = 0`, `webp = 41`;
+   `select count(*) from public.practices where is_placeholder;` still shows 41; and
+   `npm run verify:supabase` passes.
+
+Rollback: re-run the `image_path`, `image_alt`, and `image_attribution` values from the earlier
+content migrations (`.svg` paths), as described in the migration's header.
+
 ## 4. Find the two values
 
 In the Supabase dashboard, open **Project Settings** → **API** (or **Data API** / **API Keys**):
