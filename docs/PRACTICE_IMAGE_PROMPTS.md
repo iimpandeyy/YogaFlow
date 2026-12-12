@@ -575,11 +575,9 @@ WebP and displayed at 4:3 with `object-contain`. The "AI-generated visual" label
 and `supabase/migrations/20261204000000_pilot_practice_images.sql` is PROPOSED for the owner to
 apply.
 
-- Owner-approved exception (2026-12-04, POLICY §2): these 7 images are shown in full, including
-  text printed inside them (for example "Reduces Stress & Anxiety", "Calms the Nervous System",
-  "Improves Rest & Sleep", "Supports Spinal Health"). The printed statements are part of designed
-  visuals approved by the owner. They are not YogaFlow's own practice content, the app's practice
-  text and alt text make no such claims, and the general-wellness disclaimer (not medical advice)
-  remains on every page.
+- **Retired 2026-12-13.** The owner exception (2026-12-04, POLICY §2) that allowed these 7 pilot
+  images to be shown with text printed inside them no longer applies: the owner replaced all 7 on
+  2026-12-09 with photo-style images that contain no printed text, and the pilot migration above
+  was never applied (superseded by `20261209000000_practice_images.sql`).
 
 **Fallback.** Every SVG illustration stays in the repository as rollback and fallback (§9).
