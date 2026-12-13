@@ -11,6 +11,7 @@ import {
   parseWebpDimensions,
   WEBP_PRACTICE_TEST_MAX_BYTES,
 } from "@/scripts/image-pipeline.mjs";
+import { beforeContentCorrections } from "../fixtures/content-corrections";
 import {
   isPracticeImageSlug,
   PRACTICE_IMAGE_COLUMNS,
@@ -185,10 +186,13 @@ describe("Breathwork library expansion migration (Issue #51)", () => {
 
   it("inserts exactly those 5 slugs with values identical to the seed rows", () => {
     // Everything after the header comment is the same upsert that seed.sql uses for these rows,
-    // except the image columns, which the practice-image migration (Issue #56) later moved to WebP.
-    const expectedRows = newRows.map((row) =>
-      isPracticeImageSlug(row.slug) ? { ...row, ...PRE_WEBP_IMAGE_VALUES[row.slug] } : row,
-    );
+    // except the image columns, which the practice-image migration (Issue #56) later moved to WebP,
+    // and the text that the content-corrections migration later changed.
+    const expectedRows = newRows
+      .map(beforeContentCorrections)
+      .map((row) =>
+        isPracticeImageSlug(row.slug) ? { ...row, ...PRE_WEBP_IMAGE_VALUES[row.slug] } : row,
+      );
     expect(sql.slice(sql.indexOf("begin;"))).toBe(
       `begin;\n\n${buildUpsertSql(expectedRows)}\n\ncommit;\n`,
     );

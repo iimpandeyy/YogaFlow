@@ -126,7 +126,7 @@ update public.practices
 
 update public.practices
   set image_path = '/images/practices/cobra-pose.webp',
-      image_alt = 'AI-generated image of a man in Cobra Pose on a green mat, lying on his front with hands under his shoulders and chest gently lifted',
+      image_alt = 'AI-generated image of a man in Cobra Pose on a green mat, lying on his front with his hands on the mat, chest lifted high, and head tilted back',
       image_attribution = 'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)'
   where slug = 'cobra-pose';
 

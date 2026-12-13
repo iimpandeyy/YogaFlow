@@ -10,7 +10,19 @@ import {
   PRACTICE_TYPES,
   type PracticeRow,
 } from "@/lib/content/types";
-import { buildSeedSql, buildUpsertSql, readSeedRows, SEED_SQL_PATH } from "@/scripts/generate-seed";
+import {
+  buildSeedSql,
+  buildUpdateSql,
+  buildUpsertSql,
+  readSeedRows,
+  SEED_SQL_PATH,
+} from "@/scripts/generate-seed";
+import {
+  beforeContentCorrections,
+  CONTENT_CORRECTIONS_MIGRATION,
+  CONTENT_CORRECTIONS_ROLLBACK,
+  PRE_CORRECTION_VALUES,
+} from "../fixtures/content-corrections";
 import { isPracticeImageSlug, PRE_WEBP_IMAGE_VALUES } from "../fixtures/practice-images";
 
 /**
@@ -238,10 +250,13 @@ describe("Yoga Library expansion migration (Issue #50)", () => {
 
   it("inserts values identical to the seed rows and nothing else, in one transaction", () => {
     // tree-pose's image columns were later moved to its WebP image by the practice-image migration
-    // (Issue #56); this migration still carries its original SVG values.
-    const expectedRows = newRows.map((row) =>
-      isPracticeImageSlug(row.slug) ? { ...row, ...PRE_WEBP_IMAGE_VALUES[row.slug] } : row,
-    );
+    // (Issue #56), and some text by the content-corrections migration; this migration still
+    // carries the earlier values.
+    const expectedRows = newRows
+      .map(beforeContentCorrections)
+      .map((row) =>
+        isPracticeImageSlug(row.slug) ? { ...row, ...PRE_WEBP_IMAGE_VALUES[row.slug] } : row,
+      );
     expect(statements).toBe(`begin;\n\n${buildUpsertSql(expectedRows)}\n\ncommit;`);
   });
 
@@ -251,6 +266,60 @@ describe("Yoga Library expansion migration (Issue #50)", () => {
     expect(lower).not.toMatch(
       /\b(create|drop|alter|truncate|delete|grant|revoke|policy|security)\b/,
     );
+  });
+});
+
+describe("content corrections migration (owner approved 2026-12-13)", () => {
+  const read = (folder: string, name: string) =>
+    readFileSync(join(ROOT, "supabase", folder, name), "utf8").replaceAll("\r\n", "\n");
+  const sql = read("migrations", CONTENT_CORRECTIONS_MIGRATION);
+  const rollback = read("rollbacks", CONTENT_CORRECTIONS_ROLLBACK);
+  const bySlug = new Map(rows.map((row) => [row.slug, row]));
+  const slugs = rows.map((row) => row.slug).filter((slug) => slug in PRE_CORRECTION_VALUES);
+  const body = (text: string) => text.slice(text.indexOf("begin;"));
+  const TEXT_COLUMNS = ["summary", "caution", "instructions", "benefits", "source", "license"];
+
+  it("is marked as proposed and not applied, and keeps every practice a placeholder", () => {
+    expect(sql).toMatch(/PROPOSED\. NOT APPLIED\./);
+    expect(rollback).toMatch(/PROPOSED\. NOT APPLIED\./);
+    for (const row of rows) expect(row.is_placeholder).toBe(true);
+  });
+
+  it("sets exactly the changed columns to the seed values, and the rollback restores them", () => {
+    const forward = slugs.map((slug) => {
+      const row = bySlug.get(slug) as PracticeRow;
+      const columns = Object.keys(PRE_CORRECTION_VALUES[slug]) as (keyof PracticeRow)[];
+      return { slug, values: Object.fromEntries(columns.map((column) => [column, row[column]])) };
+    });
+    const back = slugs.map((slug) => ({ slug, values: PRE_CORRECTION_VALUES[slug] }));
+    expect(body(sql)).toBe(`begin;\n\n${buildUpdateSql(forward)}\n\ncommit;\n`);
+    expect(body(rollback)).toBe(`begin;\n\n${buildUpdateSql(back)}\n\ncommit;\n`);
+    for (const slug of slugs) {
+      const row = bySlug.get(slug) as PracticeRow;
+      for (const [column, before] of Object.entries(PRE_CORRECTION_VALUES[slug])) {
+        expect(TEXT_COLUMNS).toContain(column);
+        expect(row[column as keyof PracticeRow], `${slug}.${column}`).not.toEqual(before);
+      }
+    }
+  });
+
+  it("is content-only: text-column updates in one transaction, nothing else", () => {
+    for (const text of [sql, rollback]) {
+      const statements = body(text)
+        .replace(/'(?:[^']|'')*'/g, "''")
+        .toLowerCase();
+      expect(statements.match(/update public\.practices/g)).toHaveLength(slugs.length);
+      expect(statements).not.toMatch(
+        /\b(create|drop|alter|truncate|delete|insert|grant|revoke|policy|security|storage|auth|is_placeholder)\b/,
+      );
+    }
+  });
+
+  it("claims no human review, professional approval, or release permission", () => {
+    for (const row of rows) {
+      expect(row.source).toMatch(/not yet reviewed by a person/);
+      expect(row.license).toMatch(/^Not yet approved for public release/);
+    }
   });
 });
 

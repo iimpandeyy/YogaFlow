@@ -3,190 +3,105 @@
 Owner checklist for the final human review before public deployment (Issues #56, #57; POLICY
 content governance). Generated from `supabase/seed/practices.json` and `docs/image-provenance.json`
 on 2026-12-13. **Nothing here marks any practice as reviewed.** All 41 practices are still
-`is_placeholder = true`, with source "YogaFlow draft text (AI-written, not yet human-reviewed)" and license "Placeholder: not licensed for release until human review".
+`is_placeholder = true`, with source "Written for YogaFlow with AI assistance; not yet reviewed by a person." and license "Not yet approved for public release; pending review by the YogaFlow project owner.".
 
 How to use: tick each box only after you have checked it yourself. When a practice passes, tell
-AiDev which practices to mark reviewed and what source and license wording to use; AiDev then
-proposes a content migration for you to review and apply. AiDev never marks content reviewed.
+AiDev which practices to mark reviewed; AiDev then proposes a content migration for you to review
+and apply. AiDev never marks content reviewed, licensed, or approved for release.
 
-## A. Release-wide items
+## A. What still needs the owner
 
-- [ ] **Image provenance: confirm 34 entries** (table A1 below).
-- [ ] **Resolve eight image/instruction mismatches** (section B): two you reviewed, four more where the image shows what the safety text tells beginners to avoid (found by ux-policy-reviewer on 2026-12-13), and two minor ones. Nothing has been changed.
-- **Done (owner approved 2026-12-13):** the new Home and library copy and the "Level:" label now use the neutral wording in section C.
-- **Done by AiDev (not an owner check): POLICY §2 pilot exception retired** (2026-12-13, at your request). All 7 pilot practices now use the 2026-12-09 text-free images (verified: their recorded source hashes differ from the pilot originals).
-- [ ] **Source and license wording** to use for practices you approve (currently placeholder).
-- [ ] **Pending image migration** `supabase/migrations/20261209000000_practice_images.sql`
-      reviewed and approved for you to apply (see `docs/SUPABASE_SETUP.md`).
-- [ ] **Wording flagged earlier for your decision:** Garland and Tree "hands loosely joined";
-      Legs-Up-the-Wall caution and duration; Bridge head position; Chair "warms up the body";
-      Coherent Breathing ~5-second pacing; Gentle Alternate Nostril blocked-nose and hand lines;
-      Humming Breath mouth option; consistent Breathwork caution phrasing.
+- [ ] **Regenerate four images** that show what the safety text tells beginners to avoid, or the
+      wrong pose (section B, "Images to regenerate"). Until then they still show on the site.
+- [ ] **Approve the prepared text corrections** (section D). They are in the seed and in the
+      proposed `supabase/migrations/20261213000000_content_corrections.sql`, not yet applied.
+- [ ] **Confirm the "kept as written" items** in section D.
+- [ ] **Review each practice** (section E) and say which pass.
+- [ ] **Choose the post-review source and license wording** (section F).
+- [ ] **Apply the two proposed migrations** yourself, in order, after approving them
+      (`docs/SUPABASE_SETUP.md`): `20261209000000_practice_images.sql`, then
+      `20261213000000_content_corrections.sql`.
+- **Done 2026-12-13:** neutral Home and library wording (section C); POLICY §2 pilot exception
+  retired; provenance records corrected (A1).
 
-### A1. Image provenance entries
+### A1. Image provenance
 
-**Generator confirmed by the owner (2026-12-13):** all newly generated practice images were created
-with OpenAI ChatGPT image generation for YogaFlow. The 34 entries below now say so. They also say
-plainly what is **not** known: `generated_on` (2026-12-09) is the date each source file reached
-`image-intake/` (file timestamps 05:48–06:46 that day), not a confirmed generation date; ChatGPT
-does not show a model version; and the prompt text was not recorded (these images do not follow the
-`docs/PRACTICE_IMAGE_PROMPTS.md` prompts).
+**Owner confirmed (2026-12-13):** the new images were generated with OpenAI ChatGPT image
+generation for YogaFlow. `generated_on` stays **2026-12-09**, recorded as the date the source files
+reached `image-intake/` (file timestamps 05:48–06:46), because the actual generation date has not
+been confirmed. `prompt` is **"not recorded"** on all 43 entries (the 9 that said "manifest" were
+changed at the owner's instruction). `model_version` is "not exposed in chat". No date or model
+version was invented.
 
-- [ ] **Still to confirm:** may `generated_on: 2026-12-09` stand as the generation date for these 34,
-      or should each carry a different date you recorded?
-- [ ] **Your own 9 entries** (`belly-breathing`, `body-scan-meditation`, `box-breathing`, `downward-facing-dog`, `home-hero-desktop`, `home-hero-mobile`, `mountain-pose`, `tree-pose`, `warrior-ii`) say `prompt: "manifest"`. Please confirm, or AiDev changes them to "not recorded" like the others.
+- [ ] Nothing more to confirm unless you have the actual generation dates; if so, tell AiDev.
 
-| Entry | Source file | Generated on | Generator | Source SHA-256 (first 12) | Confirmed |
-|---|---|---|---|---|---|
-| `alternate-nostril-breathing` | `alternate-nostril-breathing.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `dadf01788a83` | [ ] |
-| `breath-awareness-meditation` | `breath-awareness-meditation.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `c09d4abce9a9` | [ ] |
-| `bridge-pose` | `bridge-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `e44f9c849243` | [ ] |
-| `butterfly-pose` | `butterfly-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `986b8d429a39` | [ ] |
-| `cat-cow` | `cat-cow.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `343f4c4668b4` | [ ] |
-| `chair-pose` | `chair-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `d9dfb5a7c5da` | [ ] |
-| `childs-pose` | `childs-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `f2b4cc1b1919` | [ ] |
-| `cobra-pose` | `cobra-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `ae0dc1f35355` | [ ] |
-| `coherent-breathing` | `coherent-breathing.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `4d55876df1d2` | [ ] |
-| `easy-pose` | `easy-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `ca689b7c0dd2` | [ ] |
-| `equal-breathing` | `equal-breathing.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `db49b8d274c8` | [ ] |
-| `extended-exhale-breathing` | `extended-exhale-breathing.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `536fd1863b35` | [ ] |
-| `extended-side-angle` | `extended-side-angle.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `b115235723e9` | [ ] |
-| `figure-four-stretch` | `figure-four-stretch.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `ea845ac9ac0c` | [ ] |
-| `garland-pose` | `garland-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `7dae04badc52` | [ ] |
-| `gate-pose` | `gate-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `e84b6bd9b665` | [ ] |
-| `half-split` | `half-split.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `5fb78d4aa499` | [ ] |
-| `happy-baby` | `happy-baby.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `253ea09620bb` | [ ] |
-| `high-lunge` | `high-lunge.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `37752e7bb087` | [ ] |
-| `humming-breath` | `humming-breath.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `46d5a0e5664f` | [ ] |
-| `legs-up-the-wall` | `legs-up-the-wall.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `1b9d354d8116` | [ ] |
-| `locust-pose` | `locust-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `2c6ba29b2ec1` | [ ] |
-| `loving-kindness-meditation` | `loving-kindness-meditation.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `08308135b9b4` | [ ] |
-| `low-lunge` | `low-lunge.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `2f5219915b06` | [ ] |
-| `plank-pose` | `plank-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `70df185f2649` | [ ] |
-| `puppy-pose` | `puppy-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `b54a1d9413d0` | [ ] |
-| `reclined-bound-angle` | `reclined-bound-angle.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `98c0d3900a36` | [ ] |
-| `seated-forward-fold` | `seated-forward-fold.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `0d737a718e0c` | [ ] |
-| `sphinx-pose` | `sphinx-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `314f24644788` | [ ] |
-| `staff-pose` | `staff-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `474c303b5f8a` | [ ] |
-| `supine-twist` | `supine-twist.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `e7656f569f8a` | [ ] |
-| `three-part-breath` | `three-part-breath.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `5a9bc948c90d` | [ ] |
-| `triangle-pose` | `triangle-pose.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `be632dfdb23d` | [ ] |
-| `warrior-i` | `warrior-i.png` (1448×1086) | 2026-12-09 | OpenAI ChatGPT image generation | `14d2c13101f7` | [ ] |
+Entries added by AiDev (34): `alternate-nostril-breathing`, `breath-awareness-meditation`, `bridge-pose`, `butterfly-pose`, `cat-cow`, `chair-pose`, `childs-pose`, `cobra-pose`, `coherent-breathing`, `easy-pose`, `equal-breathing`, `extended-exhale-breathing`, `extended-side-angle`, `figure-four-stretch`, `garland-pose`, `gate-pose`, `half-split`, `happy-baby`, `high-lunge`, `humming-breath`, `legs-up-the-wall`, `locust-pose`, `loving-kindness-meditation`, `low-lunge`, `plank-pose`, `puppy-pose`, `reclined-bound-angle`, `seated-forward-fold`, `sphinx-pose`, `staff-pose`, `supine-twist`, `three-part-breath`, `triangle-pose`, `warrior-i`.
 
-## B. Image and instruction mismatches to resolve
+Entries you recorded (9): `belly-breathing`, `body-scan-meditation`, `box-breathing`, `downward-facing-dog`, `home-hero-desktop`, `home-hero-mobile`, `mountain-pose`, `tree-pose`, `warrior-ii`.
 
-**Summary and recommendation (2026-12-13).** The owner prefers to keep the realistic images wherever
-they are accurate and safe. Nothing below is applied; no image is replaced until the owner decides.
+## B. Image and instruction mismatches
 
-| # | Practice | Image file | Image shows | Instructions say | Safety-relevant | Recommendation |
-|---|---|---|---|---|---|---|
-| 1 | Figure Four Stretch | `figure-four-stretch.webp` | Seated, ankle over the opposite knee, hugging the shin | Lie on your back | No (both are safe variations) | **Keep image**; change text to the seated variation (wording below, needs approval) |
-| 2 | Reclined Bound Angle | `reclined-bound-angle.webp` | Knees dropped to one side, arms wide (a supine twist) | Soles together, knees falling open | No, but it shows the wrong pose (duplicates Supine Twist) | **Regenerate**; until then show the SVG |
-| 3 | Tree Pose (also Yoga Library hero) | `tree-pose.webp` | Raised foot at knee height | Calf or ankle, "never on the knee" | **Yes** | **Regenerate** with foot on calf or ankle; until then show the SVG |
-| 4 | Cobra Pose | `cobra-pose.webp` | Arms nearly straight, high lift, head tipped back | Small lift, elbows bent, neck long | **Yes** | **Regenerate** as a low cobra; until then show the SVG |
-| 5 | Extended Side Angle (Intermediate) | `extended-side-angle.webp` | Lower hand flat on the mat | Forearm on thigh, "rather than reaching for the floor" | Yes (deeper variation) | **Keep image**; change text to offer the hand-down variation after the forearm option (wording below) |
-| 6 | Seated Forward Fold (Beginner) | `seated-forward-fold.webp` | Straight legs, deeply rounded back, holding the feet | Knees bent slightly, back long | **Yes** | **Regenerate** with soft knees and a long back; until then show the SVG |
-| 7 | Mountain Pose | `mountain-pose.webp` | Feet together | Feet hip-width apart | No | **Keep image**; step 1: "Stand with your feet together or hip-width apart." |
-| 8 | Low Lunge | `low-lunge.webp` | Arms raised overhead | Hands on the front thigh | No | **Keep image**; step 3: "Lift your upper body and rest your hands on your right thigh, or reach your arms overhead if you feel steady." |
+The owner keeps the realistic images. No image was replaced with an SVG illustration.
 
-Proposed text for #5 (Extended Side Angle) caution: "Rest your forearm on your thigh; place your
-hand on a block or the floor only if that feels easy. Shorten your stance if it feels too deep. Lower
-your top arm if your shoulder tires. Stop if you feel pain." Step 3 adds: "…or, if it feels easy,
-lower your right hand to a block or the floor outside your right foot."
+### Text changed to match the kept image (prepared, awaiting your approval)
 
-Details for each follow.
+Each change keeps every safety cue and adds only the variation the image shows.
 
-You reviewed both images and approved their visual quality; they are kept and not regenerated. The
-written instructions were **not** changed. Both mismatches are genuine:
-
-**1. Figure Four Stretch (`figure-four-stretch`).** The image shows a **seated** figure four (sitting
-upright, one ankle over the opposite knee, hands holding the shin). The summary and all five steps
-describe the **lying** version ("Lie on your back…", "Keep your head and shoulders relaxed on the mat").
-The alt text already describes the image accurately. Safe options:
-
-- **(a) Recommended: adopt the seated variation in the text** so the image, alt text, and steps agree.
-  Proposed wording for your approval (beginner-friendly; safety still before the steps; stop-if-pain kept):
-  - Summary: "A seated hip opener, with one ankle crossed over the opposite knee."
-  - Safety: "Sit on a folded blanket or cushion if sitting upright is hard. Keep your bottom foot on the
-    floor and flex the foot of your crossed leg. Stop if you feel pain in your knees, hips, or back."
-  - Steps: 1. Sit on the mat with your knees bent and your feet flat on the floor. 2. Cross your right
-    ankle over your left knee and let your right knee open to the side. 3. Sit tall and hold your right
-    shin, or place your hands on the mat behind you for support. 4. Stay here, or gently draw your left
-    foot a little closer to you for a deeper stretch. 5. Breathe for five to eight breaths, then uncross
-    your legs and repeat on the other side.
-- (b) Keep the lying text and show the original SVG illustration (`figure-four-stretch.svg`, which
-  shows the lying version) for this practice.
-
-Reviewer notes (ux-policy-reviewer) on option (a): the image shows the lower knee hugged close to the chest, a deeper
-variation than step 3, so adding "only as far as feels comfortable" may help; the image shows a
-relaxed, pointed foot, so "flex the foot of your crossed leg" still will not match; and the proposed
-caution adds "back" to the stop line, which is new safety wording. **Option (b) adds no new safety
-wording and is the lowest-risk choice.**
-
-**2. Reclined Bound Angle (`reclined-bound-angle`).** The image shows the knees **lowered to one side
-with arms out wide**: a supine twist, the same position as the Supine Twist image. The text describes
-soles together with both knees falling open to the sides. A text change cannot make these agree
-without turning this practice into a duplicate of Supine Twist. Safe options:
-
-- **(a) Recommended: show the original SVG illustration** `/images/practices/reclined-bound-angle.svg`
-  for this practice (it matches the text; its earlier alt text was "Illustration of a person in
-  Reclined Bound Angle, lying on the back with soles together and knees open, one knee resting on a
-  cushion"). The approved WebP stays in the repository and in your originals for later use.
-- (b) Keep the image and accept the mismatch (not recommended: a beginner would see a twist while
-  reading about a hip opener).
-
-**3–6. Images that show what the safety text tells beginners to avoid** (found by ux-policy-reviewer,
-confirmed by AiDev on 2026-12-13). Changing the text to match these images would drop a beginner
-safety cue, so that is **not recommended**. Options per practice: **(a) recommended: show the original
-SVG illustration** (it matches the text), (b) regenerate the image, or (c) keep it and accept the
-contradiction (not recommended).
-
-| # | Practice | Image shows | Text says |
+| # | Practice | Image shows | Change in the seed and the content-corrections migration |
 |---|---|---|---|
-| 3 | `tree-pose` (also the Yoga Library hero) | Raised foot resting at knee height on the inner thigh | "place your right foot on your inner left calf or ankle, never on the knee" |
-| 4 | `cobra-pose` | Arms nearly straight, high lift, head tipped back | "Keep the lift small… with your elbows bent. Keep your neck long and look at the floor slightly ahead"; alt says "chest gently lifted" |
-| 5 | `extended-side-angle` | Lower hand flat on the mat | "Keep your forearm on your thigh rather than reaching for the floor" |
-| 6 | `seated-forward-fold` | Straight legs, deeply rounded back, holding the feet | "Bend your knees slightly"; "keep your back long" |
+| 1 | Figure Four Stretch | Seated, hugging the lower shin | Seated variation. Caution keeps "bottom foot on the floor", "flex the foot", adds "Draw your knee in only as far as feels comfortable" and "back" to the stop line. |
+| 5 | Extended Side Angle | Hand on the floor | Forearm on the thigh stays the first option; hand to a block or the floor "only if that feels easy". |
+| 7 | Mountain Pose | Feet together | Step 1: "Stand with your feet together or hip-width apart." |
+| 8 | Low Lunge | Arms overhead | Step 3 adds "or reach your arms overhead if you feel steady." |
 
-**7–8. Minor (not safety):** `mountain-pose` image shows feet together, steps say hip-width apart;
-`low-lunge` image shows arms overhead, steps say hands on the front thigh. Options: accept, show the
-SVG, or an owner-approved text tweak.
+Note for #1: the image shows a pointed foot, so "flex the foot of your crossed leg" (a knee-safety
+cue, kept) still differs from the picture.
 
-Each choice is a small content change (seed and the pending migration) that AiDev makes only after you approve it; for Tree Pose, the Yoga Library hero image would follow your choice.
-after you approve the exact wording.
+### Images to regenerate (safety-relevant or wrong pose)
 
-## C. New copy and labels (owner approved and applied 2026-12-13)
+The text keeps its safety instructions; the image must change. Same style as the rest of the set
+(same man, beige tank top, olive trousers, green mat, sunlit studio with plants; no text, logos,
+arrows, or overlays), 4:3 landscape at least 1448×1086, whole body in frame, slightly elevated
+three-quarter view. Save as `image-intake/<slug>.png`.
 
-The redesigns added these strings. None is a medical claim, but wellness wording needs your
-sign-off (CLAUDE.md §5). The owner approved ux-policy-reviewer's neutral wording on 2026-12-13 and it is now applied (Home hero reads "A simple space to build strength and find a moment of calm.", which drops a repeated "calm"). The "Difficulty:" label keeps its approved styling.
-
-| Where | Current | Concern | Suggested |
+| Practice | File | Now shows | The new image must show |
 |---|---|---|---|
-| `components/practice/yoga-library-hero.tsx` (Yoga Library hero) | "…for mobility, strength, balance and recovery." | "recovery" suggests rehabilitation | "…for mobility, strength, and balance." |
-| `components/home/home-hero.tsx` (Home hero) | "…calm your mind, and restore balance." | borderline restorative claim | "…and find a moment of calm." |
-| `app/breathwork/page.tsx`, `app/meditation/page.tsx` | "Choose a … practice for your current state." | implies state-based recommendations | "Choose a practice to explore." |
-| `components/home/routine-showcase.tsx` | "Create Routines"; "…and organize them into a simple routine" | implies several routines or reordering | "Build your Routine"; "…and add them to your Routine" |
-| `components/practice/meditation-library-hero.tsx`, `app/meditation/loading.tsx` | "guided meditations" | can suggest audio guidance | "meditation practices" (or keep "guided meditation practice descriptions") |
-| `components/practice/breathwork-browser.tsx`, `meditation-browser.tsx` | "Level:" pill | terminology is "Difficulty:"; pill looks like a filter but is static | "Difficulty:" with plain styling |
+| Tree Pose (also the Yoga Library hero) | `tree-pose.png` | Raised foot pressed at knee height | Standing on the left leg; the right sole resting on the **inner left calf (below the knee) or ankle**, toes may touch the floor; right knee turned out; hands on the hips or loosely together at the chest; tall, relaxed posture. |
+| Cobra Pose | `cobra-pose.png` | Arms nearly straight, high lift, head tipped back | Lying on the belly, legs long, tops of the feet on the mat; hands under the shoulders with **elbows bent and close to the body**; chest lifted **a small way**, hips on the mat; **neck long, eyes looking at the floor slightly ahead**. |
+| Seated Forward Fold | `seated-forward-fold.png` | Straight legs, deeply rounded back | Seated with legs forward and **knees clearly bent**, feet flexed (optional folded blanket under the hips); folding forward from the hips with a **long back**, hands resting on the shins; head in line with the spine. |
+| Reclined Bound Angle | `reclined-bound-angle.png` | Knees dropped to one side (a twist, same as Supine Twist) | Lying on the back, **soles of the feet together, both knees falling open evenly** to the sides (optional cushion under each knee); arms by the sides or hands on the belly; head resting on the mat. |
 
-## D. Text findings from the full review (2026-12-13)
+Then add their entries to `image-intake/provenance.json` (generator; the generation date only if you
+know it) and tell AiDev. AiDev runs `npm run images:prepare -- --check --only
+tree-pose,cobra-pose,seated-forward-fold,reclined-bound-angle`, converts them, updates the alt
+text, provenance, and the pending image migration, and shows you the result before anything is
+merged. The Cobra alt text now describes the current image accurately (high lift, head tilted back)
+and will change with the new image.
 
-AiDev read all 41 practices in full. Only these need a correction or your explicit approval; every
-other practice reads as clear, beginner-appropriate, with safety before the steps and a stop line.
+## C. New Home and library copy (owner approved; applied 2026-12-13)
 
-| Group | Practice | Finding | Type | Proposed |
-|---|---|---|---|---|
-| Meditation | `loving-kindness-meditation` | Step 5 says "before opening your eyes", but no step says to close them. | Correction | Step 1: "Sit comfortably, close your eyes or soften your gaze, and take a few slow, easy breaths." |
-| Breathwork | `belly-breathing`, `box-breathing`, `extended-exhale-breathing` | Caution lists fewer warning signs than the other 5 ("lightheaded or uncomfortable" / "lightheaded or short of breath"). | Approval | Use "If you feel lightheaded, dizzy, or short of breath, return to your normal breathing." in all 8. |
-| Breathwork | `coherent-breathing` | "about five seconds" per breath is a fixed pace (the caution already offers shorter breaths). | Approval | Keep, or "about four to six seconds". |
-| Breathwork | `humming-breath` | Mouth-breathing option in step 2. | Approval | Keep. |
-| Breathwork | `alternate-nostril-breathing` | Blocked-nose line and hand instructions. | Approval | Keep. |
-| Breathwork (images) | `coherent-breathing`, `equal-breathing`, `three-part-breath`, `humming-breath` (also `extended-exhale-breathing`) | Images carry graphic overlays (arrows, glowing waves, rings); the image guidelines ask for none. Not text or claims. | Approval | Keep (owner-approved visuals) or regenerate later. |
-| Yoga | `legs-up-the-wall` | "one to five minutes" duration. | Approval | Keep. |
-| Yoga | `chair-pose` | Benefit "warms up the body". | Approval | Keep, or "builds strength in the legs and core". |
-| Yoga | `bridge-pose` | "do not turn your head while your hips are lifted". | Approval | Keep (a standard neck-safety cue). |
-| Yoga | `downward-facing-dog` | Caution says "Bend your knees generously and let your heels stay lifted"; the image shows nearly straight legs. Step 4 allows "as much as you need". | Approval | Keep, or add "if your legs feel tight" to the caution. |
-| All | 41 practices | Source "AI-written, not yet human-reviewed" and license "Placeholder: not licensed for release until human review". | Owner decision | Tell AiDev the wording for each practice you approve. |
+Applied as ux-policy-reviewer suggested: "mobility, strength, and balance" (Yoga Library hero);
+"A simple space to build strength and find a moment of calm." (Home hero; drops a repeated "calm");
+"Choose a breath practice to explore." and "Choose a meditation practice to explore."; "Build your
+Routine" and "add them to your Routine"; "meditation practices"; "Difficulty:" instead of "Level:".
+No visual design changed.
+
+## D. Text findings from the full review of all 41 practices
+
+| Group | Practice | Finding | Status |
+|---|---|---|---|
+| Meditation | Loving-Kindness Meditation | Step 5 said "before opening your eyes" but no step said to close them. | **Applied (owner approved):** step 1 "Sit comfortably, close your eyes or soften your gaze, and take a few slow, easy breaths." |
+| Breathwork | All 8 | Cautions listed different warning signs; three omitted "dizzy". | **Applied (owner approved):** every caution now says "If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing." and still ends "Stop if you feel pain or unwell." |
+| Yoga | Chair Pose | Benefit "warms up the body" is vague. | **Prepared:** "Builds strength in the legs and core." |
+| Yoga | Figure Four, Extended Side Angle, Mountain, Low Lunge | Image mismatches. | **Prepared** (section B). |
+| Breathwork | Coherent Breathing | "about five seconds" pace. | **Kept as written:** accurate for this practice; the caution already offers shorter breaths. |
+| Breathwork | Humming Breath | Mouth-breathing option. | **Kept as written:** a neutral comfort option. |
+| Breathwork | Gentle Alternate Nostril Breathing | Blocked-nose line; hand instructions. | **Kept as written:** a sensible skip cue; either hand allowed. |
+| Breathwork | Coherent, Equal, Three-Part, Humming, Extended Exhale | Images carry soft overlays (rings, waves, arrows). | **Kept** (owner-approved visuals); not text or claims. |
+| Yoga | Legs-Up-the-Wall | "one to five minutes"; "pain, tingling, or dizziness". | **Kept as written:** a gentle range and a clear stop cue. |
+| Yoga | Bridge Pose | "do not turn it while your hips are lifted". | **Kept as written:** a neck-safety cue. |
+| Yoga | Downward-Facing Dog | Caution says bend the knees; the image shows nearly straight legs. | **Kept as written:** a beginner safety cue (owner: keep Yoga safety instructions). |
+| Yoga | Garland and Tree | "hands loosely joined". | **Kept as written:** neutral description. |
 
 ## E. Per-practice review
 
@@ -197,14 +112,14 @@ cure, or prevent); **Image** matches the steps and the alt text; **Source** and 
 
 ### Yoga
 
-#### 1. Mountain Pose (`mountain-pose`) ⚠ image and text disagree (B)
+#### 1. Mountain Pose (`mountain-pose`) ✎ text changed to match the image (B)
 
 Difficulty: Beginner. Body focus: Full Body. Page: `/yoga/mountain-pose`
 
 - Summary: A steady standing pose that builds awareness of posture and balance.
 - Safety: Keep your knees soft rather than locked. If you feel dizzy or unsteady, stand near a wall or a chair for support. Stop if you feel pain.
 - Steps:
-  1. Stand with your feet hip-width apart.
+  1. Stand with your feet together or hip-width apart.
   2. Spread your toes and press evenly through both feet.
   3. Lengthen through the top of your head and relax your shoulders away from your ears.
   4. Let your arms hang naturally with your palms facing forward or in toward your body.
@@ -366,16 +281,16 @@ Difficulty: Beginner. Body focus: Legs, Hips. Page: `/yoga/triangle-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 9. Extended Side Angle (`extended-side-angle`) ⚠ image and text disagree (B)
+#### 9. Extended Side Angle (`extended-side-angle`) ✎ text changed to match the image (B)
 
 Difficulty: Intermediate. Body focus: Legs, Core. Page: `/yoga/extended-side-angle`
 
 - Summary: A wide standing pose with the front knee bent, the forearm resting on the thigh, and the top arm reaching long.
-- Safety: Keep your forearm on your thigh rather than reaching for the floor, and shorten your stance if it feels too deep. Lower your top arm if your shoulder tires. Stop if you feel pain.
+- Safety: Rest your forearm on your thigh, and lower your hand to a block or the floor only if that feels easy. Shorten your stance if it feels too deep. Lower your top arm if your shoulder tires. Stop if you feel pain.
 - Steps:
   1. Stand with your feet wide apart and turn your right foot to point forward along the mat.
   2. Bend your right knee so it points over your right ankle, keeping your back leg straight.
-  3. Lean your upper body toward your right leg and rest your right forearm on your right thigh.
+  3. Lean your upper body toward your right leg and rest your right forearm on your right thigh, or, if it feels easy, lower your right hand to a block or the floor beside your right foot.
   4. Reach your left arm up and over your ear so your body makes one long line from your back foot to your fingertips.
   5. Breathe for three to five breaths, then press into your feet to come up and repeat on the other side.
 - Benefits: Builds strength in the legs and stretches the sides of the body.
@@ -387,7 +302,7 @@ Difficulty: Intermediate. Body focus: Legs, Core. Page: `/yoga/extended-side-ang
 - [ ] Image
 - [ ] Source and license
 
-#### 10. Tree Pose (`tree-pose`) ⚠ image and text disagree (B)
+#### 10. Tree Pose (`tree-pose`) ⚠ image to regenerate (B)
 
 Difficulty: Beginner. Body focus: Legs, Core. Page: `/yoga/tree-pose`
 
@@ -420,7 +335,7 @@ Difficulty: Beginner. Body focus: Legs, Core. Page: `/yoga/chair-pose`
   3. Lean your upper body slightly forward and keep your back long.
   4. Raise your arms forward and up alongside your ears, or keep your hands on your hips.
   5. Breathe for three to five breaths, then press into your feet to stand up.
-- Benefits: Builds strength in the legs and core and warms up the body.
+- Benefits: Builds strength in the legs and core.
 - Image: `/images/practices/chair-pose.webp`, alt: "AI-generated image of a man in Chair Pose on a green mat, knees bent and hips back as if sitting, with arms raised overhead"
 
 - [ ] Steps
@@ -450,7 +365,7 @@ Difficulty: Intermediate. Body focus: Legs, Hips. Page: `/yoga/high-lunge`
 - [ ] Image
 - [ ] Source and license
 
-#### 13. Low Lunge (`low-lunge`) ⚠ image and text disagree (B)
+#### 13. Low Lunge (`low-lunge`) ✎ text changed to match the image (B)
 
 Difficulty: Beginner. Body focus: Hips, Legs. Page: `/yoga/low-lunge`
 
@@ -459,7 +374,7 @@ Difficulty: Beginner. Body focus: Hips, Legs. Page: `/yoga/low-lunge`
 - Steps:
   1. Start on your hands and knees and step your right foot forward between your hands.
   2. Lower your left knee to the mat and slide it back a little.
-  3. Lift your upper body and rest your hands on your right thigh.
+  3. Lift your upper body and rest your hands on your right thigh, or reach your arms overhead if you feel steady.
   4. Let your hips move gently forward until you feel a stretch at the front of your left hip.
   5. Breathe for three to five breaths, then step back to your hands and knees and repeat on the other side.
 - Benefits: A gentle stretch for the hips and the front of the legs.
@@ -555,7 +470,7 @@ Difficulty: Beginner. Body focus: Shoulders, Back. Page: `/yoga/puppy-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 18. Cobra Pose (`cobra-pose`) ⚠ image and text disagree (B)
+#### 18. Cobra Pose (`cobra-pose`) ⚠ image to regenerate (B)
 
 Difficulty: Beginner. Body focus: Back. Page: `/yoga/cobra-pose`
 
@@ -568,7 +483,7 @@ Difficulty: Beginner. Body focus: Back. Page: `/yoga/cobra-pose`
   4. Breathe in and lift your head and chest a small way, using your back more than your arms.
   5. Hold for a few breaths, then slowly lower your chest to the mat.
 - Benefits: Brings gentle movement to the spine and opens the front of the chest.
-- Image: `/images/practices/cobra-pose.webp`, alt: "AI-generated image of a man in Cobra Pose on a green mat, lying on his front with hands under his shoulders and chest gently lifted"
+- Image: `/images/practices/cobra-pose.webp`, alt: "AI-generated image of a man in Cobra Pose on a green mat, lying on his front with his hands on the mat, chest lifted high, and head tilted back"
 
 - [ ] Steps
 - [ ] Safety
@@ -702,7 +617,7 @@ Difficulty: Beginner. Body focus: Hips. Page: `/yoga/butterfly-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 25. Seated Forward Fold (`seated-forward-fold`) ⚠ image and text disagree (B)
+#### 25. Seated Forward Fold (`seated-forward-fold`) ⚠ image to regenerate (B)
 
 Difficulty: Beginner. Body focus: Back, Legs. Page: `/yoga/seated-forward-fold`
 
@@ -744,17 +659,17 @@ Difficulty: Beginner. Body focus: Back. Page: `/yoga/supine-twist`
 - [ ] Image
 - [ ] Source and license
 
-#### 27. Figure Four Stretch (`figure-four-stretch`) ⚠ image and steps disagree (B)
+#### 27. Figure Four Stretch (`figure-four-stretch`) ✎ text changed to match the image (B)
 
 Difficulty: Beginner. Body focus: Hips. Page: `/yoga/figure-four-stretch`
 
-- Summary: A hip opener lying on the back, with one ankle crossed over the opposite knee.
-- Safety: Keep your bottom foot on the floor to make the stretch lighter. Flex the foot of your crossed leg. Stop if you feel pain in your knees or hips.
+- Summary: A seated hip opener, with one ankle crossed over the opposite knee.
+- Safety: Sit on a folded blanket or cushion if sitting upright is hard. Keep your bottom foot on the floor and flex the foot of your crossed leg. Draw your knee in only as far as feels comfortable. Stop if you feel pain in your knees, hips, or back.
 - Steps:
-  1. Lie on your back with your knees bent and your feet flat on the mat.
+  1. Sit on your mat with your knees bent and your feet flat on the floor.
   2. Cross your right ankle over your left knee and let your right knee open to the side.
-  3. Stay here, or hold the back of your left thigh and draw it gently toward you.
-  4. Keep your head and shoulders relaxed on the mat.
+  3. Sit tall and hold your left shin, or place your hands on the mat behind you for support.
+  4. Stay here, or gently draw your left knee toward your chest, only as far as feels comfortable.
   5. Breathe for five to eight breaths, then uncross your legs and repeat on the other side.
 - Benefits: A gentle stretch for the hips and the outer legs.
 - Image: `/images/practices/figure-four-stretch.webp`, alt: "AI-generated image of a man sitting on a green mat in a seated Figure Four Stretch, one ankle crossed over the opposite knee and hands holding the shin"
@@ -786,7 +701,7 @@ Difficulty: Beginner. Body focus: Hips. Page: `/yoga/happy-baby`
 - [ ] Image
 - [ ] Source and license
 
-#### 29. Reclined Bound Angle (`reclined-bound-angle`) ⚠ image and steps disagree (B)
+#### 29. Reclined Bound Angle (`reclined-bound-angle`) ⚠ image to regenerate (B)
 
 Difficulty: Beginner. Body focus: Hips. Page: `/yoga/reclined-bound-angle`
 
@@ -836,7 +751,7 @@ Difficulty: Beginner. Body focus: Legs. Page: `/yoga/legs-up-the-wall`
 Difficulty: Beginner. Page: `/breathwork/belly-breathing`
 
 - Summary: A simple breathing practice that brings attention to the rise and fall of the belly.
-- Safety: Keep the breath gentle and never force it. If you feel lightheaded or uncomfortable, return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Keep the breath gentle and never force it. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit comfortably or lie on your back with your knees bent.
   2. Place one hand on your chest and the other on your belly.
@@ -857,7 +772,7 @@ Difficulty: Beginner. Page: `/breathwork/belly-breathing`
 Difficulty: Beginner. Page: `/breathwork/box-breathing`
 
 - Summary: A steady breathing pattern of four equal parts: breathe in, hold, breathe out, hold.
-- Safety: Shorten the counts or skip the holds if they feel uncomfortable. If you feel lightheaded or short of breath, return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Shorten the counts or skip the holds if they feel uncomfortable. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit upright in a comfortable position and relax your shoulders.
   2. Breathe in through your nose for a slow count of four.
@@ -879,7 +794,7 @@ Difficulty: Beginner. Page: `/breathwork/box-breathing`
 Difficulty: Beginner. Page: `/breathwork/extended-exhale-breathing`
 
 - Summary: A relaxed breathing practice in which each breath out is a little longer than the breath in.
-- Safety: Choose counts that feel easy for you. If you feel lightheaded or short of breath, return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Choose counts that feel easy for you. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit or lie down comfortably and let your breathing settle.
   2. Breathe in through your nose for a count of three.
@@ -900,7 +815,7 @@ Difficulty: Beginner. Page: `/breathwork/extended-exhale-breathing`
 Difficulty: Beginner. Page: `/breathwork/coherent-breathing`
 
 - Summary: A slow, even breathing rhythm, also called resonant breathing, in which each breath in and out lasts about five seconds.
-- Safety: Choose a pace that feels easy, and use shorter breaths if the longer ones feel like effort. If you feel lightheaded, dizzy, or short of breath, return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Choose a pace that feels easy, and use shorter breaths if the longer ones feel like effort. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit comfortably or lie down and let your shoulders relax.
   2. Breathe in gently through your nose for about five seconds.
@@ -921,7 +836,7 @@ Difficulty: Beginner. Page: `/breathwork/coherent-breathing`
 Difficulty: Beginner. Page: `/breathwork/equal-breathing`
 
 - Summary: A simple breathing pattern in which each breath in and each breath out lasts for the same count of four, with no holds.
-- Safety: Use a shorter count if four feels like effort, and never force the breath. If you feel lightheaded, dizzy, or short of breath, return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Use a shorter count if four feels like effort, and never force the breath. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit upright in a comfortable position and relax your shoulders.
   2. Breathe in through your nose for a slow count of four.
@@ -942,7 +857,7 @@ Difficulty: Beginner. Page: `/breathwork/equal-breathing`
 Difficulty: Beginner. Page: `/breathwork/three-part-breath`
 
 - Summary: A gentle breathing practice that fills the belly, ribs, and chest in turn, then empties them in reverse.
-- Safety: Keep each part small and easy, and never force the breath. If you feel lightheaded, dizzy, or short of breath, return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Keep each part small and easy, and never force the breath. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit comfortably with a tall, relaxed spine, or lie on your back with your knees bent.
   2. Breathe in slowly through your nose and let your belly gently rise.
@@ -963,7 +878,7 @@ Difficulty: Beginner. Page: `/breathwork/three-part-breath`
 Difficulty: Beginner. Page: `/breathwork/alternate-nostril-breathing`
 
 - Summary: A slow, easy breathing practice that moves the breath between the left and right nostrils, with no breath holding.
-- Safety: Keep the breath slow and easy, never force it, and do not hold the breath. If your nose feels blocked, skip this practice for now and breathe normally. If you feel lightheaded, dizzy, or short of breath, return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Keep the breath slow and easy, never force it, and do not hold the breath. If your nose feels blocked, skip this practice for now and breathe normally. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit upright in a comfortable position. These steps use the right hand, but use whichever hand is comfortable, and rest the other hand in your lap.
   2. Gently close your right nostril with your right thumb and breathe in slowly through your left nostril.
@@ -984,7 +899,7 @@ Difficulty: Beginner. Page: `/breathwork/alternate-nostril-breathing`
 Difficulty: Beginner. Page: `/breathwork/humming-breath`
 
 - Summary: A gentle breathing practice of making a soft, low humming sound on each slow breath out.
-- Safety: Keep the hum soft and quiet, and never push the breath out to make it longer. If you feel lightheaded, dizzy, or short of breath, return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Keep the hum soft and quiet, and never push the breath out to make it longer. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit comfortably with a tall, relaxed spine, and close your eyes or keep a soft gaze.
   2. Breathe in slowly and gently through your nose. If breathing in through your nose is uncomfortable, breathe in gently through your mouth.
@@ -1052,7 +967,7 @@ Difficulty: Beginner. Page: `/meditation/loving-kindness-meditation`
 - Summary: A meditation that silently repeats kind wishes for yourself and others.
 - Safety: There is no right way to feel during this practice. If it brings up difficult feelings, return to your breath or take a break. Stop if you feel pain or unwell.
 - Steps:
-  1. Sit comfortably and take a few slow, easy breaths.
+  1. Sit comfortably, close your eyes or soften your gaze, and take a few slow, easy breaths.
   2. Silently repeat a few kind phrases for yourself, such as "May I be safe. May I be at ease."
   3. Bring to mind someone you care about and offer them the same wishes.
   4. If you like, extend the wishes to other people and, finally, to everyone.
@@ -1065,3 +980,23 @@ Difficulty: Beginner. Page: `/meditation/loving-kindness-meditation`
 - [ ] Benefits
 - [ ] Image
 - [ ] Source and license
+
+
+## F. Source, attribution, and license wording
+
+**Now (applied to all 41 in the seed and the content-corrections migration; claims no review or
+release permission):**
+
+- Source: "Written for YogaFlow with AI assistance; not yet reviewed by a person."
+- License: "Not yet approved for public release; pending review by the YogaFlow project owner."
+- Image attribution: "AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)" (owner-confirmed generator)
+
+**Proposed for practices you approve after review (not applied; your choice):**
+
+- Source: "Written for YogaFlow with AI assistance; reviewed by the YogaFlow project owner on <date>."
+- License: "Original content created for the YogaFlow course project. Not for reuse without permission."
+- `is_placeholder` set to `false` only for the practices you name.
+
+AiDev does not claim professional (instructor or medical) review, and the wording above does not
+imply it. Whether AI-assisted text and images can carry a copyright or license is a question for
+you (and, if needed, the course or institution), not something AiDev can confirm.
