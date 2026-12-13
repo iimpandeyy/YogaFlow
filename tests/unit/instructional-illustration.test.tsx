@@ -2,7 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { FavoriteCard } from "@/components/favorites/favorite-card";
 import { PracticeCard } from "@/components/practice/practice-card";
+import { RoutineCard } from "@/components/routine/routine-card";
 import { PracticeDetailLayout } from "@/components/practice/practice-detail-layout";
 import { instructionalIllustration } from "@/lib/content/instructional-illustrations";
 import { mapPracticeRow } from "@/lib/content/mapping";
@@ -57,9 +59,26 @@ describe("instructional illustration (Tree Pose)", () => {
     expect(tree.instructions.join(" ")).toMatch(/never on the knee/);
   });
 
-  it("keeps the photo decorative on the practice card too", () => {
-    const { container } = render(<PracticeCard practice={tree} href="/yoga/tree-pose" />);
-    expect(container.querySelector('img[src*="tree-pose.webp"]')?.getAttribute("alt")).toBe("");
+  it("keeps the photo decorative on every card that shows it", () => {
+    const cards = [
+      <PracticeCard key="card" practice={tree} href="/yoga/tree-pose" />,
+      <PracticeCard key="feature" practice={tree} href="/yoga/tree-pose" variant="feature" />,
+      <FavoriteCard
+        key="favorite"
+        practice={tree}
+        href="/yoga/tree-pose"
+        onRemove={() => {}}
+        removeRef={null}
+      />,
+      <RoutineCard key="routine" practice={tree} href="/yoga/tree-pose" />,
+    ];
+    for (const card of cards) {
+      const { container, unmount } = render(card);
+      const photos = container.querySelectorAll('img[src*="tree-pose.webp"]');
+      expect(photos.length, String(card.key)).toBeGreaterThan(0);
+      for (const photo of photos) expect(photo.getAttribute("alt"), String(card.key)).toBe("");
+      unmount();
+    }
   });
 
   it("leaves other practices unchanged", () => {

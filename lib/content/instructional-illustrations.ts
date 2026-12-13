@@ -18,3 +18,11 @@ const ILLUSTRATIONS: Readonly<Record<string, InstructionalIllustration>> = {
 export function instructionalIllustration(slug: string): InstructionalIllustration | undefined {
   return ILLUSTRATIONS[slug];
 }
+
+/**
+ * Alt text for a practice photo anywhere it appears (cards, lists, details): empty when the photo
+ * is decorative because an instructional illustration replaces it, otherwise the record's alt.
+ */
+export function practicePhotoAlt(practice: { slug: string; image: { alt: string } }): string {
+  return ILLUSTRATIONS[practice.slug] ? "" : practice.image.alt;
+}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { focusRing } from "@/components/layout/focus-ring";
 import { ArrowRightIcon } from "@/components/layout/icons";
 import type { Practice } from "@/lib/content";
+import { practicePhotoAlt } from "@/lib/content/instructional-illustrations";
 import { PracticeImage } from "./practice-image";
 import { BodyFocusList, DifficultyLabel, TypeLabel } from "./practice-labels";
 
@@ -155,7 +156,7 @@ function FeatureCard({
     <article className="group relative isolate aspect-[4/3] min-w-0 overflow-hidden rounded-[1.5rem] bg-forest-900 shadow-[0_2px_4px_rgb(13_31_25/0.06),0_16px_32px_-16px_rgb(13_31_25/0.45)] ring-1 ring-black/5 transition-[box-shadow,translate] duration-300 ease-out hover:shadow-[0_4px_8px_rgb(13_31_25/0.08),0_26px_44px_-18px_rgb(13_31_25/0.55)] has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-sage-800 sm:aspect-[3/2] motion-safe:hover:-translate-y-1">
       <Image
         src={practice.image.path}
-        alt={practice.image.alt}
+        alt={practicePhotoAlt(practice)}
         fill
         sizes={IMAGE_SIZES}
         className="-z-10 object-cover object-[50%_40%] motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"

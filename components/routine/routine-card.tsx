@@ -5,6 +5,7 @@ import { focusRing } from "@/components/layout/focus-ring";
 import { ArrowRightIcon } from "@/components/layout/icons";
 import { TYPE_ICON } from "@/components/practice/type-theme";
 import type { Difficulty, Practice } from "@/lib/content";
+import { practicePhotoAlt } from "@/lib/content/instructional-illustrations";
 
 const DIFFICULTY_STEP: Record<Difficulty, number> = { Beginner: 1, Intermediate: 2, Advanced: 3 };
 
@@ -25,7 +26,7 @@ export function RoutineCard({ practice, href }: { practice: Practice; href: stri
       <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[1rem] bg-[#efe9dc] sm:aspect-auto sm:min-h-[12.25rem] sm:w-[40%] lg:w-[35%]">
         <Image
           src={practice.image.path}
-          alt={practice.image.alt}
+          alt={practicePhotoAlt(practice)}
           fill
           sizes="(min-width: 1024px) 270px, (min-width: 640px) 40vw, 100vw"
           className="object-cover object-center"

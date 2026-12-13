@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Practice } from "@/lib/content";
-import { instructionalIllustration } from "@/lib/content/instructional-illustrations";
+import { practicePhotoAlt } from "@/lib/content/instructional-illustrations";
 import { typeTheme } from "./type-theme";
 
 type PracticeImageProps = {
@@ -50,7 +50,7 @@ export function PracticeImage({
     >
       <Image
         src={practice.image.path}
-        alt={instructionalIllustration(practice.slug) ? "" : practice.image.alt}
+        alt={practicePhotoAlt(practice)}
         width={fullFrame ? 1280 : 640}
         height={fullFrame ? 960 : 480}
         sizes={sizes}
