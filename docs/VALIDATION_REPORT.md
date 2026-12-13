@@ -28,8 +28,8 @@ and a result. Known limitations are in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.
 | US-04 View Practice Details | Pass | All 41 details show title, type, difficulty, steps, benefits, and caution (crawl; `tests/unit/practice-details-route.test.tsx`). |
 | US-05 Browse Breathwork | Pass | 8 practices; each opens to its instructions (crawl, e2e). |
 | US-06 Browse Meditation | Pass | 3 practices; each opens to its purpose and instructions (crawl, e2e). |
-| US-07 Save Favorites | Pass | Save/remove from details, the Favorites list, and persistence across reload and new tab (`tests/e2e/favorites.spec.ts`). |
-| US-08 Build a Simple Routine | Pass | Add three or more, view together, remove, persistence (`tests/e2e/routine.spec.ts`). |
+| US-07 Save Favorites | Pass | Save and remove from details, the Favorites list, and persistence across reload (`tests/unit/favorites.test.tsx`), plus sync to another tab through the browser storage event (`tests/unit/saved-practices.test.tsx`). The end-to-end tests cover one save (`tests/e2e/a11y.spec.ts`) and the empty Favorites screen (`tests/e2e/favorites.spec.ts`). |
+| US-08 Build a Simple Routine | Pass | Three or more mixed practices, viewed together, removed, and still there after reload (`tests/unit/routine.test.tsx`). The end-to-end tests cover the empty Routine screen (`tests/e2e/routine.spec.ts`). |
 | US-09 Responsive Use | Pass | No horizontal overflow at 320–1280 px on all 47 pages (crawl, `tests/e2e/a11y.spec.ts`). |
 | US-10 See Clear Safety Context | Pass | Safety & Caution before the instructions on all 41 details, with stop-if-pain guidance; app-wide wellness disclaimer (crawl, `tests/unit/shell-pages.test.tsx`). |
 
@@ -44,7 +44,7 @@ and a result. Known limitations are in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.
 | RC-05 Authorization | N/A | No user accounts and no server-side user data. Saved data stays in each browser. |
 | RC-06 Accessibility | Pass | axe: 0 violations (94 loads); keyboard focus and labels covered by `tests/e2e/a11y.spec.ts`. |
 | RC-07 Responsive design | Pass | 320–1280 px with no overflow; mobile navigation menu. |
-| RC-08 Performance | Pass, with gaps | WebP images at most 85 KB, responsive sizes, Home hero preloaded. Lighthouse scores and the /yoga weight before images were not recorded (#20). |
+| RC-08 Performance | Pass, with gaps | WebP images at most 87 KB (largest 87,224 bytes), responsive sizes, Home hero preloaded. Lighthouse scores and the /yoga weight before images were not recorded (#20). |
 | RC-09 Failure and empty states | Pass | Loading, empty, no-results, and data-unavailable states (`tests/unit/practice-components.test.tsx`, `tests/unit/retry-focus.test.tsx`). |
 | RC-10 Consistent terminology | Pass | Yoga, Breathwork, Meditation, Favorites, Routine, and the fixed difficulty and body-focus values (content and component tests). |
 | RC-11 Content source and attribution | Pass, as placeholder content | All text and images were created for the project with AI assistance and are recorded in `docs/image-provenance.json`. No third-party content was used. Every practice is marked unreviewed and its page says so, which the SDD allows for placeholder content. |
