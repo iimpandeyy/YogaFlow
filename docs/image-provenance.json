@@ -931,11 +931,11 @@
       "output": "public/images/practices/reclined-bound-angle.webp",
       "width": 1280,
       "height": 960,
-      "bytes": 54954,
-      "sha256": "803363b597701474ee55d443219cc1b2467334e42672c80844f9fe17bead2b95",
+      "bytes": 45684,
+      "sha256": "413420a5a4d295716a4af7ecca38d7477ccffc23ec8b6554c295af5d3baf877f",
       "webp_quality": 0.8,
       "source_file": "reclined-bound-angle.png",
-      "source_sha256": "98c0d3900a362bd83911d2ad0c09192cc18c26367d46ae2ba096146bd6b45669",
+      "source_sha256": "2fd68485d75316bfad9fbcd19ec757d7c513a39941cd98126a204fcacfd9e1c0",
       "source_width": 1448,
       "source_height": 1086,
       "crop": {
@@ -944,14 +944,14 @@
         "width": 1448,
         "height": 1086
       },
-      "prepared_on": "2026-12-09",
+      "prepared_on": "2026-12-13",
       "generator": "OpenAI ChatGPT image generation",
       "model_version": "not exposed in chat",
-      "generated_on": "2026-12-09",
-      "prompt": "not recorded (written in ChatGPT; not the docs/PRACTICE_IMAGE_PROMPTS.md prompts)",
+      "generated_on": "2026-12-13",
+      "prompt": "not recorded",
       "terms": "Generated using OpenAI image generation; use governed by applicable OpenAI terms.",
       "embedded_ai_provenance": "unknown",
-      "notes": "Synthetic AI-generated visual; no real-person source photo or stock image used. Generator confirmed by the owner on 2026-12-13: created with OpenAI ChatGPT image generation for YogaFlow. generated_on is the date the source file reached image-intake (file timestamp 2026-12-09); the exact generation date has not been separately confirmed. ChatGPT does not show the model version, and the prompt text was not recorded."
+      "notes": "Synthetic AI-generated visual; no real-person source photo or stock image used. Replacement image: the owner stated on 2026-12-13 that it was generated with OpenAI ChatGPT image generation for YogaFlow on 2026-12-13 (file timestamp 2026-12-13 00:44 UTC). ChatGPT does not show the model version, and the prompt text was not recorded."
     },
     {
       "name": "seated-forward-fold",
@@ -959,11 +959,11 @@
       "output": "public/images/practices/seated-forward-fold.webp",
       "width": 1280,
       "height": 960,
-      "bytes": 49136,
-      "sha256": "58cd2b354844df9c3dad2d8600d68bfae7c431fa3ae82733d556a203addbf295",
+      "bytes": 48126,
+      "sha256": "7280ad3341ffd863e0e1dd5b7d377129a60e497fde529ffc8820f8c7c9b053f3",
       "webp_quality": 0.8,
       "source_file": "seated-forward-fold.png",
-      "source_sha256": "0d737a718e0c4c20dac7e85c338e3f87f0087db5d39ad9c2a2d811d82bd0922e",
+      "source_sha256": "dad4efe749e110a9feec0fa849607795a48ed8894861b40968543c720611a40a",
       "source_width": 1448,
       "source_height": 1086,
       "crop": {
@@ -972,14 +972,14 @@
         "width": 1448,
         "height": 1086
       },
-      "prepared_on": "2026-12-09",
+      "prepared_on": "2026-12-13",
       "generator": "OpenAI ChatGPT image generation",
       "model_version": "not exposed in chat",
-      "generated_on": "2026-12-09",
-      "prompt": "not recorded (written in ChatGPT; not the docs/PRACTICE_IMAGE_PROMPTS.md prompts)",
+      "generated_on": "2026-12-13",
+      "prompt": "not recorded",
       "terms": "Generated using OpenAI image generation; use governed by applicable OpenAI terms.",
       "embedded_ai_provenance": "unknown",
-      "notes": "Synthetic AI-generated visual; no real-person source photo or stock image used. Generator confirmed by the owner on 2026-12-13: created with OpenAI ChatGPT image generation for YogaFlow. generated_on is the date the source file reached image-intake (file timestamp 2026-12-09); the exact generation date has not been separately confirmed. ChatGPT does not show the model version, and the prompt text was not recorded."
+      "notes": "Synthetic AI-generated visual; no real-person source photo or stock image used. Replacement image: the owner stated on 2026-12-13 that it was generated with OpenAI ChatGPT image generation for YogaFlow on 2026-12-13 (file timestamp 2026-12-13 00:44 UTC). ChatGPT does not show the model version, and the prompt text was not recorded."
     },
     {
       "name": "sphinx-pose",
@@ -1099,11 +1099,11 @@
       "output": "public/images/practices/tree-pose.webp",
       "width": 1280,
       "height": 960,
-      "bytes": 60304,
-      "sha256": "acdd1554bfe432d47687db3511d63f8a97a10c1d22b2b73bddc1377977e3613a",
+      "bytes": 46360,
+      "sha256": "c22a43d620f318e43ee810542eb1c642131b91b8c2c45b5bb0835b4790e22c81",
       "webp_quality": 0.8,
       "source_file": "tree-pose.png",
-      "source_sha256": "7d01d8c1fb6216b62a578e84fffef6f0d78fbabfe3e9611078bae1ef239ff3b0",
+      "source_sha256": "0a6166fbfe354de44e6883da7b4fb936bd290e737962cad5b897324e7ee47b88",
       "source_width": 1448,
       "source_height": 1086,
       "crop": {
@@ -1112,14 +1112,14 @@
         "width": 1448,
         "height": 1086
       },
-      "prepared_on": "2026-12-09",
+      "prepared_on": "2026-12-13",
       "generator": "OpenAI ChatGPT image generation",
       "model_version": "not exposed in chat",
-      "generated_on": "2026-12-09",
+      "generated_on": "2026-12-13",
       "prompt": "not recorded",
       "terms": "Generated using OpenAI image generation; use governed by applicable OpenAI terms.",
       "embedded_ai_provenance": "unknown",
-      "notes": "Synthetic AI-generated visual; no real-person source photo or stock image used."
+      "notes": "Synthetic AI-generated visual; no real-person source photo or stock image used. Replacement image: the owner stated on 2026-12-13 that it was generated with OpenAI ChatGPT image generation for YogaFlow on 2026-12-13 (file timestamp 2026-12-13 00:44 UTC). ChatGPT does not show the model version, and the prompt text was not recorded."
     },
     {
       "name": "triangle-pose",

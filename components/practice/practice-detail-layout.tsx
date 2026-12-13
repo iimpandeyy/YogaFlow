@@ -1,6 +1,8 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { WELLNESS_DISCLAIMER } from "@/components/layout/wellness-copy";
 import type { Practice } from "@/lib/content";
+import { instructionalIllustration } from "@/lib/content/instructional-illustrations";
 import { BreathworkIcon, MeditationIcon } from "@/components/layout/icons";
 import { LotusGlyph } from "./breathwork-decor";
 import { PracticeImage } from "./practice-image";
@@ -282,6 +284,7 @@ export function PracticeDetailLayout({
   const premium = variant === "premium";
   const { attribution } = practice;
   const hasCautionSection = practice.caution !== null || safetyNotice !== undefined;
+  const illustration = instructionalIllustration(practice.slug);
   const credits = [
     { label: "Source", value: attribution.source },
     { label: "License", value: attribution.license },
@@ -403,6 +406,20 @@ export function PracticeDetailLayout({
               />
             ) : null}
           </h2>
+          {illustration ? (
+            <figure data-slot="instructional-illustration" className="mt-6 max-w-sm">
+              <Image
+                src={illustration.src}
+                alt={illustration.alt}
+                width={640}
+                height={480}
+                className="block aspect-[4/3] w-full rounded-2xl object-cover ring-1 ring-black/5"
+              />
+              <figcaption className="mt-2 text-sm text-[#173229]/80">
+                Follow this illustration for the position described in the steps.
+              </figcaption>
+            </figure>
+          ) : null}
           {/* Numbers come from a CSS counter, so each step's text stays exactly the step. */}
           <ol role="list" className={s.steps}>
             {practice.instructions.map((step, index) => (

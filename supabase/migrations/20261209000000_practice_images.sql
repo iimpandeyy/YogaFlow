@@ -15,11 +15,10 @@
 -- image_path, image_alt, and image_attribution of the 41 rows (generated from the dev seed before
 -- this change) and touches nothing else. Do not re-run the earlier expansion migrations to roll
 -- back: they are upserts that would also reset practice text and is_placeholder. Safe to re-run.
--- NOT FINAL: extended-side-angle uses the owner's 2026-12-13 replacement image. cobra-pose uses an
--- interim 2026-12-13 image (Sphinx-like; owner decision pending), and tree-pose,
--- seated-forward-fold, and reclined-bound-angle still wait for images that match their
--- instructions (docs/RELEASE_CONTENT_REVIEW.md section B). Those four rows' image_alt values change
--- when matching images arrive. The other 37 rows are final.
+-- FINAL (owner decision 2026-12-13): all 41 rows. Five practices (tree-pose, cobra-pose,
+-- seated-forward-fold, reclined-bound-angle, extended-side-angle) use the owner's 2026-12-13
+-- images. Tree Pose's photo conflicts with its safety text, so the site shows it as decorative and
+-- shows the original illustration with the steps (lib/content/instructional-illustrations.ts).
 -- supabase/seed/practices.json and supabase/seed.sql carry the same values, and a unit test keeps
 -- them in sync.
 
@@ -81,7 +80,7 @@ update public.practices
 
 update public.practices
   set image_path = '/images/practices/tree-pose.webp',
-      image_alt = 'AI-generated image of a man balancing in Tree Pose on one leg on a green mat, the other foot resting on the inner leg and palms together at his chest',
+      image_alt = 'AI-generated image of a man balancing on one leg on a green mat, the sole of his raised foot against the side of his standing knee and his palms together at his chest',
       image_attribution = 'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)'
   where slug = 'tree-pose';
 
@@ -171,7 +170,7 @@ update public.practices
 
 update public.practices
   set image_path = '/images/practices/seated-forward-fold.webp',
-      image_alt = 'AI-generated image of a man in Seated Forward Fold on a green mat, legs straight in front of him and folding forward toward his feet',
+      image_alt = 'AI-generated image of a man sitting tall on a green mat with his knees bent and his hands resting on his knees',
       image_attribution = 'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)'
   where slug = 'seated-forward-fold';
 
@@ -195,7 +194,7 @@ update public.practices
 
 update public.practices
   set image_path = '/images/practices/reclined-bound-angle.webp',
-      image_alt = 'AI-generated image of a man lying on his back on a green mat with knees bent and lowered to one side and arms resting out to the sides',
+      image_alt = 'AI-generated image of a man lying on his back on a green mat with his knees bent, the soles of his feet together, one knee lowered to the side, and his arms resting by his sides',
       image_attribution = 'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)'
   where slug = 'reclined-bound-angle';
 

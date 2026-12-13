@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Practice } from "@/lib/content";
+import { instructionalIllustration } from "@/lib/content/instructional-illustrations";
 import { typeTheme } from "./type-theme";
 
 type PracticeImageProps = {
@@ -21,6 +22,10 @@ type PracticeImageProps = {
  * WebP images (Issue #56) are the owner's 4:3 photo-style images, shown whole with `object-contain`
  * (same aspect as the frame, so nothing is letterboxed) and no hover zoom. SVG illustrations keep
  * their original look.
+ *
+ * When a practice has an instructional illustration (its photo conflicts with its safety
+ * instructions; owner decision 2026-12-13), the photo is decorative: empty alt text, so screen
+ * readers skip it. The illustration with the steps carries the description.
  */
 export function PracticeImage({
   practice,
@@ -45,7 +50,7 @@ export function PracticeImage({
     >
       <Image
         src={practice.image.path}
-        alt={practice.image.alt}
+        alt={instructionalIllustration(practice.slug) ? "" : practice.image.alt}
         width={fullFrame ? 1280 : 640}
         height={fullFrame ? 960 : 480}
         sizes={sizes}

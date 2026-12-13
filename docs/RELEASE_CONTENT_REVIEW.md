@@ -11,56 +11,42 @@ and apply. AiDev never marks content reviewed, licensed, or approved for release
 
 ## A. What still needs the owner
 
-- [ ] **Three images (plus Cobra, below) still do not match their instructions** (section B): Tree Pose (foot at the
-      knee), Seated Forward Fold (no fold), Reclined Bound Angle (one knee upright). The 2026-12-13
-      replacements were checked and **not converted**; the earlier images still show on the site.
-- [ ] **Cobra Pose: decide** (section B). The 2026-12-13 image is in use as an interim: it is
-      safe (small lift, neck long) but shows a Sphinx-like shape (forearms flat, hands well ahead of
-      the shoulders, toes tucked), which contradicts the summary and steps 1–2 and looks like the
-      separate Sphinx Pose practice. Options: (a) keep it for now and regenerate; (b) go back to
-      the 2026-12-09 image (contradicts the safety text, not recommended); (c) change the text
-      (not recommended: Cobra would become Sphinx).
-- [ ] **Extended Side Angle: accept or reject** the 2026-12-13 image now in use. AiDev and the
-      reviewers found no safety conflict; AiDev does not approve images.
+- **Images final (owner decision 2026-12-13):** all realistic images are kept and image regeneration
+  has stopped. Tree Pose's photo conflicts with its safety text, so on the site it is decorative and
+  the original illustration (foot low on the calf) shows the position with the steps (section B).
 - **Accepted 2026-12-13, subject to final human review:** the text corrections (sections B and D),
-  in the seed and in the proposed `supabase/migrations/20261213000000_content_corrections.sql`,
-  not yet applied.
-- [ ] **Final human review of each practice** (section E): say which pass.
-- [ ] **Release status after review** (section F): which practices may drop the "not yet approved
-      for public release" license line.
-- [ ] **Apply the two proposed migrations** yourself, in order, after approving them
-      (`docs/SUPABASE_SETUP.md`): `20261209000000_practice_images.sql` (37 of 41 rows
-      final; Tree, Seated Forward Fold, Reclined Bound Angle, and Cobra change when matching
-      images arrive), then `20261213000000_content_corrections.sql`.
+  in the seed and in the proposed `supabase/migrations/20261213000000_content_corrections.sql`.
+- [ ] **Apply the two migrations** yourself, in order, after approving them
+      (`docs/SUPABASE_SETUP.md`): `20261209000000_practice_images.sql`, then
+      `20261213000000_content_corrections.sql`. Both are final.
+- [ ] **Final human review of each practice** (section E), when you choose. Until then every
+      practice stays a placeholder, and its page says so (section F). This is accurate status, not a
+      deployment blocker.
 - **Done 2026-12-13:** neutral Home and library wording (section C); POLICY §2 pilot exception
   retired; provenance records corrected (A1).
 
 ### A1. Image provenance
 
-**Owner confirmed (2026-12-13):** the new images were generated with OpenAI ChatGPT image
-generation for YogaFlow. `generated_on` stays **2026-12-09**, recorded as the date the source files
-reached `image-intake/` (file timestamps 05:48–06:46 UTC, 11:18–12:16 IST), because the actual generation date has not
-been confirmed. `prompt` is **"not recorded"** on all 43 entries (the 9 that said "manifest" were
-changed at the owner's instruction). `model_version` is "not exposed in chat". No date or model
-version was invented.
+**Owner confirmed (2026-12-13):** the images were generated with OpenAI ChatGPT image generation
+for YogaFlow. For the 2026-12-09 set, `generated_on` is **2026-12-09**, the date the source files
+reached `image-intake/` (file timestamps 05:48–06:46 UTC, 11:18–12:16 IST); the actual generation
+date has not been confirmed. `prompt` is **"not recorded"** on all 43 entries. `model_version` is
+"not exposed in chat". No date or model version was invented.
 
-- [ ] Nothing more to confirm unless you have the actual generation dates; if so, tell AiDev.
+**Replacements (2026-12-13):** the owner stated these five were generated with OpenAI ChatGPT image
+generation on 2026-12-13 (files dated 2026-12-13 00:44 UTC). Each records `generated_on: 2026-12-13`,
+its source and WebP SHA-256 hashes, and its size:
+`cobra-pose` (source `5315fa604427`, WebP `f7e443970cab`, 46482 bytes); `extended-side-angle` (source `0f9e79280155`, WebP `f50f3dd8b0c2`, 59162 bytes); `reclined-bound-angle` (source `2fd68485d753`, WebP `413420a5a4d2`, 45684 bytes); `seated-forward-fold` (source `dad4efe749e1`, WebP `7280ad3341ff`, 48126 bytes); `tree-pose` (source `0a6166fbfe35`, WebP `c22a43d620f3`, 46360 bytes).
 
-**Replacements (2026-12-13):** the owner stated the five replacement images were generated with
-OpenAI ChatGPT image generation on 2026-12-13 (files dated 2026-12-13 00:44 UTC). The two now in
-use record `generated_on: 2026-12-13`, new source and output SHA-256 hashes, and sizes:
-`cobra-pose` (source `5315fa604427`, WebP `f7e443970cab`, 46482 bytes); `extended-side-angle` (source `0f9e79280155`, WebP `f50f3dd8b0c2`, 59162 bytes).
-The other three replacements were not converted, so the record keeps the images in use.
+Entries added by AiDev (30): `alternate-nostril-breathing`, `breath-awareness-meditation`, `bridge-pose`, `butterfly-pose`, `cat-cow`, `chair-pose`, `childs-pose`, `coherent-breathing`, `easy-pose`, `equal-breathing`, `extended-exhale-breathing`, `figure-four-stretch`, `garland-pose`, `gate-pose`, `half-split`, `happy-baby`, `high-lunge`, `humming-breath`, `legs-up-the-wall`, `locust-pose`, `loving-kindness-meditation`, `low-lunge`, `plank-pose`, `puppy-pose`, `sphinx-pose`, `staff-pose`, `supine-twist`, `three-part-breath`, `triangle-pose`, `warrior-i`.
 
-Entries added by AiDev (32): `alternate-nostril-breathing`, `breath-awareness-meditation`, `bridge-pose`, `butterfly-pose`, `cat-cow`, `chair-pose`, `childs-pose`, `coherent-breathing`, `easy-pose`, `equal-breathing`, `extended-exhale-breathing`, `figure-four-stretch`, `garland-pose`, `gate-pose`, `half-split`, `happy-baby`, `high-lunge`, `humming-breath`, `legs-up-the-wall`, `locust-pose`, `loving-kindness-meditation`, `low-lunge`, `plank-pose`, `puppy-pose`, `reclined-bound-angle`, `seated-forward-fold`, `sphinx-pose`, `staff-pose`, `supine-twist`, `three-part-breath`, `triangle-pose`, `warrior-i`.
+Entries you recorded (8): `belly-breathing`, `body-scan-meditation`, `box-breathing`, `downward-facing-dog`, `home-hero-desktop`, `home-hero-mobile`, `mountain-pose`, `warrior-ii`.
 
-Entries you recorded (9): `belly-breathing`, `body-scan-meditation`, `box-breathing`, `downward-facing-dog`, `home-hero-desktop`, `home-hero-mobile`, `mountain-pose`, `tree-pose`, `warrior-ii`.
+Replacement entries (5). Total: 43.
 
-Replacement entries (2): `cobra-pose`, `extended-side-angle`. Total: 43.
+## B. Images and instructions
 
-## B. Image and instruction mismatches
-
-The owner keeps the realistic images. No image was replaced with an SVG illustration.
+All realistic images are kept (owner decision 2026-12-13). No safety instruction was weakened.
 
 ### Text changed to match the kept image (accepted, subject to final human review)
 
@@ -72,40 +58,22 @@ Each change keeps every safety cue and adds only the variation the image shows.
 | 7 | Mountain Pose | Feet together | Step 1: "Stand with your feet together or hip-width apart." |
 | 8 | Low Lunge | Arms overhead | Step 3 adds "or reach your arms overhead if you feel steady." |
 
-Note for #1: the image shows a pointed foot, so "flex the foot of your crossed leg" (a knee-safety
-cue, kept) still differs from the picture.
+### Photo conflicts with the safety text: decorative photo plus instructional illustration
 
-### Replacement images checked on 2026-12-13
-
-AiDev compared each 2026-12-13 replacement with the practice's caution and steps. Findings only;
-nothing here is an approval.
-
-| Practice | Result | Findings |
-|---|---|---|
-| Extended Side Angle | **Converted and in use** | Matches: forearm resting on the front thigh, front knee bent over the ankle, back leg straight, top arm reaching long. Minor: the torso is more upright than "one long line". |
-| Cobra Pose | **In use as an interim; owner decision** | Safe: small lift, neck long, eyes down, hips on the mat. But it shows a **Sphinx-like shape**: forearms flat on the mat with the hands about a forearm's length ahead of the shoulders, and toes tucked. That contradicts the summary and step 2 ("hands under the shoulders") and step 1 ("tops of your feet on the mat"), and looks like the separate Sphinx Pose practice (found by ux-policy-reviewer; AiDev first rated this minor). Safer than the 2026-12-09 image, which showed the high lift the caution warns against. |
-| Tree Pose (also the Yoga Library hero) | **Not converted** | The raised foot rests on the side of the standing knee, which the text says never to do ("never on the knee"). Safety-relevant. |
-| Seated Forward Fold | **Not converted** | Knees bent (good), but he sits upright with his hands on his knees: no forward fold from the hips, hands not on the shins or feet. Shows a different pose. |
-| Reclined Bound Angle | **Not converted** | Soles together (good), but only the near knee falls open; the far knee stays upright. The text says both knees fall open. |
-
-### Images still to regenerate
-
-The text keeps its safety instructions; the image must change. Same style as the rest of the set
-(same man, beige tank top, olive trousers, green mat, sunlit studio with plants; no text, logos,
-arrows, or overlays), 4:3 landscape at least 1448×1086, whole body in frame, slightly elevated
-three-quarter view. Save as `image-intake/<slug>.png`.
-
-| Practice | File | In use now | The new image must show |
+| Practice | Photo shows | Safety text | On the site |
 |---|---|---|---|
-| Tree Pose (also the Yoga Library hero) | `tree-pose.png` | Raised foot at knee height (2026-12-09 image) | Standing on the left leg; the right sole resting **clearly below the knee, on the inner left calf or at the ankle**, with a visible gap between the foot and the knee; toes may touch the floor; right knee turned out; hands on the hips or together at the chest; the whole mat in frame. |
-| Cobra Pose | `cobra-pose.png` | Sphinx-like interim (2026-12-13 image) | Lying on the belly, legs long, **tops of the feet flat on the mat** (toes not tucked); **hands flat under the shoulders, forearms off the mat**, elbows bent and close to the sides; chest lifted a small way, hips on the mat; neck long, eyes on the floor slightly ahead. |
-| Seated Forward Fold | `seated-forward-fold.png` | Straight legs, deeply rounded back (2026-12-09 image) | Seated with legs forward and **knees bent**, feet flexed; **torso folded forward from the hips** with a long back (not upright), **hands resting on the shins or feet**; head in line with the spine. |
-| Reclined Bound Angle | `reclined-bound-angle.png` | Knees dropped to one side (2026-12-09 image) | Lying on the back, **soles of the feet together, and BOTH knees falling open to the sides** evenly (a diamond shape seen from above; optional cushion under each knee); arms by the sides. A view from above the feet may show this more clearly than a side view. |
+| Tree Pose | Raised foot at the side of the standing knee | "never on the knee" | The photo is decorative (empty alt text, on the card and the detail page). The original illustration `tree-pose.svg` (foot low on the inner calf) is shown with the steps, captioned "Follow this illustration for the position described in the steps." |
 
-Then update their entries in `image-intake/provenance.json` (generator; the generation date only
-if you know it) and tell AiDev, who checks each image against the text again, converts the ones
-that match, updates the alt text, provenance, and the pending image migration, and shows you the
-result before anything is merged.
+### Known differences that do not conflict with safety (kept as is)
+
+| Practice | Photo shows | Text says |
+|---|---|---|
+| Cobra Pose | Low lift with the forearms on the mat and hands ahead of the shoulders, toes tucked | Hands under the shoulders; tops of the feet on the mat. The safety cues (small lift, elbows bent, neck long) match. |
+| Seated Forward Fold | Sitting tall with knees bent, hands on the knees | Fold forward from the hips, hands on the shins or feet. The safety cues (knees bent, back long) match. |
+| Reclined Bound Angle | Soles together, one knee lowered to the side | Both knees fall open. No safety cue is affected. |
+| Extended Side Angle | Torso more upright than "one long line" | Forearm on the thigh, which matches the kept safety text. |
+
+The alt text of each photo describes what the photo shows.
 
 ## C. New Home and library copy (owner approved; applied 2026-12-13)
 
@@ -311,7 +279,7 @@ Difficulty: Beginner. Body focus: Legs, Hips. Page: `/yoga/triangle-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 9. Extended Side Angle (`extended-side-angle`) ◐ new 2026-12-13 image, check it (B)
+#### 9. Extended Side Angle (`extended-side-angle`)
 
 Difficulty: Intermediate. Body focus: Legs, Core. Page: `/yoga/extended-side-angle`
 
@@ -332,7 +300,7 @@ Difficulty: Intermediate. Body focus: Legs, Core. Page: `/yoga/extended-side-ang
 - [ ] Image
 - [ ] Source and license
 
-#### 10. Tree Pose (`tree-pose`) ⚠ image to regenerate (B)
+#### 10. Tree Pose (`tree-pose`) ◐ decorative photo; illustration shows the steps (B)
 
 Difficulty: Beginner. Body focus: Legs, Core. Page: `/yoga/tree-pose`
 
@@ -345,7 +313,7 @@ Difficulty: Beginner. Body focus: Legs, Core. Page: `/yoga/tree-pose`
   4. Rest your hands on your hips, bring them loosely together in front of your chest, or raise your arms overhead.
   5. Breathe for three to five breaths, then lower your foot and repeat on the other side.
 - Benefits: Builds steadiness and focus while standing on one leg, and strengthens the standing leg.
-- Image: `/images/practices/tree-pose.webp`, alt: "AI-generated image of a man balancing in Tree Pose on one leg on a green mat, the other foot resting on the inner leg and palms together at his chest"
+- Image: `/images/practices/tree-pose.webp`, alt: "AI-generated image of a man balancing on one leg on a green mat, the sole of his raised foot against the side of his standing knee and his palms together at his chest"
 
 - [ ] Steps
 - [ ] Safety
@@ -500,7 +468,7 @@ Difficulty: Beginner. Body focus: Shoulders, Back. Page: `/yoga/puppy-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 18. Cobra Pose (`cobra-pose`) ⚠ image to regenerate (B)
+#### 18. Cobra Pose (`cobra-pose`)
 
 Difficulty: Beginner. Body focus: Back. Page: `/yoga/cobra-pose`
 
@@ -647,7 +615,7 @@ Difficulty: Beginner. Body focus: Hips. Page: `/yoga/butterfly-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 25. Seated Forward Fold (`seated-forward-fold`) ⚠ image to regenerate (B)
+#### 25. Seated Forward Fold (`seated-forward-fold`)
 
 Difficulty: Beginner. Body focus: Back, Legs. Page: `/yoga/seated-forward-fold`
 
@@ -660,7 +628,7 @@ Difficulty: Beginner. Body focus: Back, Legs. Page: `/yoga/seated-forward-fold`
   4. Breathe out and fold forward from your hips, resting your hands on your shins or feet.
   5. Breathe for five breaths, then slowly roll up to sitting.
 - Benefits: Stretches the back of the legs and the back, and offers a quiet moment to slow down.
-- Image: `/images/practices/seated-forward-fold.webp`, alt: "AI-generated image of a man in Seated Forward Fold on a green mat, legs straight in front of him and folding forward toward his feet"
+- Image: `/images/practices/seated-forward-fold.webp`, alt: "AI-generated image of a man sitting tall on a green mat with his knees bent and his hands resting on his knees"
 
 - [ ] Steps
 - [ ] Safety
@@ -731,7 +699,7 @@ Difficulty: Beginner. Body focus: Hips. Page: `/yoga/happy-baby`
 - [ ] Image
 - [ ] Source and license
 
-#### 29. Reclined Bound Angle (`reclined-bound-angle`) ⚠ image to regenerate (B)
+#### 29. Reclined Bound Angle (`reclined-bound-angle`)
 
 Difficulty: Beginner. Body focus: Hips. Page: `/yoga/reclined-bound-angle`
 
@@ -744,7 +712,7 @@ Difficulty: Beginner. Body focus: Hips. Page: `/yoga/reclined-bound-angle`
   4. Rest your arms by your sides or your hands on your belly.
   5. Breathe slowly for one to two minutes, then use your hands to bring your knees together.
 - Benefits: A gentle stretch for the hips and inner legs that offers a quiet moment to rest.
-- Image: `/images/practices/reclined-bound-angle.webp`, alt: "AI-generated image of a man lying on his back on a green mat with knees bent and lowered to one side and arms resting out to the sides"
+- Image: `/images/practices/reclined-bound-angle.webp`, alt: "AI-generated image of a man lying on his back on a green mat with his knees bent, the soles of his feet together, one knee lowered to the side, and his arms resting by his sides"
 
 - [ ] Steps
 - [ ] Safety
