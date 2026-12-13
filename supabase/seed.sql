@@ -486,7 +486,7 @@ values
     'Brings gentle movement to the spine and opens the front of the chest.',
     'Keep the lift small and comfortable, with your elbows bent. Keep your neck long and look at the floor slightly ahead. Stop if you feel pain in your back or neck.',
     '/images/practices/cobra-pose.webp',
-    'AI-generated image of a man in a low Cobra Pose on a green mat, lying on his front with his elbows bent, his chest lifted a small way, and his eyes looking down at the mat',
+    'AI-generated image of a man in a low backbend on a green mat, lying on his front with his forearms and hands resting on the mat ahead of his shoulders, his chest lifted a small way, and his eyes looking down',
     'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',

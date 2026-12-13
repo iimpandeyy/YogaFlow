@@ -11,12 +11,17 @@ and apply. AiDev never marks content reviewed, licensed, or approved for release
 
 ## A. What still needs the owner
 
-- [ ] **Three images still do not match their instructions** (section B): Tree Pose (foot at the
+- [ ] **Three images (plus Cobra, below) still do not match their instructions** (section B): Tree Pose (foot at the
       knee), Seated Forward Fold (no fold), Reclined Bound Angle (one knee upright). The 2026-12-13
       replacements were checked and **not converted**; the earlier images still show on the site.
-- [ ] **Look at the two replacements now in use** (Cobra Pose, Extended Side Angle; section B) and
-      accept or reject them. AiDev found them consistent with the safety text but does not approve
-      images.
+- [ ] **Cobra Pose: decide** (section B). The 2026-12-13 image is in use as an interim: it is
+      safe (small lift, neck long) but shows a Sphinx-like shape (forearms flat, hands well ahead of
+      the shoulders, toes tucked), which contradicts the summary and steps 1–2 and looks like the
+      separate Sphinx Pose practice. Options: (a) keep it for now and regenerate; (b) go back to
+      the 2026-12-09 image (contradicts the safety text, not recommended); (c) change the text
+      (not recommended: Cobra would become Sphinx).
+- [ ] **Extended Side Angle: accept or reject** the 2026-12-13 image now in use. AiDev and the
+      reviewers found no safety conflict; AiDev does not approve images.
 - **Accepted 2026-12-13, subject to final human review:** the text corrections (sections B and D),
   in the seed and in the proposed `supabase/migrations/20261213000000_content_corrections.sql`,
   not yet applied.
@@ -24,8 +29,9 @@ and apply. AiDev never marks content reviewed, licensed, or approved for release
 - [ ] **Release status after review** (section F): which practices may drop the "not yet approved
       for public release" license line.
 - [ ] **Apply the two proposed migrations** yourself, in order, after approving them
-      (`docs/SUPABASE_SETUP.md`): `20261209000000_practice_images.sql` (38 of 41 rows
-      final; the last three change when matching images arrive), then `20261213000000_content_corrections.sql`.
+      (`docs/SUPABASE_SETUP.md`): `20261209000000_practice_images.sql` (37 of 41 rows
+      final; Tree, Seated Forward Fold, Reclined Bound Angle, and Cobra change when matching
+      images arrive), then `20261213000000_content_corrections.sql`.
 - **Done 2026-12-13:** neutral Home and library wording (section C); POLICY §2 pilot exception
   retired; provenance records corrected (A1).
 
@@ -49,6 +55,8 @@ The other three replacements were not converted, so the record keeps the images 
 Entries added by AiDev (32): `alternate-nostril-breathing`, `breath-awareness-meditation`, `bridge-pose`, `butterfly-pose`, `cat-cow`, `chair-pose`, `childs-pose`, `coherent-breathing`, `easy-pose`, `equal-breathing`, `extended-exhale-breathing`, `figure-four-stretch`, `garland-pose`, `gate-pose`, `half-split`, `happy-baby`, `high-lunge`, `humming-breath`, `legs-up-the-wall`, `locust-pose`, `loving-kindness-meditation`, `low-lunge`, `plank-pose`, `puppy-pose`, `reclined-bound-angle`, `seated-forward-fold`, `sphinx-pose`, `staff-pose`, `supine-twist`, `three-part-breath`, `triangle-pose`, `warrior-i`.
 
 Entries you recorded (9): `belly-breathing`, `body-scan-meditation`, `box-breathing`, `downward-facing-dog`, `home-hero-desktop`, `home-hero-mobile`, `mountain-pose`, `tree-pose`, `warrior-ii`.
+
+Replacement entries (2): `cobra-pose`, `extended-side-angle`. Total: 43.
 
 ## B. Image and instruction mismatches
 
@@ -75,7 +83,7 @@ nothing here is an approval.
 | Practice | Result | Findings |
 |---|---|---|
 | Extended Side Angle | **Converted and in use** | Matches: forearm resting on the front thigh, front knee bent over the ankle, back leg straight, top arm reaching long. Minor: the torso is more upright than "one long line". |
-| Cobra Pose | **Converted and in use** | Matches every safety cue: small lift, elbows bent, neck long, eyes on the mat. Minor: the hands are placed ahead of the shoulders (step 2 says under the shoulders), and the toes look tucked (step 1 says tops of the feet on the mat). Your call whether these are acceptable. |
+| Cobra Pose | **In use as an interim; owner decision** | Safe: small lift, neck long, eyes down, hips on the mat. But it shows a **Sphinx-like shape**: forearms flat on the mat with the hands about a forearm's length ahead of the shoulders, and toes tucked. That contradicts the summary and step 2 ("hands under the shoulders") and step 1 ("tops of your feet on the mat"), and looks like the separate Sphinx Pose practice (found by ux-policy-reviewer; AiDev first rated this minor). Safer than the 2026-12-09 image, which showed the high lift the caution warns against. |
 | Tree Pose (also the Yoga Library hero) | **Not converted** | The raised foot rests on the side of the standing knee, which the text says never to do ("never on the knee"). Safety-relevant. |
 | Seated Forward Fold | **Not converted** | Knees bent (good), but he sits upright with his hands on his knees: no forward fold from the hips, hands not on the shins or feet. Shows a different pose. |
 | Reclined Bound Angle | **Not converted** | Soles together (good), but only the near knee falls open; the far knee stays upright. The text says both knees fall open. |
@@ -87,11 +95,10 @@ The text keeps its safety instructions; the image must change. Same style as the
 arrows, or overlays), 4:3 landscape at least 1448×1086, whole body in frame, slightly elevated
 three-quarter view. Save as `image-intake/<slug>.png`.
 
-| Practice | File | Now shows | The new image must show |
-|---|---|---|---|
 | Practice | File | In use now | The new image must show |
 |---|---|---|---|
-| Tree Pose (also the Yoga Library hero) | `tree-pose.png` | Raised foot at knee height (2026-12-09 image) | Standing on the left leg; the right sole resting **clearly below the knee, on the inner left calf or at the ankle**, with a visible gap between the foot and the knee; toes may touch the floor; right knee turned out; hands on the hips or together at the chest. |
+| Tree Pose (also the Yoga Library hero) | `tree-pose.png` | Raised foot at knee height (2026-12-09 image) | Standing on the left leg; the right sole resting **clearly below the knee, on the inner left calf or at the ankle**, with a visible gap between the foot and the knee; toes may touch the floor; right knee turned out; hands on the hips or together at the chest; the whole mat in frame. |
+| Cobra Pose | `cobra-pose.png` | Sphinx-like interim (2026-12-13 image) | Lying on the belly, legs long, **tops of the feet flat on the mat** (toes not tucked); **hands flat under the shoulders, forearms off the mat**, elbows bent and close to the sides; chest lifted a small way, hips on the mat; neck long, eyes on the floor slightly ahead. |
 | Seated Forward Fold | `seated-forward-fold.png` | Straight legs, deeply rounded back (2026-12-09 image) | Seated with legs forward and **knees bent**, feet flexed; **torso folded forward from the hips** with a long back (not upright), **hands resting on the shins or feet**; head in line with the spine. |
 | Reclined Bound Angle | `reclined-bound-angle.png` | Knees dropped to one side (2026-12-09 image) | Lying on the back, **soles of the feet together, and BOTH knees falling open to the sides** evenly (a diamond shape seen from above; optional cushion under each knee); arms by the sides. A view from above the feet may show this more clearly than a side view. |
 
@@ -493,7 +500,7 @@ Difficulty: Beginner. Body focus: Shoulders, Back. Page: `/yoga/puppy-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 18. Cobra Pose (`cobra-pose`) ◐ new 2026-12-13 image, check it (B)
+#### 18. Cobra Pose (`cobra-pose`) ⚠ image to regenerate (B)
 
 Difficulty: Beginner. Body focus: Back. Page: `/yoga/cobra-pose`
 
@@ -506,7 +513,7 @@ Difficulty: Beginner. Body focus: Back. Page: `/yoga/cobra-pose`
   4. Breathe in and lift your head and chest a small way, using your back more than your arms.
   5. Hold for a few breaths, then slowly lower your chest to the mat.
 - Benefits: Brings gentle movement to the spine and opens the front of the chest.
-- Image: `/images/practices/cobra-pose.webp`, alt: "AI-generated image of a man in a low Cobra Pose on a green mat, lying on his front with his elbows bent, his chest lifted a small way, and his eyes looking down at the mat"
+- Image: `/images/practices/cobra-pose.webp`, alt: "AI-generated image of a man in a low backbend on a green mat, lying on his front with his forearms and hands resting on the mat ahead of his shoulders, his chest lifted a small way, and his eyes looking down"
 
 - [ ] Steps
 - [ ] Safety

@@ -15,10 +15,11 @@
 -- image_path, image_alt, and image_attribution of the 41 rows (generated from the dev seed before
 -- this change) and touches nothing else. Do not re-run the earlier expansion migrations to roll
 -- back: they are upserts that would also reset practice text and is_placeholder. Safe to re-run.
--- NOT FINAL: cobra-pose and extended-side-angle now use the owner's 2026-12-13 replacement images.
--- tree-pose, seated-forward-fold, and reclined-bound-angle still wait for images that match their
--- instructions (docs/RELEASE_CONTENT_REVIEW.md section B); their image_alt values in this file
--- change when those images arrive. The other 38 rows are final.
+-- NOT FINAL: extended-side-angle uses the owner's 2026-12-13 replacement image. cobra-pose uses an
+-- interim 2026-12-13 image (Sphinx-like; owner decision pending), and tree-pose,
+-- seated-forward-fold, and reclined-bound-angle still wait for images that match their
+-- instructions (docs/RELEASE_CONTENT_REVIEW.md section B). Those four rows' image_alt values change
+-- when matching images arrive. The other 37 rows are final.
 -- supabase/seed/practices.json and supabase/seed.sql carry the same values, and a unit test keeps
 -- them in sync.
 
@@ -128,7 +129,7 @@ update public.practices
 
 update public.practices
   set image_path = '/images/practices/cobra-pose.webp',
-      image_alt = 'AI-generated image of a man in a low Cobra Pose on a green mat, lying on his front with his elbows bent, his chest lifted a small way, and his eyes looking down at the mat',
+      image_alt = 'AI-generated image of a man in a low backbend on a green mat, lying on his front with his forearms and hands resting on the mat ahead of his shoulders, his chest lifted a small way, and his eyes looking down',
       image_attribution = 'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)'
   where slug = 'cobra-pose';
 
