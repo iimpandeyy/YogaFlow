@@ -7,7 +7,8 @@ breathwork, and meditation practices. General wellness information only; not med
 
 - **Production:** https://yoga-flow-nine.vercel.app, deployed by Vercel from `main`. It is
   protected by Vercel Authentication, so ask the project owner for access.
-- **Validation:** [docs/VALIDATION_REPORT.md](docs/VALIDATION_REPORT.md) ·
+- **Completion report:** [docs/PROJECT_COMPLETION_REPORT.md](docs/PROJECT_COMPLETION_REPORT.md) ·
+  **Validation:** [docs/VALIDATION_REPORT.md](docs/VALIDATION_REPORT.md) ·
   **Known limitations:** [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) ·
   **Release steps:** [docs/RELEASE_RUNBOOK.md](docs/RELEASE_RUNBOOK.md)
 - **Project docs:** [architecture](docs/ARCHITECTURE.md), [policy](docs/POLICY.md),
