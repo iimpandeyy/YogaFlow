@@ -15,7 +15,8 @@ and a result. Known limitations are in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.
 | End-to-end tests (Playwright): `main` code against the live Supabase database, read-only | 107/107. One not-found smoke test timed out once and passed on rerun. |
 | Page crawl at 320, 375, 768, 1280 px: 6 core screens + 41 practice details, live data (188 page loads) | HTTP 200 on every page. No horizontal overflow. Every image has an `alt` attribute and every visible image loads. Every detail page shows `<slug>.webp` and puts Safety & Caution before Instructions. Libraries list 30 Yoga, 8 Breathwork, and 3 Meditation practices. |
 | axe-core WCAG 2.0/2.1/2.2 A and AA: 47 pages at 375 and 1280 px, live data | 94 page loads, 0 violations |
-| Database (owner, SQL Editor, after both migrations) | 41 practices, 41 WebP images, 0 rows with the old license wording, 41 still unreviewed (`is_placeholder`) |
+| Database (owner, SQL Editor, after both migrations) | 41 practices, 41 WebP images, 0 rows with the old license wording, 41 still unreviewed (`is_placeholder`). Security, 2026-12-13: RLS on; policies, `anon` and `authenticated` grants SELECT only |
+| Hosted site (owner) | Works on desktop and mobile; Tree Pose page visually verified (2026-12-13) |
 | Secret scan | No secret or service-role key in the repository or the client bundle |
 
 ## User stories
@@ -40,7 +41,7 @@ and a result. Known limitations are in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.
 | RC-01 Wellness boundary | Pass | Medical-wording tests over all seed text (`tests/unit/seed-content.test.ts`); the disclaimer says general wellness information only. |
 | RC-02 Safety language | Pass | Neutral caution on every practice; it tells users to stop and does not rely on color alone (crawl, POLICY §3). No safety text was weakened for images (Tree Pose shows an accurate illustration with the steps). |
 | RC-03 Privacy minimization | Pass | No accounts, forms, analytics, or health data. Favorites and Routine store practice IDs only in `localStorage` (`tests/unit/saved-practices.test.tsx`). |
-| RC-04 Authentication and secrets | Pass | No user accounts. Only the publishable key is used. No service-role or secret key in the repository or bundle. Row-level security (RLS) allows SELECT only (`supabase/migrations/`; anonymous writes last confirmed rejected 2026-12-03, and later migrations change only content). |
+| RC-04 Authentication and secrets | Pass | No user accounts. Only the publishable key is used. No service-role or secret key in the repository or bundle. Row-level security (RLS) allows SELECT only (`supabase/migrations/`). Owner check of production 2026-12-13: RLS on, policies SELECT only, `anon` and `authenticated` grants SELECT only. Anonymous writes were last probed and rejected on 2026-12-03. |
 | RC-05 Authorization | N/A | No user accounts and no server-side user data. Saved data stays in each browser. |
 | RC-06 Accessibility | Pass | axe: 0 violations (94 loads); keyboard focus and labels covered by `tests/e2e/a11y.spec.ts`. |
 | RC-07 Responsive design | Pass | 320–1280 px with no overflow; mobile navigation menu. |

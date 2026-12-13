@@ -76,21 +76,33 @@ Details: [ARCHITECTURE.md](ARCHITECTURE.md), [POLICY.md](POLICY.md).
 Full mapping: [VALIDATION_REPORT.md](VALIDATION_REPORT.md). Limitations:
 [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
-## 5. Remaining manual verification (owner)
+## 5. Manual verification by the owner
 
-The production site is behind Vercel Authentication (kept on), so these checks need a signed-in
-browser.
+Results the owner reported on 2026-12-13 for the production site (Vercel
+Authentication stays on) and the production database:
 
-- [ ] Phone and desktop: Home, then Yoga, Breathwork, and Meditation through the menu.
-- [ ] Yoga: search a word, apply a difficulty filter, then Clear all.
-- [ ] A practice page: Safety & Caution comes before the steps, and its image loads.
-- [ ] `/yoga/tree-pose`: the photo is at the top and the illustration sits above the steps.
-- [ ] Save a practice to Favorites, add three practices to Routine, reload, and check both persist.
+| Check | Owner result |
+|---|---|
+| Deployed site on desktop and mobile | Works |
+| `/yoga/tree-pose` | Visually verified |
+| `public.practices` row-level security (`relrowsecurity`) | true |
+| Database policies (`pg_policies`) | SELECT only |
+| `anon` and `authenticated` table grants | SELECT only |
+| Practices / WebP images | 41 / 41 |
+
+Still to confirm before closing Issue #23 ("All navigation destinations and the three flows work on
+the deployed site (mobile and desktop)"; "README contains the deployed URL and deploy notes"):
+
+- [ ] On the deployed site, the three SDD flows explicitly:
+      (1) Yoga search, a difficulty filter, Clear all, then a practice page whose image loads, with
+      Safety & Caution before the steps;
+      (2) save a practice to Favorites, reload, and it is still there;
+      (3) add three practices to Routine, reload, and they are still there.
+      Mark these if the owner's "works on desktop and mobile" check already covered them.
 - [ ] An unknown address shows the not-found page with a way back to Home.
-- [ ] Supabase SQL Editor (read-only): `relrowsecurity` is true for `public.practices`; `pg_policies`
-      shows only a SELECT policy; `anon` and `authenticated` have only the SELECT grant.
+- [ ] The README with the deployed URL is on `dev`. It reaches `main` only after the owner promotes
+      `dev` → `staging` → `main` (documentation only).
 - [ ] Decide how graders reach the protected site (Vercel access or a share link).
-- [ ] Then close Issue #23.
 
 ## 6. Open items
 
