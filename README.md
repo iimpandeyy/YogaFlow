@@ -1,6 +1,24 @@
 # YogaFlow
 
-CSCI 5520 YogaFlow course project
+CSCI 5520 YogaFlow course project: a responsive web app that helps beginners discover yoga,
+breathwork, and meditation practices. General wellness information only; not medical advice.
+
+## Release v1.0 (2026-12-13)
+
+- **Production:** https://yoga-flow-nine.vercel.app, deployed by Vercel from `main`. It is
+  protected by Vercel Authentication, so ask the project owner for access.
+- **Validation:** [docs/VALIDATION_REPORT.md](docs/VALIDATION_REPORT.md) ·
+  **Known limitations:** [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) ·
+  **Release steps:** [docs/RELEASE_RUNBOOK.md](docs/RELEASE_RUNBOOK.md)
+- **Project docs:** [architecture](docs/ARCHITECTURE.md), [policy](docs/POLICY.md),
+  [roadmap](docs/ROADMAP.md), [development](docs/DEVELOPMENT.md), and the SDD and Plan in
+  [docs/planning/](docs/planning/).
+- **Content status:** all 41 practices are AI-assisted placeholder content, not yet reviewed by a
+  person. Each practice page says so.
+
+Deploy notes: Vercel builds `main`. It needs `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` set for Production (see below). Promotion is
+`dev` → `staging` → `main`, by pull request with the owner's approval.
 
 ## Setup
 
