@@ -92,9 +92,9 @@ No visual design changed.
 
 | Group | Practice | Finding | Status |
 |---|---|---|---|
-| Meditation | Loving-Kindness Meditation | Step 5 said "before opening your eyes" but no step said to close them. | **Applied (owner approved):** step 1 "Sit comfortably, close your eyes or soften your gaze, and take a few slow, easy breaths." |
-| Breathwork | All 8 | Cautions listed different warning signs; three omitted "dizzy". | **Applied (owner approved):** every caution now says "If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing." (keeps Belly Breathing's "uncomfortable" cue, per qa-reviewer) and still ends "Stop if you feel pain or unwell." |
-| Yoga | Chair Pose | Benefit "warms up the body" is vague. | **Prepared:** "Builds strength in the legs and core." |
+| Meditation | Loving-Kindness Meditation | Step 5 said "before opening your eyes" but no step said to close them. | **Accepted by the owner, in the seed and the proposed migration (not yet applied to the database):** step 1 "Sit comfortably, close your eyes or soften your gaze, and take a few slow, easy breaths." |
+| Breathwork | All 8 | Cautions listed different warning signs; three omitted "dizzy". | **Accepted by the owner, in the seed and the proposed migration (not yet applied to the database):** every caution now says "If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing." (keeps Belly Breathing's "uncomfortable" cue, per qa-reviewer) and still ends "Stop if you feel pain or unwell." |
+| Yoga | Chair Pose | Benefit "warms up the body" is vague. | **Accepted by the owner, subject to final review:** "Builds strength in the legs and core." |
 | Yoga | Figure Four, Mountain, Low Lunge | Image mismatches. | **Accepted by the owner, subject to final review** (section B). |
 | Yoga | Extended Side Angle | Image shows the hand on the floor. | **Owner decision:** keep the original, stronger safety text ("Keep your forearm on your thigh rather than reaching for the floor"); the image must change (section B). |
 | Breathwork | Coherent Breathing | "about five seconds" pace. | **Kept as written:** accurate for this practice; the caution already offers shorter breaths. |
