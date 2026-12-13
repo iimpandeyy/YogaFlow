@@ -27,7 +27,7 @@ type EmptyStateProps = {
 /** Decorative illustration: soft circles and leaves around an optional icon. */
 function EmptyArt({ icon }: { icon?: ReactNode }) {
   return (
-    <div aria-hidden="true" className="relative mx-auto h-28 w-36">
+    <div aria-hidden="true" className="relative mx-auto h-28 w-36 sm:scale-110">
       <svg viewBox="0 0 144 112" focusable="false" className="absolute inset-0 h-full w-full">
         <ellipse cx="72" cy="100" rx="52" ry="6" fill="#EFE6D8" />
         <circle cx="72" cy="52" r="44" fill="#E6EFE9" />
@@ -42,7 +42,7 @@ function EmptyArt({ icon }: { icon?: ReactNode }) {
   );
 }
 
-const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-full border border-sage-200 bg-white px-5 py-2.5 font-semibold text-sage-800 shadow-sm transition-colors duration-150 hover:border-sage-700 hover:bg-sage-50 ${focusRing}`;
+const linkClass = `inline-flex min-h-11 items-center gap-2 rounded-full border border-sage-200 bg-white px-5 py-2.5 font-semibold text-sage-800 shadow-sm transition-colors duration-200 hover:border-sage-700 hover:bg-sage-50 ${focusRing}`;
 
 /**
  * Reusable empty state for libraries and saved views (RC-09): never a blank interface.
@@ -61,13 +61,13 @@ export function EmptyState({
   return (
     <div
       data-state="empty"
-      className="rounded-3xl border border-sand-200 bg-white px-5 py-10 text-center shadow-card sm:px-10 sm:py-14 motion-safe:animate-enter"
+      className="relative overflow-hidden rounded-[2rem] border border-sand-200 bg-white px-5 py-12 text-center shadow-card sm:px-10 sm:py-16 lg:py-20 motion-safe:animate-enter"
     >
       <EmptyArt icon={icon} />
       <Heading
         ref={headingRef}
         tabIndex={headingRef ? -1 : undefined}
-        className="mt-6 font-serif text-2xl font-semibold break-words text-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-800"
+        className="mt-6 font-serif text-2xl font-semibold break-words text-ink sm:mt-8 sm:text-3xl focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-800"
       >
         {title}
       </Heading>

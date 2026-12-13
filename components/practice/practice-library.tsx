@@ -50,7 +50,7 @@ export function PracticeLibrary({ type, result, basePath, selectHint }: Practice
 
   return (
     <>
-      {selectHint ? <p className="mb-5 text-muted">{selectHint}</p> : null}
+      {selectHint ? <p className="mb-6 text-muted">{selectHint}</p> : null}
       <PracticeGrid practices={result.data} basePath={basePath} />
     </>
   );
@@ -63,14 +63,17 @@ export function PracticeLibrary({ type, result, basePath, selectHint }: Practice
 export function PracticeGrid({
   practices,
   basePath,
+  variant = "default",
 }: {
   practices: readonly Practice[];
   basePath: string;
+  /** "feature" is the Yoga Library's larger card style; other libraries keep the default. */
+  variant?: "default" | "feature";
 }) {
   return (
     <ul
       role="list"
-      className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7 motion-safe:animate-enter"
+      className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 motion-safe:animate-enter"
     >
       {practices.map((practice) => (
         <li key={practice.slug} className="min-w-0">
@@ -78,6 +81,7 @@ export function PracticeGrid({
             practice={practice}
             href={`${basePath}/${encodeURIComponent(practice.slug)}`}
             headingLevel={2}
+            variant={variant}
           />
         </li>
       ))}

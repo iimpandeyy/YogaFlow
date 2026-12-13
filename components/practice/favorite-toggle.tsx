@@ -7,7 +7,17 @@ import { useSavedPractices } from "@/lib/saved";
 type FavoriteToggleProps = {
   /** Stable practice ID. Only this value is saved (POLICY §3). */
   slug: string;
+  /**
+   * Visual tone. "forest" is the deep-green style of the Yoga details page; the default is
+   * unchanged. Behaviour, labels, and states are identical in both.
+   */
+  tone?: "default" | "forest";
 };
+
+/** Saved/unsaved looks for the "forest" tone (Yoga details). */
+const FOREST_ON =
+  "border-[#1f4a3a] bg-[#1f4a3a] text-white shadow-[0_8px_18px_-10px_rgb(13_31_25/0.7)] hover:border-[#143b2f] hover:bg-[#143b2f]";
+const FOREST_OFF = "border-[#1f4a3a] bg-[#fdfbf6] text-[#143b2f] hover:bg-[#eef3e8]";
 
 /** Heart icon; filled when saved. Decorative: the state is always also given in text. */
 function HeartIcon({ filled }: { filled: boolean }) {
@@ -39,7 +49,7 @@ function HeartIcon({ filled }: { filled: boolean }) {
  * - Each toggle updates immediately and writes a brief confirmation to a polite live region that
  *   stays mounted, so screen readers announce it.
  */
-export function FavoriteToggle({ slug }: FavoriteToggleProps) {
+export function FavoriteToggle({ slug, tone = "default" }: FavoriteToggleProps) {
   const { hydrated, favorites } = useSavedPractices();
   const [confirmation, setConfirmation] = useState("");
   const saved = hydrated && favorites.has(slug);
@@ -57,9 +67,13 @@ export function FavoriteToggle({ slug }: FavoriteToggleProps) {
   const base = `inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 px-6 py-2.5 font-semibold shadow-sm transition-colors duration-150 sm:w-auto ${focusRing}`;
   const look = !hydrated
     ? "cursor-not-allowed border-sand-200 bg-sand-100 text-muted shadow-none"
-    : saved
-      ? "border-sage-700 bg-sage-700 text-white hover:border-sage-800 hover:bg-sage-800"
-      : "border-sage-700 bg-white text-sage-800 hover:bg-sage-50";
+    : tone === "forest"
+      ? saved
+        ? FOREST_ON
+        : FOREST_OFF
+      : saved
+        ? "border-sage-700 bg-sage-700 text-white hover:border-sage-800 hover:bg-sage-800"
+        : "border-sage-700 bg-white text-sage-800 hover:bg-sage-50";
 
   return (
     <div data-favorite-toggle className="flex min-w-0 flex-col gap-1">

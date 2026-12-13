@@ -18,6 +18,7 @@ Yoga instructors and wellness coaches are stakeholders only. They have no in-app
 ## 2. Wellness and general-information boundary
 
 - YogaFlow provides **general educational wellness information only**. It must not claim to diagnose, treat, cure, or prevent any medical condition, and it must not present itself as a substitute for professional medical advice (RC-01).
+  - Images must not contain printed text, logos, or claims. The 2026-12-04 owner exception for seven pilot images with printed text (for example "Reduces Stress & Anxiety") was **retired on 2026-12-13**: the owner replaced those images on 2026-12-09 with photo-style images that contain no printed text, and no shipped image relies on it (verified against the recorded source-image hashes).
 - No diagnosis or self-diagnosis prompts, no health questionnaires, no condition-based filtering, no personalized medical recommendations, and no rehabilitation programs (DD-05; SDD §2.3).
 - A **visible general-wellness disclaimer** appears across the app and is reinforced on practice detail pages (US-10; #14). Its wording follows the SDD: general wellness information, not medical advice. It must not make stronger medical claims (Plan §1.4).
 - YogaFlow does not replace a qualified yoga teacher, a medical professional, or individualized health advice (SDD §2.1).
@@ -53,6 +54,7 @@ Yoga instructors and wellness coaches are stakeholders only. They have no in-app
 - Do not scrape or copy third-party instructions or images (#8).
 - AI-written instructional text or imagery that a human has not reviewed, or that is unlicensed, must be **clearly marked as placeholder/draft** (`is_placeholder`) until a human reviews it (D4; OQ-02).
   - **Approved disclosure (owner decision 2026-12-03):** on AI-generated imagery the visible marking is the label **"AI-generated visual"**, a small, legible badge on the image. For practices still marked `is_placeholder = true`, the detail page also states: "This practice's text and visual were created with AI and have not yet been reviewed by a person." That sentence is not shown on human-reviewed content.
+  - **Owner decision 2026-12-09 (amends the 2026-12-03 decision):** the "AI-generated visual" badge is removed from all images (practice cards, detail pages, and the Home page). For `is_placeholder = true` practices the disclosure is the detail-page sentence above, in the Source & attribution section, together with the image attribution "AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)" and alt text that begins "AI-generated image".
 - Keep the library small and curated, with a consistent schema and terminology (DD-02; RISK-03). Owner decision 2026-12-03 amends Plan D4: the curated library is 30 Yoga, 8 Breathwork, and 3 Meditation practices (originally 6, 3, and 3). DD-02 still applies: curated content with a consistent schema.
 - Images are static repository assets. Supabase Storage is not used (Plan §1.4).
 
@@ -82,7 +84,7 @@ Core YogaFlow screens and interactions target **WCAG 2.2 AA** (Plan §1.4; RC-06
 | Allowed (MVP) | Prohibited without an SDD update or documented human decision |
 |---|---|
 | Browse the Yoga, Breathwork, and Meditation libraries | Sign-in, accounts, profiles, Supabase Authentication |
-| Keyword search and difficulty/body-focus filters on Yoga | Search or filters beyond Yoga |
+| Keyword search and difficulty/body-focus filters on Yoga; title/summary keyword search on Breathwork and Meditation (owner decisions 2026-12-10) | Filters beyond Yoga |
 | Practice details with caution, instructions, and benefits/purpose | Medical claims, diagnosis, treatment, or personalized advice |
 | Save/remove Favorites; add/remove Routine items (no duplicates) | Routine reordering or drag-and-drop (OQ-03); multiple named routines |
 | Clear empty, loading, and failure states | Sharing, social features, comments, messaging |

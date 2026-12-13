@@ -22,11 +22,17 @@ export interface OutputTarget {
   kind: "practice" | "hero";
   /** Repository-relative output path, always forward slashes and always `.webp`. */
   output: string;
-  width: number;
-  height: number;
-  /** Minimum source size, so the output is never upscaled. */
-  minSourceWidth: number;
-  minSourceHeight: number;
+  /**
+   * Required aspect ratio of the crop (practices: 4:3), or undefined when any aspect is allowed
+   * (the hero keeps its own crop shape).
+   */
+  aspect?: { width: number; height: number };
+  /** Largest output size: a bigger crop is scaled down to it; a smaller one is kept as is. */
+  maxWidth: number;
+  maxHeight: number;
+  /** Smallest acceptable output size. Images are never upscaled, so a smaller crop is refused. */
+  minWidth: number;
+  minHeight: number;
   maxBytes: number;
 }
 
@@ -37,9 +43,19 @@ export interface CropRect {
   height: number;
 }
 
-export const PRACTICE_OUTPUT = { width: 1280, height: 960, maxBytes: 180 * 1024 } as const;
-export const PRACTICE_MIN_SOURCE = { width: 1600, height: 1200 } as const;
+/** Practice images: 4:3, at most 1280x960 and at least 640x480 (never upscaled). */
+export const PRACTICE_OUTPUT = {
+  width: 1280,
+  height: 960,
+  minWidth: 640,
+  minHeight: 480,
+  maxBytes: 180 * 1024,
+} as const;
 export const HERO_MAX_BYTES = 300 * 1024;
+/** Hero crops are delivered at their native (cropped) size, never upscaled, and at least this. */
+export const HERO_MIN_SIDE = 720;
+/** The committed per-image crop configuration (source pixels). */
+export const CROP_CONFIG_FILE = "scripts/image-crops.json";
 export const INTAKE_EXTENSIONS = [".png", ".jpg", ".jpeg", ".webp"] as const;
 export const PROVENANCE_FILE = "provenance.json";
 /** Every committed WebP practice image must stay at or under this size (tests enforce it). */
@@ -47,29 +63,22 @@ export const WEBP_PRACTICE_TEST_MAX_BYTES = 250 * 1024;
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** The two Home hero crops (#57). Each comes from its own owner-provided source file. */
-export const HERO_TARGETS: OutputTarget[] = [
-  {
-    name: "home-hero-desktop",
+/**
+ * The two Home hero images (#57). Each comes from its own owner-provided source file and is
+ * delivered at its native size, or at the size of its configured crop; it is never upscaled.
+ */
+export const HERO_TARGETS: OutputTarget[] = ["home-hero-desktop", "home-hero-mobile"].map(
+  (name): OutputTarget => ({
+    name,
     kind: "hero",
-    output: "public/images/home/home-hero-desktop.webp",
-    width: 1920,
-    height: 1080,
-    minSourceWidth: 1920,
-    minSourceHeight: 1080,
+    output: `public/images/home/${name}.webp`,
+    maxWidth: Number.POSITIVE_INFINITY,
+    maxHeight: Number.POSITIVE_INFINITY,
+    minWidth: HERO_MIN_SIDE,
+    minHeight: HERO_MIN_SIDE,
     maxBytes: HERO_MAX_BYTES,
-  },
-  {
-    name: "home-hero-mobile",
-    kind: "hero",
-    output: "public/images/home/home-hero-mobile.webp",
-    width: 1200,
-    height: 1500,
-    minSourceWidth: 1500,
-    minSourceHeight: 1875,
-    maxBytes: HERO_MAX_BYTES,
-  },
-];
+  }),
+);
 
 /** Builds the full list of expected outputs: one per seed practice slug plus the two hero crops. */
 export function buildTargets(practiceSlugs: readonly string[]): OutputTarget[] {
@@ -79,10 +88,11 @@ export function buildTargets(practiceSlugs: readonly string[]): OutputTarget[] {
       name: slug,
       kind: "practice",
       output: `public/images/practices/${slug}.webp`,
-      width: PRACTICE_OUTPUT.width,
-      height: PRACTICE_OUTPUT.height,
-      minSourceWidth: PRACTICE_MIN_SOURCE.width,
-      minSourceHeight: PRACTICE_MIN_SOURCE.height,
+      aspect: { width: 4, height: 3 },
+      maxWidth: PRACTICE_OUTPUT.width,
+      maxHeight: PRACTICE_OUTPUT.height,
+      minWidth: PRACTICE_OUTPUT.minWidth,
+      minHeight: PRACTICE_OUTPUT.minHeight,
       maxBytes: PRACTICE_OUTPUT.maxBytes,
     };
   });
@@ -167,6 +177,128 @@ export function aspectDeviation(
   const source = sourceWidth / sourceHeight;
   const target = targetWidth / targetHeight;
   return Math.abs(source - target) / target;
+}
+
+/** A crop as written in `scripts/image-crops.json`: source pixels, top-left origin. */
+export interface CropConfigEntry {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** True when `height` is within 1 px of the height `width` needs for the aspect ratio. */
+export function matchesAspect(
+  width: number,
+  height: number,
+  aspect: { width: number; height: number },
+): boolean {
+  return Math.abs(height - (width * aspect.height) / aspect.width) <= 1;
+}
+
+/**
+ * Validates the crop configuration: an object keyed by known target name, each value exactly
+ * `{ x, y, w, h }` with non-negative integer offsets and positive integer sizes. Crops for
+ * targets with a required aspect ratio (practices: 4:3) must match it within 1 px. Source bounds
+ * and minimum size are checked per image by `planOutput`, which knows the source size.
+ */
+export function validateCropConfig(
+  config: unknown,
+  targets: readonly OutputTarget[],
+): { crops: Map<string, CropConfigEntry>; problems: string[] } {
+  const crops = new Map<string, CropConfigEntry>();
+  const problems: string[] = [];
+  if (typeof config !== "object" || config === null || Array.isArray(config)) {
+    return { crops, problems: ["crop config must be an object keyed by image name"] };
+  }
+  const byName = new Map(targets.map((target) => [target.name, target]));
+  for (const [name, value] of Object.entries(config as Record<string, unknown>)) {
+    const target = byName.get(name);
+    if (!target) {
+      problems.push(`crop config names an unknown image: ${name}`);
+      continue;
+    }
+    if (typeof value !== "object" || value === null || Array.isArray(value)) {
+      problems.push(`${name}: crop must be an object with x, y, w, h`);
+      continue;
+    }
+    const record = value as Record<string, unknown>;
+    const keys = Object.keys(record).sort().join(",");
+    if (keys !== "h,w,x,y") {
+      problems.push(`${name}: crop must have exactly the fields x, y, w, h`);
+      continue;
+    }
+    const { x, y, w, h } = record;
+    const ints = [x, y, w, h].every((n) => Number.isInteger(n));
+    if (
+      !ints ||
+      (x as number) < 0 ||
+      (y as number) < 0 ||
+      (w as number) <= 0 ||
+      (h as number) <= 0
+    ) {
+      problems.push(`${name}: crop values must be integers (x, y >= 0; w, h > 0)`);
+      continue;
+    }
+    const crop = { x, y, w, h } as CropConfigEntry;
+    if (target.aspect && !matchesAspect(crop.w, crop.h, target.aspect)) {
+      problems.push(
+        `${name}: crop ${crop.w}x${crop.h} is not ${target.aspect.width}:${target.aspect.height} (within 1 px)`,
+      );
+      continue;
+    }
+    crops.set(name, crop);
+  }
+  return { crops, problems };
+}
+
+export interface OutputPlan {
+  crop: CropRect;
+  width: number;
+  height: number;
+}
+
+/**
+ * Decides the source crop and the output size for one image. Uses the configured crop when there
+ * is one (it must lie inside the source), otherwise a centered crop to the required aspect (or
+ * the whole source for a target without one). A crop larger than the maximum is scaled down to
+ * it; a smaller crop is kept at its own size, so nothing is ever upscaled. Returns problems when
+ * the crop is out of bounds or the output would be below the minimum size.
+ */
+export function planOutput(
+  target: OutputTarget,
+  source: { width: number; height: number },
+  configured?: CropConfigEntry,
+): { plan?: OutputPlan; problems: string[] } {
+  const problems: string[] = [];
+  let crop: CropRect;
+  if (configured) {
+    crop = { x: configured.x, y: configured.y, width: configured.w, height: configured.h };
+    if (crop.x + crop.width > source.width || crop.y + crop.height > source.height) {
+      problems.push(
+        `crop ${crop.width}x${crop.height} at ${crop.x},${crop.y} lies outside the ${source.width}x${source.height} source`,
+      );
+      return { problems };
+    }
+  } else if (target.aspect) {
+    crop = centerCrop(source.width, source.height, target.aspect.width, target.aspect.height);
+  } else {
+    crop = { x: 0, y: 0, width: source.width, height: source.height };
+  }
+  let width = crop.width;
+  let height = crop.height;
+  if (width > target.maxWidth || height > target.maxHeight) {
+    const scale = Math.min(target.maxWidth / width, target.maxHeight / height);
+    width = Math.round(width * scale);
+    height = Math.round(height * scale);
+  }
+  if (width < target.minWidth || height < target.minHeight) {
+    problems.push(
+      `output ${width}x${height} is below the minimum ${target.minWidth}x${target.minHeight} (images are never upscaled)`,
+    );
+    return { problems };
+  }
+  return { plan: { crop, width, height }, problems };
 }
 
 function u16be(bytes: Uint8Array, offset: number): number {
@@ -365,6 +497,82 @@ export function validateProvenanceEntry(entry: unknown): string[] {
     problems.push(`"embedded_ai_provenance" must be "yes", "no", or "unknown"`);
   }
   return problems;
+}
+
+const PLAIN_FILE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+
+/**
+ * Reads the owner's `provenance.json` in either accepted shape and returns its entries keyed by
+ * intake file name:
+ *   - `{ "files": { "<name>.png": { ...fields } } }` (the documented format), or
+ *   - `{ "schema_version": 1, "assets": [{ "file": "<name>.png", ...fields }] }`.
+ * Entries are returned without the `file` key, so they are validated with
+ * `validateProvenanceEntry` exactly as before. Problems never repeat a field value; an invalid
+ * file name is reported by its position only.
+ */
+export function normalizeProvenance(parsed: unknown): {
+  entries: Map<string, unknown>;
+  problems: string[];
+} {
+  const entries = new Map<string, unknown>();
+  const problems: string[] = [];
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    return { entries, problems: ["provenance must be a JSON object"] };
+  }
+  const root = parsed as Record<string, unknown>;
+  const hasFiles = "files" in root;
+  const hasAssets = "assets" in root;
+  if (hasFiles === hasAssets) {
+    return { entries, problems: ['provenance must have exactly one of "files" or "assets"'] };
+  }
+  if (hasFiles) {
+    const unexpected = Object.keys(root).filter((key) => key !== "files");
+    for (const key of unexpected) problems.push(`unexpected top-level field "${key}"`);
+    const files = root.files;
+    if (typeof files !== "object" || files === null || Array.isArray(files)) {
+      problems.push('"files" must be an object keyed by file name');
+      return { entries, problems };
+    }
+    for (const [file, entry] of Object.entries(files as Record<string, unknown>)) {
+      if (!PLAIN_FILE_NAME.test(file)) {
+        problems.push('"files" has a key that is not a plain file name');
+        continue;
+      }
+      entries.set(file, entry);
+    }
+    return { entries, problems };
+  }
+  const unexpected = Object.keys(root).filter(
+    (key) => key !== "assets" && key !== "schema_version",
+  );
+  for (const key of unexpected) problems.push(`unexpected top-level field "${key}"`);
+  if (
+    "schema_version" in root &&
+    !(Number.isInteger(root.schema_version) && (root.schema_version as number) >= 1)
+  ) {
+    problems.push('"schema_version" must be a positive integer');
+  }
+  if (!Array.isArray(root.assets)) {
+    problems.push('"assets" must be an array');
+    return { entries, problems };
+  }
+  root.assets.forEach((asset: unknown, index: number) => {
+    if (typeof asset !== "object" || asset === null || Array.isArray(asset)) {
+      problems.push(`assets[${index}] must be an object`);
+      return;
+    }
+    const { file, ...rest } = asset as Record<string, unknown>;
+    if (typeof file !== "string" || !PLAIN_FILE_NAME.test(file)) {
+      problems.push(`assets[${index}].file must be a plain file name`);
+      return;
+    }
+    if (entries.has(file)) {
+      problems.push(`assets[${index}] describes a file that is already described: ${file}`);
+      return;
+    }
+    entries.set(file, rest);
+  });
+  return { entries, problems };
 }
 
 /** WebP quality steps tried in order until the encoded file fits its size budget. */

@@ -13,7 +13,11 @@ import { yogaRow } from "../fixtures/practice-rows";
 vi.mock("@/lib/content", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/content")>()),
   getPracticeBySlug: vi.fn(),
+  // Home reads practice counts; an empty library is enough here.
+  listPractices: vi.fn(async () => ({ ok: true, data: [] })),
 }));
+
+vi.mock("next/server", () => ({ connection: vi.fn(async () => {}) }));
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
@@ -47,8 +51,8 @@ describe("root layout general-wellness disclaimer (#14)", () => {
     expect(footerDisclaimer(doc)).toBe(WELLNESS_DISCLAIMER);
   });
 
-  it("renders the footer disclaimer on the Home page", () => {
-    const doc = renderLayout(<HomePage />);
+  it("renders the footer disclaimer on the Home page", async () => {
+    const doc = renderLayout(await HomePage());
     expect(footerDisclaimer(doc)).toBe(WELLNESS_DISCLAIMER);
   });
 

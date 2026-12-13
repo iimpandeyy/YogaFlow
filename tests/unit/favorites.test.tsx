@@ -235,8 +235,10 @@ describe("Favorites page", () => {
     await renderFavoritesPage();
 
     const list = screen.getByRole("list", { name: "Saved practices" });
+    // Card titles sit under the "Saved Practices" h2.
+    expect(screen.getByRole("heading", { level: 2, name: "Saved Practices" })).toBeVisible();
     const titles = within(list)
-      .getAllByRole("heading", { level: 2 })
+      .getAllByRole("heading", { level: 3 })
       .map((heading) => heading.textContent);
     expect(titles).toEqual([meditation.title, yoga.title, breathwork.title]);
 
@@ -277,22 +279,52 @@ describe("Favorites page", () => {
       screen.getByRole("button", { name: `Remove ${breathwork.title} from Favorites` }),
     );
     expect(storage.saved().favorites).toEqual([]);
-    expect(screen.getByRole("heading", { level: 2, name: "No Favorites yet" })).toBeVisible();
-    const emptyHeading = screen.getByRole("heading", { level: 2, name: "No Favorites yet" });
+    expect(screen.getByRole("heading", { level: 3, name: "No Favorites yet" })).toBeVisible();
+    const emptyHeading = screen.getByRole("heading", { level: 3, name: "No Favorites yet" });
     expect(emptyHeading).toHaveAttribute("tabindex", "-1");
     expect(emptyHeading).toHaveFocus();
+  });
+
+  it("shows the real saved count in the hero and the discovery panel", async () => {
+    useStorage({ favorites: [yoga.slug, "removed-practice"] });
+    contentLoads();
+    await renderFavoritesPage();
+
+    const hero = screen.getByRole("region", { name: "Favorites" });
+    // Stale slugs are not counted: the count matches the cards shown.
+    expect(within(hero).getByText("1 Saved Practice")).toBeInTheDocument();
+    const discover = screen.getByRole("region", { name: "Discover more practices" });
+    expect(within(discover).getByRole("link", { name: "Browse Breathwork" })).toHaveAttribute(
+      "href",
+      "/breathwork",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: `Remove ${yoga.title} from Favorites` }));
+    expect(within(hero).getByText("0 Saved Practices")).toBeInTheDocument();
+  });
+
+  it("uses the plural count and keeps the discovery panel for a larger collection", async () => {
+    useStorage({ favorites: [yoga.slug, breathwork.slug, meditation.slug] });
+    contentLoads();
+    await renderFavoritesPage();
+
+    expect(screen.getByText("3 Saved Practices")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Discover more practices" })).toBeInTheDocument();
   });
 
   it("shows an empty state that explains Favorites and links to discovery", async () => {
     contentLoads();
     await renderFavoritesPage();
 
-    expect(screen.getByRole("heading", { level: 2, name: "No Favorites yet" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 3, name: "No Favorites yet" })).toBeVisible();
     expect(
-      screen.getByText(
-        "Save a practice from its details page to find it here. Favorites are kept in this browser only.",
-      ),
+      screen.getByText("Save practices you enjoy and they’ll appear here."),
     ).toBeInTheDocument();
+    expect(screen.getByText("Favorites are kept in this browser only.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Explore Practices" })).toHaveAttribute(
+      "href",
+      "/yoga",
+    );
     for (const [label, href] of [
       ["Browse Yoga", "/yoga"],
       ["Browse Breathwork", "/breathwork"],
@@ -306,7 +338,7 @@ describe("Favorites page", () => {
     useStorage({ favorites: ["removed-practice"] });
     contentLoads();
     await renderFavoritesPage();
-    expect(screen.getByRole("heading", { level: 2, name: "No Favorites yet" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 3, name: "No Favorites yet" })).toBeVisible();
     expect(storage.saved().favorites).toEqual(["removed-practice"]);
   });
 
@@ -338,7 +370,7 @@ describe("Favorites page", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     contentFails();
     await renderFavoritesPage();
-    expect(screen.getByRole("heading", { level: 2, name: "No Favorites yet" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 3, name: "No Favorites yet" })).toBeVisible();
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
@@ -366,6 +398,6 @@ describe("Favorites page", () => {
     unmount();
 
     await renderFavoritesPage();
-    expect(screen.getByRole("heading", { level: 2, name: "No Favorites yet" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 3, name: "No Favorites yet" })).toBeVisible();
   });
 });

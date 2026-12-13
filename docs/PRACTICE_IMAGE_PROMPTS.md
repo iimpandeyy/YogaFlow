@@ -505,3 +505,83 @@ network access or API key and never connects to Supabase.
 Options: `--check` validates only and writes nothing; `--only a,b` limits the run to some names;
 `--intake <dir>` and `--out <dir>` point at other folders for a dry run (`--out` must be the
 repository root or a folder outside the repository).
+
+## 12. Pilot (2026-12-04)
+
+The owner delivered 9 pilot files (7 practices: `mountain-pose`, `warrior-ii`, `tree-pose`,
+`downward-facing-dog`, `belly-breathing`, `box-breathing`, `body-scan-meditation`; plus both hero
+files) and decided on **2026-12-04**:
+
+- **Designed visuals accepted.** The files are not regenerated. The owner accepts them as
+  intentionally designed AI visuals, even though they contain typography, a "YogaFlow" logo,
+  titles, benefit icon lists, a breathing diagram, and decorative props. The source PNGs are never
+  modified. Practice sources are 1448×1086 (~4:3). The hero sources are 1672×941 (desktop) and
+  941×1672 (mobile) and are used at their native size, never upscaled.
+- **Provenance format.** The owner's `provenance.json` uses
+  `{ "schema_version": 1, "assets": [{ "file": "<name>.png", ...fields }] }`. The pipeline accepts
+  it alongside the `files` shape in §10 and validates and screens the same fields.
+
+**Policy-driven crop rule.** The designed side panels contain health and benefit claims (for
+example "Calms the Nervous System", "Reduces Stress & Anxiety", "Improves Rest & Sleep", "Supports
+Spinal Health"). These must not appear on the site (POLICY §2), and the titles would also duplicate
+the page's own text. So **no rendered text, claim, logo, icon, or diagram from an image may be
+visible on the site**, not even partially. Each image is cropped around the person only. The crops
+are committed in `scripts/image-crops.json` (source pixels). Practice crops are 4:3 within 1 px.
+The output is the crop size, scaled down to at most 1280×960, and must be at least 640×480.
+Nothing is upscaled. Without a configured crop, the pipeline uses a centered 4:3 crop.
+
+**Practice images: not shipped.** None of the 7 practice files can be cropped to 4:3 around the
+whole person without showing text or claims. The person overlaps the text panels in every image.
+The widest text-free 4:3 crops (source pixels) are:
+
+| Slug | Widest clean 4:3 crop | What is lost |
+|---|---|---|
+| `mountain-pose` | 568×426 | Everything below the waist; hands cut |
+| `tree-pose` | 688×516 | Standing leg and foot placement |
+| `warrior-ii` | 716×537 | Both hands and the legs |
+| `downward-facing-dog` | 704×528 | Hands, feet, and lower legs |
+| `belly-breathing` | 556×417 | The hands on the belly (head and chest only) |
+| `box-breathing` | 432×324 | Everything below the neck |
+| `body-scan-meditation` | 564×423 (below the glowing outline) | Most of the reclining body |
+
+Five of these are also below the 640×480 minimum. Until the owner chooses an option, the 7
+practices keep their SVG illustrations, and there is no seed or migration change. The options are:
+
+- (a) Do not ship them.
+- (b) Accept partial upper-body crops.
+- (c) Allow derived edits other than cropping (owner approval needed).
+- (d) Provide clean files without text.
+
+**Home hero: shipped through crops.** The hero files are cropped to the person only, with none of
+the image's headline, subtitle, button, icons, or logo:
+
+- `home-hero-desktop` uses crop `{x 820, y 0, w 852, h 941}` from `md` up. It excludes the
+  headline, which ends at about x 795, but it also cuts the man's left hand and forearm.
+- `home-hero-mobile` uses crop `{x 0, y 506, w 941, h 774}` below `md`. It shows the whole figure.
+
+> **Superseded 2026-12-09:** the owner replaced the pilot hero and practice images with text-free,
+> photo-style images; the shipped Home hero has no Buddha statue, and the "AI-generated visual"
+> label was removed everywhere (POLICY §6). The notes below describe the 2026-12-04 pilot only.
+
+Both are WebP files at their native cropped size (about 93 KB and 63 KB). They are decorative
+(`alt=""`) because the real Home headline carries the meaning, and they keep the visible
+"AI-generated visual" label. Owner-visible notes:
+
+- A small Buddha statue remains in both hero crops and cannot be removed without cutting the person.
+- The subject looks younger than the approved concept ("a man in his fifties", §8).
+
+**Owner correction (2026-12-04): practice images shown in full.** The owner then chose to show
+all 7 practice images whole, with no text-removing crop. This replaces the crop rule and the
+"not shipped" result above for these 7 practices (the Home hero crops are unchanged). Each source is
+converted full frame (`{x 0, y 0, w 1448, h 1086}` in `scripts/image-crops.json`) to a 1280×960
+WebP and displayed at 4:3 with `object-contain`. The "AI-generated visual" label stays visible,
+`is_placeholder` stays true, and the practice text is unchanged. The seed carries the new paths,
+and `supabase/migrations/20261204000000_pilot_practice_images.sql` is PROPOSED for the owner to
+apply.
+
+- **Retired 2026-12-13.** The owner exception (2026-12-04, POLICY §2) that allowed these 7 pilot
+  images to be shown with text printed inside them no longer applies: the owner replaced all 7 on
+  2026-12-09 with photo-style images that contain no printed text, and the pilot migration above
+  was never applied (superseded by `20261209000000_practice_images.sql`).
+
+**Fallback.** Every SVG illustration stays in the repository as rollback and fallback (§9).

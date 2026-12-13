@@ -51,6 +51,23 @@ function sqlValue(value: unknown): string {
   throw new Error(`Unsupported seed value: ${JSON.stringify(value)}`);
 }
 
+/**
+ * `update public.practices set … where slug = …;` statements that set only the given columns.
+ * Content-correction migrations (for example
+ * supabase/migrations/20261213000000_content_corrections.sql) embed exactly this text, so their
+ * values and escaping match the seed.
+ */
+export function buildUpdateSql(changes: { slug: string; values: Partial<PracticeRow> }[]): string {
+  return changes
+    .map(({ slug, values }) => {
+      const sets = Object.entries(values)
+        .map(([column, value]) => `${column} = ${sqlValue(value)}`)
+        .join(",\n    ");
+      return `update public.practices\n  set ${sets}\n  where slug = ${sqlText(slug)};`;
+    })
+    .join("\n\n");
+}
+
 export function readSeedRows(path: string = SEED_JSON_PATH): PracticeRow[] {
   return JSON.parse(readFileSync(path, "utf8")) as PracticeRow[];
 }

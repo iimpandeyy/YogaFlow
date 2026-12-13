@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { RoutineIcon } from "@/components/layout/icons";
-import { PageHeader, pageContainer } from "@/components/layout/page-header";
 import { RoutineView, type RoutineContent } from "@/components/routine/routine-view";
 import { listPractices, PRACTICE_TYPES, type Practice } from "@/lib/content";
 
@@ -30,16 +28,6 @@ async function loadRoutineContent(): Promise<RoutineContent> {
 
 export default async function RoutinePage() {
   const content = await loadRoutineContent();
-  return (
-    <div>
-      <PageHeader
-        title="Routine"
-        tone="sand"
-        icon={<RoutineIcon className="h-6 w-6 sm:h-7 sm:w-7" />}
-      />
-      <div className={`${pageContainer} py-8 sm:py-12`}>
-        <RoutineView content={content} />
-      </div>
-    </div>
-  );
+  // The view owns the hero too, so its count comes from the same Routine state as the list.
+  return <RoutineView content={content} />;
 }

@@ -7,7 +7,17 @@ import { useSavedPractices } from "@/lib/saved";
 type RoutineToggleProps = {
   /** Stable practice ID. Only this value is saved (POLICY §3). */
   slug: string;
+  /**
+   * Visual tone. "forest" is the deep-green style of the Yoga details page; the default is
+   * unchanged. Behaviour, labels, and states are identical in both.
+   */
+  tone?: "default" | "forest";
 };
+
+/** Saved/unsaved looks for the "forest" tone (Yoga details). */
+const FOREST_ON =
+  "border-[#1f4a3a] bg-[#1f4a3a] text-white shadow-[0_8px_18px_-10px_rgb(13_31_25/0.7)] hover:border-[#143b2f] hover:bg-[#143b2f]";
+const FOREST_OFF = "border-[#1f4a3a] bg-[#fdfbf6] text-[#143b2f] hover:bg-[#eef3e8]";
 
 /**
  * Plus icon when the practice can be added; check mark once it is in the Routine.
@@ -42,7 +52,7 @@ function RoutineIcon({ added }: { added: boolean }) {
  * - Until saved state has loaded in this browser (`hydrated`), the button is disabled and neutral.
  * - Each change writes a brief confirmation to a polite live region that stays mounted.
  */
-export function RoutineToggle({ slug }: RoutineToggleProps) {
+export function RoutineToggle({ slug, tone = "default" }: RoutineToggleProps) {
   const { hydrated, routine } = useSavedPractices();
   const [confirmation, setConfirmation] = useState("");
   const added = hydrated && routine.has(slug);
@@ -59,9 +69,13 @@ export function RoutineToggle({ slug }: RoutineToggleProps) {
   const base = `inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 px-6 py-2.5 font-semibold shadow-sm transition-colors duration-150 sm:w-auto ${focusRing}`;
   const look = !hydrated
     ? "cursor-not-allowed border-sand-200 bg-sand-100 text-muted shadow-none"
-    : added
-      ? "border-sage-700 bg-sage-700 text-white hover:border-sage-800 hover:bg-sage-800"
-      : "border-sage-700 bg-white text-sage-800 hover:bg-sage-50";
+    : tone === "forest"
+      ? added
+        ? FOREST_ON
+        : FOREST_OFF
+      : added
+        ? "border-sage-700 bg-sage-700 text-white hover:border-sage-800 hover:bg-sage-800"
+        : "border-sage-700 bg-white text-sage-800 hover:bg-sage-50";
 
   return (
     <div data-routine-toggle className="flex min-w-0 flex-col gap-1">

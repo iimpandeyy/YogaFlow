@@ -54,7 +54,19 @@ for (const library of LIBRARIES) {
       await expect(page.getByRole("heading", { level: 1, name: title, exact: true })).toBeVisible();
       const image = page.getByRole("main").locator("header img").first();
       await expect(image).toBeVisible();
-      expect((await image.getAttribute("alt"))?.trim(), `${href} image alt`).toBeTruthy();
+      const alt = (await image.getAttribute("alt"))?.trim();
+      if (alt) {
+        expect(alt, `${href} image alt`).toBeTruthy();
+      } else {
+        // A decorative photo (owner decision 2026-12-13) comes with an instructional illustration
+        // that carries the description, shown with the steps.
+        const illustration = page.locator('[data-slot="instructional-illustration"] img');
+        await expect(illustration, `${href} instructional illustration`).toBeVisible();
+        expect(
+          (await illustration.getAttribute("alt"))?.trim(),
+          `${href} illustration alt`,
+        ).toBeTruthy();
+      }
       await expect(
         page.getByRole("heading", { level: 2, name: "Safety & Caution", exact: true }),
       ).toBeVisible();

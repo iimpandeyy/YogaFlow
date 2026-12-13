@@ -1,11 +1,19 @@
 // @vitest-environment node
+import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { readSeedRows } from "@/scripts/generate-seed";
 import {
   aspectDeviation,
   buildTargets,
   centerCrop,
   classifyIntakeFiles,
+  CROP_CONFIG_FILE,
+  matchesAspect,
+  normalizeProvenance,
+  planOutput,
+  validateCropConfig,
   extensionMatchesFormat,
   findSensitiveContent,
   findUnsafeOutputParent,
@@ -18,6 +26,8 @@ import {
   readImageInfo,
   validateProvenanceEntry,
 } from "@/scripts/image-pipeline.mjs";
+
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 
 /**
  * Unit tests for the pure helpers of the realistic-image pipeline (Issues #56, #57). Uses only
@@ -145,16 +155,19 @@ describe("output targets and intake names", () => {
   const targets = buildTargets(["mountain-pose", "tree-pose"]);
   const names = targets.map((target) => target.name);
 
-  it("maps each practice slug to a 1280x960 WebP and adds the two hero crops", () => {
+  it("maps each practice slug to a 4:3 WebP of 640x480 to 1280x960 and adds the two hero images", () => {
     expect(targets.find((target) => target.name === "tree-pose")).toMatchObject({
       output: "public/images/practices/tree-pose.webp",
-      width: 1280,
-      height: 960,
+      aspect: { width: 4, height: 3 },
+      maxWidth: 1280,
+      maxHeight: 960,
+      minWidth: 640,
+      minHeight: 480,
       maxBytes: 180 * 1024,
     });
-    expect(HERO_TARGETS.map((target) => [target.output, target.width, target.height])).toEqual([
-      ["public/images/home/home-hero-desktop.webp", 1920, 1080],
-      ["public/images/home/home-hero-mobile.webp", 1200, 1500],
+    expect(HERO_TARGETS.map((target) => [target.output, target.aspect, target.maxBytes])).toEqual([
+      ["public/images/home/home-hero-desktop.webp", undefined, 300 * 1024],
+      ["public/images/home/home-hero-mobile.webp", undefined, 300 * 1024],
     ]);
     for (const target of targets) expect(target.output.endsWith(".webp")).toBe(true);
   });
@@ -209,6 +222,166 @@ describe("crop and encoding math", () => {
 
   it("steps WebP quality down from 0.8 to 0.5", () => {
     expect(qualitySteps()).toEqual([0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5]);
+  });
+});
+
+describe("crop configuration", () => {
+  const targets = buildTargets(["tree-pose"]);
+  const tree = targets.find((target) => target.name === "tree-pose")!;
+  const hero = targets.find((target) => target.name === "home-hero-desktop")!;
+
+  it("accepts 4:3 practice crops within 1 px and hero crops of any aspect", () => {
+    const { crops, problems } = validateCropConfig(
+      {
+        "tree-pose": { x: 10, y: 20, w: 701, h: 526 },
+        "home-hero-desktop": { x: 820, y: 0, w: 852, h: 941 },
+      },
+      targets,
+    );
+    expect(problems).toEqual([]);
+    expect(crops.get("tree-pose")).toEqual({ x: 10, y: 20, w: 701, h: 526 });
+    expect(matchesAspect(700, 525, { width: 4, height: 3 })).toBe(true);
+    expect(matchesAspect(700, 527, { width: 4, height: 3 })).toBe(false);
+  });
+
+  it("reports unknown names, wrong shapes, bad values, and practice crops that are not 4:3", () => {
+    expect(validateCropConfig([], targets).problems).toEqual([
+      "crop config must be an object keyed by image name",
+    ]);
+    const { crops, problems } = validateCropConfig(
+      {
+        "not-a-practice": { x: 0, y: 0, w: 4, h: 3 },
+        "tree-pose": { x: 0, y: 0, w: 800, h: 800 },
+        "home-hero-desktop": { x: -1, y: 0, w: 10, h: 10 },
+        "home-hero-mobile": { x: 0, y: 0, w: 10 },
+      },
+      targets,
+    );
+    expect(crops.size).toBe(0);
+    expect(problems).toEqual([
+      "crop config names an unknown image: not-a-practice",
+      "tree-pose: crop 800x800 is not 4:3 (within 1 px)",
+      "home-hero-desktop: crop values must be integers (x, y >= 0; w, h > 0)",
+      "home-hero-mobile: crop must have exactly the fields x, y, w, h",
+    ]);
+    expect(
+      validateCropConfig({ "tree-pose": { x: 0.5, y: 0, w: 800, h: 600 } }, targets).problems,
+    ).toEqual(["tree-pose: crop values must be integers (x, y >= 0; w, h > 0)"]);
+  });
+
+  it("keeps a small crop at its own size and scales a large one down to 1280x960", () => {
+    expect(
+      planOutput(tree, { width: 1448, height: 1086 }, { x: 100, y: 50, w: 700, h: 525 }),
+    ).toEqual({
+      plan: { crop: { x: 100, y: 50, width: 700, height: 525 }, width: 700, height: 525 },
+      problems: [],
+    });
+    expect(planOutput(tree, { width: 1448, height: 1086 }).plan).toEqual({
+      crop: { x: 0, y: 0, width: 1448, height: 1086 },
+      width: 1280,
+      height: 960,
+    });
+  });
+
+  it("never upscales: refuses an output below the minimum size", () => {
+    expect(
+      planOutput(tree, { width: 1448, height: 1086 }, { x: 505, y: 10, w: 568, h: 426 }).problems,
+    ).toEqual(["output 568x426 is below the minimum 640x480 (images are never upscaled)"]);
+    expect(planOutput(tree, { width: 600, height: 450 }).problems).toHaveLength(1);
+    expect(planOutput(hero, { width: 700, height: 941 }).problems).toEqual([
+      "output 700x941 is below the minimum 720x720 (images are never upscaled)",
+    ]);
+  });
+
+  it("refuses a crop outside the source and keeps the hero at its native or cropped size", () => {
+    expect(
+      planOutput(hero, { width: 1672, height: 941 }, { x: 900, y: 0, w: 852, h: 941 }).problems,
+    ).toEqual(["crop 852x941 at 900,0 lies outside the 1672x941 source"]);
+    expect(planOutput(hero, { width: 1672, height: 941 }).plan).toMatchObject({
+      width: 1672,
+      height: 941,
+    });
+    expect(
+      planOutput(hero, { width: 1672, height: 941 }, { x: 820, y: 0, w: 852, h: 941 }).plan,
+    ).toMatchObject({ width: 852, height: 941 });
+  });
+
+  it("the committed scripts/image-crops.json is valid for its targets", () => {
+    const config = JSON.parse(readFileSync(join(ROOT, CROP_CONFIG_FILE), "utf8"));
+    const all = buildTargets(readSeedRows().map((row) => row.slug));
+    expect(validateCropConfig(config, all).problems).toEqual([]);
+  });
+});
+
+describe("owner provenance file shapes", () => {
+  const fields = {
+    generator: "Example generator",
+    model_version: "v1",
+    generated_on: "2026-12-04",
+    prompt: "manifest",
+    terms: "Example terms",
+    embedded_ai_provenance: "unknown",
+  };
+
+  it("accepts the documented files shape", () => {
+    const { entries, problems } = normalizeProvenance({ files: { "tree-pose.png": fields } });
+    expect(problems).toEqual([]);
+    expect(entries.get("tree-pose.png")).toEqual(fields);
+  });
+
+  it("accepts the assets shape and validates each entry like the files shape", () => {
+    const { entries, problems } = normalizeProvenance({
+      schema_version: 1,
+      assets: [
+        { file: "tree-pose.png", ...fields, notes: "Second attempt" },
+        { file: "home-hero-mobile.png", ...fields },
+      ],
+    });
+    expect(problems).toEqual([]);
+    expect([...entries.keys()]).toEqual(["tree-pose.png", "home-hero-mobile.png"]);
+    expect(validateProvenanceEntry(entries.get("tree-pose.png"))).toEqual([]);
+    expect(entries.get("tree-pose.png")).not.toHaveProperty("file");
+  });
+
+  it("reports bad shapes, duplicates, and file names that are paths without echoing them", () => {
+    expect(normalizeProvenance([]).problems).toEqual(["provenance must be a JSON object"]);
+    expect(normalizeProvenance({}).problems).toEqual([
+      'provenance must have exactly one of "files" or "assets"',
+    ]);
+    expect(normalizeProvenance({ files: {}, assets: [] }).problems).toHaveLength(1);
+    expect(normalizeProvenance({ assets: {} }).problems).toEqual(['"assets" must be an array']);
+    const secretPath = "C:\\Users\\owner\\Pictures\\tree-pose.png";
+    const { entries, problems } = normalizeProvenance({
+      schema_version: "one",
+      extra: true,
+      assets: [
+        { file: "tree-pose.png", ...fields },
+        { file: "tree-pose.png", ...fields },
+        { file: secretPath, ...fields },
+        "not an object",
+      ],
+    });
+    expect(entries.size).toBe(1);
+    expect(problems).toEqual([
+      'unexpected top-level field "extra"',
+      '"schema_version" must be a positive integer',
+      "assets[1] describes a file that is already described: tree-pose.png",
+      "assets[2].file must be a plain file name",
+      "assets[3] must be an object",
+    ]);
+    for (const problem of problems) expect(problem).not.toContain("Users");
+    expect(normalizeProvenance({ files: { "../tree-pose.png": fields } }).problems).toEqual([
+      '"files" has a key that is not a plain file name',
+    ]);
+  });
+
+  it("keeps screening entry fields from the assets shape for personal data and secrets", () => {
+    const { entries } = normalizeProvenance({
+      assets: [{ file: "tree-pose.png", ...fields, notes: "by someone@example.com" }],
+    });
+    expect(validateProvenanceEntry(entries.get("tree-pose.png"))).toEqual([
+      '"notes" looks like it contains an e-mail address',
+    ]);
   });
 });
 

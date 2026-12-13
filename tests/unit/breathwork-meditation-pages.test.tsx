@@ -39,8 +39,11 @@ const LIBRARIES = [
     Page: BreathworkPage,
     Loading: BreathworkLoading,
     basePath: "/breathwork",
-    intro: "Explore beginner-friendly breathing exercises.",
-    hint: "Select an exercise to see its instructions.",
+    intro:
+      "Explore beginner-friendly breathing exercises for a calm, focused moment — anytime you need it.",
+    hint: "Choose a breath practice to explore.",
+    // Owner decision 2026-12-10: Breathwork has the Yoga title/summary keyword search (no filters).
+    searchable: true,
     // Deliberately not alphabetical: the page must keep the data-access layer's order.
     // One fixture has no difficulty and one has Beginner, to show it appears only when applicable.
     fixtures: [toPractice(breathworkRow), toPractice(secondBreathworkRow)],
@@ -50,8 +53,11 @@ const LIBRARIES = [
     Page: MeditationPage,
     Loading: MeditationLoading,
     basePath: "/meditation",
-    intro: "Read guided meditation practice descriptions.",
-    hint: "Select a practice to see its details.",
+    intro:
+      "Explore beginner-friendly meditation practices for a quiet, focused moment — anytime you need it.",
+    hint: "Choose a meditation practice to explore.",
+    // Owner request 2026-12-10: the same title/summary keyword search as Breathwork (no filters).
+    searchable: true,
     fixtures: [toPractice(meditationRow), toPractice(secondMeditationRow)],
   },
 ] as const;
@@ -63,7 +69,7 @@ beforeEach(() => {
 
 describe.each(LIBRARIES)(
   "$type Library page",
-  ({ type, Page, basePath, intro, hint, fixtures }) => {
+  ({ type, Page, basePath, intro, hint, searchable, fixtures }) => {
     it(`lists every ${type} practice in data-layer order, with difficulty only where applicable`, async () => {
       listPracticesMock.mockResolvedValue({ ok: true, data: [...fixtures] });
       render(await Page());
@@ -99,11 +105,15 @@ describe.each(LIBRARIES)(
       }
     });
 
-    it("offers no search or filter controls (SDD §6.1)", async () => {
+    it(`offers ${searchable ? "only a keyword search" : "no search"} and no filter controls`, async () => {
       listPracticesMock.mockResolvedValue({ ok: true, data: [...fixtures] });
       render(await Page());
 
-      expect(screen.queryByRole("searchbox")).toBeNull();
+      if (searchable) {
+        expect(screen.getByRole("searchbox", { name: `Search ${type}` })).toBeVisible();
+      } else {
+        expect(screen.queryByRole("searchbox")).toBeNull();
+      }
       expect(screen.queryByRole("textbox")).toBeNull();
       expect(screen.queryByRole("combobox")).toBeNull();
       expect(screen.queryByRole("checkbox")).toBeNull();
@@ -157,5 +167,71 @@ describe.each(LIBRARIES)("$type Library loading state", ({ type, Loading }) => {
     render(<Loading />);
     expect(screen.getByRole("heading", { level: 1, name: type })).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(`Loading ${type} practices`);
+  });
+});
+
+describe("Breathwork Library search (owner decision 2026-12-10)", () => {
+  const fixtures = [toPractice(breathworkRow), toPractice(secondBreathworkRow)];
+
+  it("shows the real count and level, and narrows by title/summary case-insensitively", async () => {
+    listPracticesMock.mockResolvedValue({ ok: true, data: fixtures });
+    render(await BreathworkPage());
+
+    const hero = screen.getByRole("region", { name: "Breathwork" });
+    expect(within(hero).getByText("2 Practices")).toBeInTheDocument();
+    const count = screen.getByRole("status");
+    expect(count).toHaveTextContent("2 practices");
+    // The level is a statement of the levels in the data, not a filter.
+    expect(
+      screen.getByText((_, el) => el?.tagName === "P" && /^Difficulty:/.test(el.textContent ?? "")),
+    ).toBeInTheDocument();
+
+    const search = screen.getByRole("searchbox", { name: "Search Breathwork" });
+    fireEvent.change(search, { target: { value: "ANOTHER" } });
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Another Test Breathing" })).toBeInTheDocument();
+    expect(count).toHaveTextContent("Showing 1 of 2 practices");
+
+    fireEvent.change(search, { target: { value: "no such practice" } });
+    expect(screen.queryAllByRole("article")).toHaveLength(0);
+    expect(
+      screen.getByRole("heading", { level: 2, name: "No Breathwork practices match your search" }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: "Clear search" })[0]);
+    expect(search).toHaveValue("");
+    expect(search).toHaveFocus();
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+  });
+});
+
+describe("Meditation Library search (owner request 2026-12-10)", () => {
+  const fixtures = [toPractice(meditationRow), toPractice(secondMeditationRow)];
+
+  it("shows the real count and level, and narrows by title/summary case-insensitively", async () => {
+    listPracticesMock.mockResolvedValue({ ok: true, data: fixtures });
+    render(await MeditationPage());
+
+    const hero = screen.getByRole("region", { name: "Meditation" });
+    expect(within(hero).getByText("2 Practices")).toBeInTheDocument();
+    const count = screen.getByRole("status");
+    expect(count).toHaveTextContent("2 practices");
+    // These fixtures have no difficulty, so no level is stated (never invented).
+    expect(screen.queryByText("Difficulty:")).toBeNull();
+
+    const search = screen.getByRole("searchbox", { name: "Search Meditation" });
+    fireEvent.change(search, { target: { value: "ANOTHER" } });
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Another Test Meditation" })).toBeInTheDocument();
+    expect(count).toHaveTextContent("Showing 1 of 2 practices");
+
+    fireEvent.change(search, { target: { value: "no such practice" } });
+    expect(screen.queryAllByRole("article")).toHaveLength(0);
+    expect(
+      screen.getByRole("heading", { level: 2, name: "No Meditation practices match your search" }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: "Clear search" })[0]);
+    expect(search).toHaveValue("");
+    expect(search).toHaveFocus();
+    expect(screen.getAllByRole("article")).toHaveLength(2);
   });
 });

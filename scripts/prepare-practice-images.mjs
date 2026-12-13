@@ -10,10 +10,14 @@
  * Requires Node >= 24 (package.json "engines"): it imports the TypeScript helpers in
  * `scripts/image-pipeline.mts` directly, using Node's built-in type stripping.
  *
- *   - practices: center-crop to 4:3, resize to 1280x960, WebP, at most 180 KB
+ *   - practices: crop to 4:3 (the crop in scripts/image-crops.json, else a centered crop), scaled
+ *     down to at most 1280x960 and never upscaled (at least 640x480), WebP, at most 180 KB
  *     -> public/images/practices/<slug>.webp
- *   - Home hero: home-hero-desktop -> 1920x1080 and home-hero-mobile -> 1200x1500, WebP, at most
- *     300 KB each -> public/images/home/<name>.webp
+ *   - Home hero: home-hero-desktop and home-hero-mobile, each cropped by scripts/image-crops.json
+ *     (else the whole source) and kept at that native size, never upscaled, WebP, at most 300 KB
+ *     -> public/images/home/<name>.webp
+ * provenance.json may use the documented { "files": { ... } } shape or the
+ * { "schema_version": 1, "assets": [{ "file": ..., ... }] } shape; both are validated alike.
  * It then updates the committed provenance record `docs/image-provenance.json`.
  *
  * Options:
@@ -47,18 +51,21 @@ import { parseArgs } from "node:util";
 import {
   aspectDeviation,
   buildTargets,
-  centerCrop,
   classifyIntakeFiles,
+  CROP_CONFIG_FILE,
   extensionMatchesFormat,
   findUnsafeOutputParent,
   isAllowedOutRoot,
   isInsideDir as isInside,
   isWebp,
+  normalizeProvenance,
   parseWebpDimensions,
+  planOutput,
   PROVENANCE_FIELDS,
   PROVENANCE_FILE,
   qualitySteps,
   readImageInfo,
+  validateCropConfig,
   validateProvenanceEntry,
 } from "./image-pipeline.mts";
 
@@ -164,17 +171,28 @@ if (values.only) {
 }
 selected.sort();
 
+// Committed per-image crops (source pixels).
+let crops = new Map();
+const cropConfigPath = join(REPO_ROOT, CROP_CONFIG_FILE);
+if (existsSync(cropConfigPath)) {
+  try {
+    const result = validateCropConfig(JSON.parse(readFileSync(cropConfigPath, "utf8")), targets);
+    crops = result.crops;
+    for (const problem of result.problems) errors.push(`${CROP_CONFIG_FILE}: ${problem}`);
+  } catch (error) {
+    errors.push(`${CROP_CONFIG_FILE} is not valid JSON: ${error.message}`);
+  }
+}
+
 // Owner-provided provenance for every source file.
 let provenance = {};
 const provenancePath = join(intakeDir, PROVENANCE_FILE);
 if (existsSync(provenancePath)) {
   try {
     const parsed = JSON.parse(readFileSync(provenancePath, "utf8"));
-    provenance = parsed.files ?? {};
-    if (typeof provenance !== "object" || Array.isArray(provenance)) {
-      errors.push(`${PROVENANCE_FILE}: "files" must be an object keyed by file name`);
-      provenance = {};
-    }
+    const result = normalizeProvenance(parsed);
+    provenance = Object.fromEntries(result.entries);
+    for (const problem of result.problems) errors.push(`${PROVENANCE_FILE}: ${problem}`);
   } catch (error) {
     errors.push(`${PROVENANCE_FILE} is not valid JSON: ${error.message}`);
   }
@@ -202,16 +220,17 @@ for (const name of selected) {
   if (!extensionMatchesFormat(file, info.format)) {
     errors.push(`${file}: extension does not match its ${info.format.toUpperCase()} content`);
   }
-  if (info.width < target.minSourceWidth || info.height < target.minSourceHeight) {
-    errors.push(
-      `${file}: ${info.width}x${info.height} is below the minimum ${target.minSourceWidth}x${target.minSourceHeight}`,
-    );
-  }
-  const deviation = aspectDeviation(info.width, info.height, target.width, target.height);
-  if (deviation > ASPECT_WARNING) {
-    warnings.push(
-      `${file}: aspect ${(info.width / info.height).toFixed(3)} differs from ${target.width}:${target.height} by ${(deviation * 100).toFixed(0)}%; the center crop will remove part of the image`,
-    );
+  const configured = crops.get(name);
+  const { plan, problems } = planOutput(target, info, configured);
+  for (const problem of problems) errors.push(`${file}: ${problem}`);
+  if (!configured && target.aspect) {
+    const { width: aw, height: ah } = target.aspect;
+    const deviation = aspectDeviation(info.width, info.height, aw, ah);
+    if (deviation > ASPECT_WARNING) {
+      warnings.push(
+        `${file}: aspect ${(info.width / info.height).toFixed(3)} differs from ${aw}:${ah} by ${(deviation * 100).toFixed(0)}%; the center crop will remove part of the image`,
+      );
+    }
   }
   const record = provenance[file];
   if (record === undefined) {
@@ -221,7 +240,7 @@ for (const name of selected) {
       errors.push(`${file}: ${PROVENANCE_FILE} ${problem}`);
     }
   }
-  jobs.push({ target, file, bytes, info, record });
+  if (plan) jobs.push({ target, file, bytes, info, record, plan });
 }
 
 console.log(`Intake: ${intakeDir}`);
@@ -298,7 +317,7 @@ try {
   const page = await browser.newPage();
   for (const job of jobs) {
     const { target } = job;
-    const crop = centerCrop(job.info.width, job.info.height, target.width, target.height);
+    const { crop, width, height } = job.plan;
     const encoded = await page.evaluate(
       async ({ base64, mime, crop, width, height, qualities, maxBytes }) => {
         const binary = atob(base64);
@@ -332,16 +351,16 @@ try {
         base64: job.bytes.toString("base64"),
         mime: MIME[job.info.format],
         crop,
-        width: target.width,
-        height: target.height,
+        width,
+        height,
         qualities: qualitySteps(),
         maxBytes: target.maxBytes,
       },
     );
     const output = Buffer.from(encoded.base64, "base64");
     const dims = parseWebpDimensions(output);
-    if (!isWebp(output) || !dims || dims.width !== target.width || dims.height !== target.height) {
-      failures.push(`${job.file}: encoded output is not a ${target.width}x${target.height} WebP`);
+    if (!isWebp(output) || !dims || dims.width !== width || dims.height !== height) {
+      failures.push(`${job.file}: encoded output is not a ${width}x${height} WebP`);
       continue;
     }
     if (output.length > target.maxBytes) {
@@ -350,7 +369,7 @@ try {
       );
       continue;
     }
-    results.push({ job, output, quality: encoded.quality, crop });
+    results.push({ job, output, quality: encoded.quality, crop, width, height });
   }
 } finally {
   await browser.close();
@@ -380,7 +399,7 @@ function failAfterPartialWrite(error) {
   process.exit(1);
 }
 
-for (const { job, output, quality, crop } of results) {
+for (const { job, output, quality, crop, width, height } of results) {
   try {
     safeWrite(outputPath(job.target), output);
   } catch (error) {
@@ -395,8 +414,8 @@ for (const { job, output, quality, crop } of results) {
     name: job.target.name,
     kind: job.target.kind,
     output: job.target.output,
-    width: job.target.width,
-    height: job.target.height,
+    width,
+    height,
     bytes: output.length,
     sha256: sha256(output),
     webp_quality: quality,

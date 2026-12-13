@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,13 +11,21 @@ import {
   parseWebpDimensions,
   WEBP_PRACTICE_TEST_MAX_BYTES,
 } from "@/scripts/image-pipeline.mjs";
+import { beforeContentCorrections } from "../fixtures/content-corrections";
+import {
+  isPracticeImageSlug,
+  PRACTICE_IMAGE_COLUMNS,
+  PRACTICE_IMAGE_MIGRATION,
+  PRACTICE_IMAGE_SLUGS,
+  PRE_WEBP_IMAGE_VALUES,
+} from "../fixtures/practice-images";
 
 /**
  * Checks the original practice illustrations and their alt text (Issue #40, YF-20). Reads local
  * repository files only; never connects to Supabase.
  *
  * A practice image is either an original SVG illustration (current rules) or, once the owner
- * applies the realistic-imagery migration (Issue #56, YF-26), a 1280x960 WebP photo-style image.
+ * applies the realistic-imagery migration (Issue #56, YF-26), a 4:3 WebP photo-style image (640 to 1280 px wide, at most 250 KB).
  */
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -86,7 +95,7 @@ describe("practice illustrations", () => {
   });
 
   it.each(rows.map((row) => [row.slug, row] as const))(
-    "%s has a small, self-contained SVG, or a valid 1280x960 WebP within the size budget",
+    "%s has a small, self-contained SVG, or a valid 4:3 WebP within the size budget",
     (_slug, row) => {
       const path = join(ROOT, "public", row.image_path);
       expect(existsSync(path), row.image_path).toBe(true);
@@ -95,7 +104,13 @@ describe("practice illustrations", () => {
         const bytes = readFileSync(path);
         expect(bytes.length, row.image_path).toBeLessThanOrEqual(WEBP_PRACTICE_TEST_MAX_BYTES);
         expect(isWebp(bytes), `${row.image_path} has a RIFF/WEBP header`).toBe(true);
-        expect(parseWebpDimensions(bytes), row.image_path).toEqual({ width: 1280, height: 960 });
+        const dims = parseWebpDimensions(bytes);
+        expect(dims, row.image_path).toBeDefined();
+        const { width, height } = dims!;
+        // 4:3 within 1 px, 640 to 1280 px wide (never upscaled; see scripts/image-crops.json).
+        expect(Math.abs(height - (width * 3) / 4), row.image_path).toBeLessThanOrEqual(1);
+        expect(width, row.image_path).toBeGreaterThanOrEqual(640);
+        expect(width, row.image_path).toBeLessThanOrEqual(1280);
         return;
       }
 
@@ -135,8 +150,13 @@ describe("practice image alt text", () => {
     const altRows = rows.filter((row) => ALT_MIGRATION_SLUGS.includes(row.slug));
     expect(altRows).toHaveLength(ALT_MIGRATION_SLUGS.length);
     for (const row of altRows) {
+      // The practice-image migration (Issue #56) later replaced these rows' alt text; this
+      // migration still carries the SVG-era text.
+      const alt = isPracticeImageSlug(row.slug)
+        ? PRE_WEBP_IMAGE_VALUES[row.slug].image_alt
+        : row.image_alt;
       expect(sql).toContain(
-        `update public.practices\n  set image_alt = ${sqlText(row.image_alt)}\n  where slug = ${sqlText(row.slug)};`,
+        `update public.practices\n  set image_alt = ${sqlText(alt)}\n  where slug = ${sqlText(row.slug)};`,
       );
     }
     const statements = sql
@@ -165,9 +185,16 @@ describe("Breathwork library expansion migration (Issue #51)", () => {
   });
 
   it("inserts exactly those 5 slugs with values identical to the seed rows", () => {
-    // Everything after the header comment is the same upsert that seed.sql uses for these rows.
+    // Everything after the header comment is the same upsert that seed.sql uses for these rows,
+    // except the image columns, which the practice-image migration (Issue #56) later moved to WebP,
+    // and the text that the content-corrections migration later changed.
+    const expectedRows = newRows
+      .map(beforeContentCorrections)
+      .map((row) =>
+        isPracticeImageSlug(row.slug) ? { ...row, ...PRE_WEBP_IMAGE_VALUES[row.slug] } : row,
+      );
     expect(sql.slice(sql.indexOf("begin;"))).toBe(
-      `begin;\n\n${buildUpsertSql(newRows)}\n\ncommit;\n`,
+      `begin;\n\n${buildUpsertSql(expectedRows)}\n\ncommit;\n`,
     );
 
     const inserted = [...sql.matchAll(/\n {2}\(\n {4}'([a-z0-9-]+)',/g)].map((match) => match[1]);
@@ -191,4 +218,107 @@ describe("Breathwork library expansion migration (Issue #51)", () => {
     );
     expect(statements).not.toMatch(/\bupdate public\./);
   });
+});
+
+describe("practice images migration (Issue #56)", () => {
+  const sql = readFileSync(
+    join(ROOT, "supabase", "migrations", PRACTICE_IMAGE_MIGRATION),
+    "utf8",
+  ).replaceAll("\r\n", "\n");
+  const imageRows = rows.filter((row) => isPracticeImageSlug(row.slug));
+  const record = JSON.parse(readFileSync(join(ROOT, "docs", "image-provenance.json"), "utf8"));
+
+  it("is marked as proposed and not applied", () => {
+    expect(sql).toMatch(/PROPOSED\. NOT APPLIED\./);
+  });
+
+  it("covers all 41 practices, each now on its own full-frame 4:3 WebP", () => {
+    expect(imageRows.map((row) => row.slug).sort()).toEqual([...PRACTICE_IMAGE_SLUGS].sort());
+    for (const row of imageRows) {
+      expect(row.image_path).toBe(`/images/practices/${row.slug}.webp`);
+      expect(row.image_attribution).toBe(
+        "AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)",
+      );
+      expect(row.image_alt).toMatch(/^AI-generated image /);
+      // Still unreviewed AI content.
+      expect(row.is_placeholder).toBe(true);
+      // The original SVG stays in the repository as a fallback.
+      if (!isPracticeImageSlug(row.slug)) throw new Error(`not a practice-image slug: ${row.slug}`);
+      const svgPath = PRE_WEBP_IMAGE_VALUES[row.slug].image_path;
+      expect(existsSync(join(ROOT, "public", svgPath)), svgPath).toBe(true);
+      // The provenance record shows the whole source frame was kept (no crop).
+      const asset = record.assets.find((entry: { name: string }) => entry.name === row.slug);
+      expect(asset, row.slug).toBeDefined();
+      expect(asset.crop).toEqual({
+        x: 0,
+        y: 0,
+        width: asset.source_width,
+        height: asset.source_height,
+      });
+      const bytes = readFileSync(join(ROOT, "public", row.image_path));
+      expect(bytes.length).toBe(asset.bytes);
+      expect(createHash("sha256").update(bytes).digest("hex")).toBe(asset.sha256);
+    }
+  });
+
+  it("sets image_path, image_alt, and image_attribution to the seed values for every row", () => {
+    for (const row of imageRows) {
+      expect(sql).toContain(
+        `update public.practices\n  set image_path = ${sqlText(row.image_path)},\n      image_alt = ${sqlText(row.image_alt)},\n      image_attribution = ${sqlText(row.image_attribution ?? "")}\n  where slug = ${sqlText(row.slug)};`,
+      );
+    }
+  });
+
+  it("is content-only: 41 updates of the image columns in one transaction, nothing else", () => {
+    const statements = sql
+      .split("\n")
+      .filter((line) => line.trim() !== "" && !line.trim().startsWith("--"))
+      .join("\n")
+      // Ignore the quoted values; only the SQL keywords and column names matter here.
+      .replace(/'(?:[^']|'')*'/g, "''")
+      .toLowerCase();
+    expect(statements.startsWith("begin;")).toBe(true);
+    expect(statements.endsWith("commit;")).toBe(true);
+    expect(statements.match(/update public\.practices/g)).toHaveLength(PRACTICE_IMAGE_SLUGS.length);
+    const assigned = [...statements.matchAll(/\b([a-z_]+) = ''/g)].map((match) => match[1]);
+    expect(new Set(assigned)).toEqual(new Set([...PRACTICE_IMAGE_COLUMNS, "slug"]));
+    expect(statements).not.toMatch(
+      /\b(create|drop|alter|truncate|delete|insert|grant|revoke|policy|security|storage|auth)\b/,
+    );
+    expect(statements).not.toMatch(/is_placeholder/);
+  });
+});
+
+type HeroRecord = {
+  name: string;
+  kind: string;
+  output: string;
+  width: number;
+  height: number;
+  bytes: number;
+  sha256: string;
+};
+
+describe("Home hero images (Issue #57)", () => {
+  const record = JSON.parse(readFileSync(join(ROOT, "docs", "image-provenance.json"), "utf8"));
+  const heroes = (record.assets as HeroRecord[]).filter((asset) => asset.kind === "hero");
+
+  it("records both hero crops", () => {
+    expect(heroes.map((asset) => asset.name).sort()).toEqual([
+      "home-hero-desktop",
+      "home-hero-mobile",
+    ]);
+  });
+
+  it.each(heroes.map((asset) => [asset.name, asset] as const))(
+    "%s is a WebP within 300 KB whose size and hash match the provenance record",
+    (_name, asset) => {
+      const bytes = readFileSync(join(ROOT, asset.output));
+      expect(isWebp(bytes)).toBe(true);
+      expect(bytes.length).toBeLessThanOrEqual(300 * 1024);
+      expect(bytes.length).toBe(asset.bytes);
+      expect(parseWebpDimensions(bytes)).toEqual({ width: asset.width, height: asset.height });
+      expect(createHash("sha256").update(bytes).digest("hex")).toBe(asset.sha256);
+    },
+  );
 });

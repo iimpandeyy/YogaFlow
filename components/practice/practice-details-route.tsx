@@ -10,6 +10,8 @@ import { LoadingState } from "@/components/states/loading-state";
 import { getPracticeBySlug, type PracticeResult, type PracticeType } from "@/lib/content";
 import { PracticeActions } from "./practice-actions";
 import { PracticeDetailLayout } from "./practice-detail-layout";
+import { DETAIL_PAGE_BG, DetailBackdrop } from "./detail-decor";
+import type { DetailAccent } from "./practice-detail-layout";
 
 /**
  * Shared Practice Details route logic for `/yoga/[slug]`, `/breathwork/[slug]`, and
@@ -63,11 +65,19 @@ export async function generatePracticeMetadata(
   return { title: "Practice could not be loaded | YogaFlow", robots: { index: false } };
 }
 
+const DETAIL_ACCENT: Record<PracticeType, DetailAccent> = {
+  Yoga: "yoga",
+  Breathwork: "breathwork",
+  Meditation: "meditation",
+};
+
 function BackToLibraryLink({ type }: { type: PracticeType }) {
+  const look =
+    "border-[#e6dfcf] bg-[#fdfbf6] text-[#143b2f] shadow-[0_6px_16px_-10px_rgb(20_59_47/0.4)] hover:border-[#275743] hover:bg-white";
   return (
     <Link
       href={PRACTICE_LIBRARIES[type].href}
-      className={`inline-flex min-h-10 items-center gap-2 rounded-full border border-sand-200 bg-white px-4 py-2 text-sm font-semibold text-sage-800 shadow-sm transition-colors duration-150 hover:border-sage-700 hover:bg-sage-50 ${focusRing}`}
+      className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-150 ${look} ${focusRing}`}
     >
       <ArrowLeftIcon className="h-4 w-4" />
       {libraryLinkLabel(type)}
@@ -100,18 +110,25 @@ export async function renderPracticeDetailsPage(
     );
   }
 
+  // Every practice type uses the approved premium details template
+  // (bridge-pose-detail-reference.png); only the category accent (tint and decoration) differs.
+  // Content and section order are the same for all types.
+  const accent = DETAIL_ACCENT[type];
   return (
-    <>
-      <div className="mx-auto max-w-6xl min-w-0 px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+    <div className={`relative isolate ${DETAIL_PAGE_BG[accent]}`}>
+      <DetailBackdrop accent={accent} />
+      <div className="mx-auto max-w-[80rem] min-w-0 px-4 pt-6 sm:px-6 sm:pt-7 lg:px-8">
         <BackToLibraryLink type={type} />
       </div>
       {/* actions: Favorites (#16) and Routine (#17), inside PracticeActions. */}
       <PracticeDetailLayout
         practice={result.data}
         safetyNotice={<p>{SAFETY_STOP_NOTICE}</p>}
-        actions={<PracticeActions practice={result.data} />}
+        actions={<PracticeActions practice={result.data} tone="forest" />}
+        variant="premium"
+        accent={accent}
       />
-    </>
+    </div>
   );
 }
 
@@ -138,7 +155,7 @@ export function PracticeNotFound({ type }: { type: PracticeType }) {
 /** Loading body for the detail routes (RC-09). */
 export function PracticeDetailsLoading() {
   return (
-    <div className="mx-auto max-w-6xl min-w-0 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto max-w-7xl min-w-0 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <LoadingState label="Loading practice" variant="detail" />
     </div>
   );

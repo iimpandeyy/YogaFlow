@@ -2,6 +2,11 @@
 
 > **Status:** Placeholder until the owner reviews them (RC-11, OQ-02). Issue #40 (YF-20); Yoga
 > Library expansion Issue #50 (YF-23); Breathwork Library expansion Issue #51 (YF-24).
+>
+> **Superseded for display (Issue #56):** the app now shows the owner-provided, AI-generated WebP
+> images in `public/images/practices/*.webp` (provenance in `docs/image-provenance.json`). The SVG
+> illustrations described here stay in the repository as rollback and fallback
+> (`supabase/rollbacks/20261209000000_practice_images_rollback.sql`).
 
 ## Provenance
 
