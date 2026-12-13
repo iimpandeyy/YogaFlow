@@ -50,7 +50,7 @@ Each change keeps every safety cue and adds only the variation the image shows.
 | # | Practice | Image shows | Change in the seed and the content-corrections migration |
 |---|---|---|---|
 | 1 | Figure Four Stretch | Seated, hugging the lower shin | Seated variation. Caution keeps "bottom foot on the floor", "flex the foot", adds "Draw your knee in only as far as feels comfortable" and "back" to the stop line. |
-| 5 | Extended Side Angle | Hand on the floor | Forearm on the thigh stays the first option; hand to a block or the floor "only if that feels easy". |
+| 5 | Extended Side Angle (Intermediate) | Hand on the floor | Forearm on the thigh stays the first option; hand to a block or the floor "only if that feels easy". **Please confirm:** this loosens the earlier "rather than reaching for the floor" cue (qa-reviewer). |
 | 7 | Mountain Pose | Feet together | Step 1: "Stand with your feet together or hip-width apart." |
 | 8 | Low Lunge | Arms overhead | Step 3 adds "or reach your arms overhead if you feel steady." |
 
@@ -91,7 +91,7 @@ No visual design changed.
 | Group | Practice | Finding | Status |
 |---|---|---|---|
 | Meditation | Loving-Kindness Meditation | Step 5 said "before opening your eyes" but no step said to close them. | **Applied (owner approved):** step 1 "Sit comfortably, close your eyes or soften your gaze, and take a few slow, easy breaths." |
-| Breathwork | All 8 | Cautions listed different warning signs; three omitted "dizzy". | **Applied (owner approved):** every caution now says "If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing." and still ends "Stop if you feel pain or unwell." |
+| Breathwork | All 8 | Cautions listed different warning signs; three omitted "dizzy". | **Applied (owner approved):** every caution now says "If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing." (keeps Belly Breathing's "uncomfortable" cue, per qa-reviewer) and still ends "Stop if you feel pain or unwell." |
 | Yoga | Chair Pose | Benefit "warms up the body" is vague. | **Prepared:** "Builds strength in the legs and core." |
 | Yoga | Figure Four, Extended Side Angle, Mountain, Low Lunge | Image mismatches. | **Prepared** (section B). |
 | Breathwork | Coherent Breathing | "about five seconds" pace. | **Kept as written:** accurate for this practice; the caution already offers shorter breaths. |
@@ -290,7 +290,7 @@ Difficulty: Intermediate. Body focus: Legs, Core. Page: `/yoga/extended-side-ang
 - Steps:
   1. Stand with your feet wide apart and turn your right foot to point forward along the mat.
   2. Bend your right knee so it points over your right ankle, keeping your back leg straight.
-  3. Lean your upper body toward your right leg and rest your right forearm on your right thigh, or, if it feels easy, lower your right hand to a block or the floor beside your right foot.
+  3. Lean your upper body toward your right leg and rest your right forearm on your right thigh. If that feels easy, you can lower your right hand to a block or the floor beside your right foot.
   4. Reach your left arm up and over your ear so your body makes one long line from your back foot to your fingertips.
   5. Breathe for three to five breaths, then press into your feet to come up and repeat on the other side.
 - Benefits: Builds strength in the legs and stretches the sides of the body.
@@ -666,7 +666,7 @@ Difficulty: Beginner. Body focus: Hips. Page: `/yoga/figure-four-stretch`
 - Summary: A seated hip opener, with one ankle crossed over the opposite knee.
 - Safety: Sit on a folded blanket or cushion if sitting upright is hard. Keep your bottom foot on the floor and flex the foot of your crossed leg. Draw your knee in only as far as feels comfortable. Stop if you feel pain in your knees, hips, or back.
 - Steps:
-  1. Sit on your mat with your knees bent and your feet flat on the floor.
+  1. Sit on your mat with your knees bent and your feet flat on the mat.
   2. Cross your right ankle over your left knee and let your right knee open to the side.
   3. Sit tall and hold your left shin, or place your hands on the mat behind you for support.
   4. Stay here, or gently draw your left knee toward your chest, only as far as feels comfortable.
@@ -751,7 +751,7 @@ Difficulty: Beginner. Body focus: Legs. Page: `/yoga/legs-up-the-wall`
 Difficulty: Beginner. Page: `/breathwork/belly-breathing`
 
 - Summary: A simple breathing practice that brings attention to the rise and fall of the belly.
-- Safety: Keep the breath gentle and never force it. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Keep the breath gentle and never force it. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit comfortably or lie on your back with your knees bent.
   2. Place one hand on your chest and the other on your belly.
@@ -772,7 +772,7 @@ Difficulty: Beginner. Page: `/breathwork/belly-breathing`
 Difficulty: Beginner. Page: `/breathwork/box-breathing`
 
 - Summary: A steady breathing pattern of four equal parts: breathe in, hold, breathe out, hold.
-- Safety: Shorten the counts or skip the holds if they feel uncomfortable. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Shorten the counts or skip the holds if they feel uncomfortable. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit upright in a comfortable position and relax your shoulders.
   2. Breathe in through your nose for a slow count of four.
@@ -794,7 +794,7 @@ Difficulty: Beginner. Page: `/breathwork/box-breathing`
 Difficulty: Beginner. Page: `/breathwork/extended-exhale-breathing`
 
 - Summary: A relaxed breathing practice in which each breath out is a little longer than the breath in.
-- Safety: Choose counts that feel easy for you. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Choose counts that feel easy for you. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit or lie down comfortably and let your breathing settle.
   2. Breathe in through your nose for a count of three.
@@ -815,7 +815,7 @@ Difficulty: Beginner. Page: `/breathwork/extended-exhale-breathing`
 Difficulty: Beginner. Page: `/breathwork/coherent-breathing`
 
 - Summary: A slow, even breathing rhythm, also called resonant breathing, in which each breath in and out lasts about five seconds.
-- Safety: Choose a pace that feels easy, and use shorter breaths if the longer ones feel like effort. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Choose a pace that feels easy, and use shorter breaths if the longer ones feel like effort. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit comfortably or lie down and let your shoulders relax.
   2. Breathe in gently through your nose for about five seconds.
@@ -836,7 +836,7 @@ Difficulty: Beginner. Page: `/breathwork/coherent-breathing`
 Difficulty: Beginner. Page: `/breathwork/equal-breathing`
 
 - Summary: A simple breathing pattern in which each breath in and each breath out lasts for the same count of four, with no holds.
-- Safety: Use a shorter count if four feels like effort, and never force the breath. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Use a shorter count if four feels like effort, and never force the breath. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit upright in a comfortable position and relax your shoulders.
   2. Breathe in through your nose for a slow count of four.
@@ -857,7 +857,7 @@ Difficulty: Beginner. Page: `/breathwork/equal-breathing`
 Difficulty: Beginner. Page: `/breathwork/three-part-breath`
 
 - Summary: A gentle breathing practice that fills the belly, ribs, and chest in turn, then empties them in reverse.
-- Safety: Keep each part small and easy, and never force the breath. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Keep each part small and easy, and never force the breath. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit comfortably with a tall, relaxed spine, or lie on your back with your knees bent.
   2. Breathe in slowly through your nose and let your belly gently rise.
@@ -878,7 +878,7 @@ Difficulty: Beginner. Page: `/breathwork/three-part-breath`
 Difficulty: Beginner. Page: `/breathwork/alternate-nostril-breathing`
 
 - Summary: A slow, easy breathing practice that moves the breath between the left and right nostrils, with no breath holding.
-- Safety: Keep the breath slow and easy, never force it, and do not hold the breath. If your nose feels blocked, skip this practice for now and breathe normally. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Keep the breath slow and easy, never force it, and do not hold the breath. If your nose feels blocked, skip this practice for now and breathe normally. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit upright in a comfortable position. These steps use the right hand, but use whichever hand is comfortable, and rest the other hand in your lap.
   2. Gently close your right nostril with your right thumb and breathe in slowly through your left nostril.
@@ -899,7 +899,7 @@ Difficulty: Beginner. Page: `/breathwork/alternate-nostril-breathing`
 Difficulty: Beginner. Page: `/breathwork/humming-breath`
 
 - Summary: A gentle breathing practice of making a soft, low humming sound on each slow breath out.
-- Safety: Keep the hum soft and quiet, and never push the breath out to make it longer. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.
+- Safety: Keep the hum soft and quiet, and never push the breath out to make it longer. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.
 - Steps:
   1. Sit comfortably with a tall, relaxed spine, and close your eyes or keep a soft gaze.
   2. Breathe in slowly and gently through your nose. If breathing in through your nose is uncomfortable, breathe in gently through your mouth.

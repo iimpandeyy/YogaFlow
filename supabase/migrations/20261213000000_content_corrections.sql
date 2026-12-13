@@ -4,8 +4,8 @@
 -- the Supabase SQL Editor after 20261209000000_practice_images.sql (see docs/SUPABASE_SETUP.md).
 -- AI agents never apply this to any Supabase project.
 --
--- CONTENT-ONLY change, approved by the owner on 2026-12-13 (docs/RELEASE_CONTENT_REVIEW.md
--- sections B and D): text that matches the kept images (Figure Four Stretch, Extended Side Angle,
+-- CONTENT-ONLY change, prepared from the owner's 2026-12-13 decisions (docs/RELEASE_CONTENT_REVIEW.md
+-- sections B, D, and F): text that matches the kept images (Figure Four Stretch, Extended Side Angle,
 -- Mountain Pose, Low Lunge), the Loving-Kindness Meditation eyes step, one consistent Breathwork
 -- caution sentence, Chair Pose benefits, and accurate source and license wording on the 41 rows.
 -- It still marks no practice as reviewed: is_placeholder stays true. It sets only the listed
@@ -70,7 +70,7 @@ update public.practices
     instructions = array[
       'Stand with your feet wide apart and turn your right foot to point forward along the mat.',
       'Bend your right knee so it points over your right ankle, keeping your back leg straight.',
-      'Lean your upper body toward your right leg and rest your right forearm on your right thigh, or, if it feels easy, lower your right hand to a block or the floor beside your right foot.',
+      'Lean your upper body toward your right leg and rest your right forearm on your right thigh. If that feels easy, you can lower your right hand to a block or the floor beside your right foot.',
       'Reach your left arm up and over your ear so your body makes one long line from your back foot to your fingertips.',
       'Breathe for three to five breaths, then press into your feet to come up and repeat on the other side.'
     ]::text[],
@@ -175,7 +175,7 @@ update public.practices
   set summary = 'A seated hip opener, with one ankle crossed over the opposite knee.',
     caution = 'Sit on a folded blanket or cushion if sitting upright is hard. Keep your bottom foot on the floor and flex the foot of your crossed leg. Draw your knee in only as far as feels comfortable. Stop if you feel pain in your knees, hips, or back.',
     instructions = array[
-      'Sit on your mat with your knees bent and your feet flat on the floor.',
+      'Sit on your mat with your knees bent and your feet flat on the mat.',
       'Cross your right ankle over your left knee and let your right knee open to the side.',
       'Sit tall and hold your left shin, or place your hands on the mat behind you for support.',
       'Stay here, or gently draw your left knee toward your chest, only as far as feels comfortable.',
@@ -201,49 +201,49 @@ update public.practices
   where slug = 'legs-up-the-wall';
 
 update public.practices
-  set caution = 'Keep the breath gentle and never force it. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+  set caution = 'Keep the breath gentle and never force it. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     source = 'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
     license = 'Not yet approved for public release; pending review by the YogaFlow project owner.'
   where slug = 'belly-breathing';
 
 update public.practices
-  set caution = 'Shorten the counts or skip the holds if they feel uncomfortable. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+  set caution = 'Shorten the counts or skip the holds if they feel uncomfortable. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     source = 'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
     license = 'Not yet approved for public release; pending review by the YogaFlow project owner.'
   where slug = 'box-breathing';
 
 update public.practices
-  set caution = 'Choose counts that feel easy for you. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+  set caution = 'Choose counts that feel easy for you. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     source = 'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
     license = 'Not yet approved for public release; pending review by the YogaFlow project owner.'
   where slug = 'extended-exhale-breathing';
 
 update public.practices
-  set caution = 'Choose a pace that feels easy, and use shorter breaths if the longer ones feel like effort. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+  set caution = 'Choose a pace that feels easy, and use shorter breaths if the longer ones feel like effort. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     source = 'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
     license = 'Not yet approved for public release; pending review by the YogaFlow project owner.'
   where slug = 'coherent-breathing';
 
 update public.practices
-  set caution = 'Use a shorter count if four feels like effort, and never force the breath. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+  set caution = 'Use a shorter count if four feels like effort, and never force the breath. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     source = 'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
     license = 'Not yet approved for public release; pending review by the YogaFlow project owner.'
   where slug = 'equal-breathing';
 
 update public.practices
-  set caution = 'Keep each part small and easy, and never force the breath. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+  set caution = 'Keep each part small and easy, and never force the breath. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     source = 'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
     license = 'Not yet approved for public release; pending review by the YogaFlow project owner.'
   where slug = 'three-part-breath';
 
 update public.practices
-  set caution = 'Keep the breath slow and easy, never force it, and do not hold the breath. If your nose feels blocked, skip this practice for now and breathe normally. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+  set caution = 'Keep the breath slow and easy, never force it, and do not hold the breath. If your nose feels blocked, skip this practice for now and breathe normally. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     source = 'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
     license = 'Not yet approved for public release; pending review by the YogaFlow project owner.'
   where slug = 'alternate-nostril-breathing';
 
 update public.practices
-  set caution = 'Keep the hum soft and quiet, and never push the breath out to make it longer. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+  set caution = 'Keep the hum soft and quiet, and never push the breath out to make it longer. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     source = 'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
     license = 'Not yet approved for public release; pending review by the YogaFlow project owner.'
   where slug = 'humming-breath';

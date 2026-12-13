@@ -247,7 +247,7 @@ values
     array[
       'Stand with your feet wide apart and turn your right foot to point forward along the mat.',
       'Bend your right knee so it points over your right ankle, keeping your back leg straight.',
-      'Lean your upper body toward your right leg and rest your right forearm on your right thigh, or, if it feels easy, lower your right hand to a block or the floor beside your right foot.',
+      'Lean your upper body toward your right leg and rest your right forearm on your right thigh. If that feels easy, you can lower your right hand to a block or the floor beside your right foot.',
       'Reach your left arm up and over your ear so your body makes one long line from your back foot to your fingertips.',
       'Breathe for three to five breaths, then press into your feet to come up and repeat on the other side.'
     ]::text[],
@@ -707,7 +707,7 @@ values
     ]::text[],
     'A seated hip opener, with one ankle crossed over the opposite knee.',
     array[
-      'Sit on your mat with your knees bent and your feet flat on the floor.',
+      'Sit on your mat with your knees bent and your feet flat on the mat.',
       'Cross your right ankle over your left knee and let your right knee open to the side.',
       'Sit tall and hold your left shin, or place your hands on the mat behind you for support.',
       'Stay here, or gently draw your left knee toward your chest, only as far as feels comfortable.',
@@ -812,7 +812,7 @@ values
       'Continue for one to three minutes at a relaxed, natural pace.'
     ]::text[],
     'Encourages slow, unhurried breathing and a moment of focused attention.',
-    'Keep the breath gentle and never force it. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+    'Keep the breath gentle and never force it. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/belly-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, one hand on his chest and one on his belly',
     'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
@@ -836,7 +836,7 @@ values
       'Repeat for four rounds, or for as long as it feels comfortable.'
     ]::text[],
     'Gives the mind a simple, steady rhythm to follow.',
-    'Shorten the counts or skip the holds if they feel uncomfortable. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+    'Shorten the counts or skip the holds if they feel uncomfortable. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/box-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, back tall, and hands resting on his knees',
     'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
@@ -859,7 +859,7 @@ values
       'Continue for one to three minutes.'
     ]::text[],
     'Encourages an unhurried pace of breathing.',
-    'Choose counts that feel easy for you. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+    'Choose counts that feel easy for you. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/extended-exhale-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, breathing out slowly, with a soft line showing the breath leaving',
     'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
@@ -882,7 +882,7 @@ values
       'Continue for two to three minutes, then let your breathing return to its natural rhythm.'
     ]::text[],
     'Gives the mind a smooth, even rhythm to follow.',
-    'Choose a pace that feels easy, and use shorter breaths if the longer ones feel like effort. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+    'Choose a pace that feels easy, and use shorter breaths if the longer ones feel like effort. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/coherent-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, surrounded by a soft circle of light suggesting a steady breathing rhythm',
     'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
@@ -905,7 +905,7 @@ values
       'Continue for one to three minutes, then return to your natural breathing.'
     ]::text[],
     'Gives the mind a simple, balanced rhythm to follow.',
-    'Use a shorter count if four feels like effort, and never force the breath. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+    'Use a shorter count if four feels like effort, and never force the breath. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/equal-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, with matching soft waves on each side suggesting equal in-breaths and out-breaths',
     'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
@@ -928,7 +928,7 @@ values
       'Continue for five to ten easy rounds, then return to your natural breathing.'
     ]::text[],
     'Brings gentle attention to the breath as it moves through the body.',
-    'Keep each part small and easy, and never force the breath. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+    'Keep each part small and easy, and never force the breath. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/three-part-breath.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, hands on chest and belly, with soft light showing the breath filling the body',
     'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
@@ -951,7 +951,7 @@ values
       'Continue for five to ten easy rounds without holding the breath, then rest your hand and breathe normally.'
     ]::text[],
     'Offers a slow, steady pattern to follow and a moment of quiet focus.',
-    'Keep the breath slow and easy, never force it, and do not hold the breath. If your nose feels blocked, skip this practice for now and breathe normally. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+    'Keep the breath slow and easy, never force it, and do not hold the breath. If your nose feels blocked, skip this practice for now and breathe normally. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/alternate-nostril-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, one hand raised to his nose and the other resting on his knee',
     'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
@@ -974,7 +974,7 @@ values
       'Continue for five to ten rounds, then sit quietly for a few natural breaths.'
     ]::text[],
     'Gives your attention a soft sound to rest on and encourages an unhurried breath out.',
-    'Keep the hum soft and quiet, and never push the breath out to make it longer. If you feel lightheaded, dizzy, or short of breath, stop and return to your normal breathing. Stop if you feel pain or unwell.',
+    'Keep the hum soft and quiet, and never push the breath out to make it longer. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/humming-breath.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed and lips gently closed, with soft rings around his head suggesting a hum',
     'Written for YogaFlow with AI assistance; not yet reviewed by a person.',

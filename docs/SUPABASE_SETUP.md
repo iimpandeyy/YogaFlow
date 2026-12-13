@@ -109,7 +109,9 @@ safe to re-run, and kept in sync with the seed by a unit test. Steps:
    shows 41; `select count(*) from public.practices where is_placeholder;` still shows 41.
 
 Rollback: run the proposed `supabase/rollbacks/20261213000000_content_corrections_rollback.sql` the
-same way. It restores the previous values of exactly those columns and touches nothing else.
+same way. It restores the previous values of exactly those columns and touches nothing else. The
+two pending migrations change different columns, so either can be rolled back on its own. Do not
+re-run the earlier expansion migrations: their upserts would revert this text too.
 
 ## 4. Find the two values
 
