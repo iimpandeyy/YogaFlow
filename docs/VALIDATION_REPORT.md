@@ -16,7 +16,7 @@ and a result. Known limitations are in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.
 | Page crawl at 320, 375, 768, 1280 px: 6 core screens + 41 practice details, live data (188 page loads) | HTTP 200 on every page. No horizontal overflow. Every image has an `alt` attribute and every visible image loads. Every detail page shows `<slug>.webp` and puts Safety & Caution before Instructions. Libraries list 30 Yoga, 8 Breathwork, and 3 Meditation practices. |
 | axe-core WCAG 2.0/2.1/2.2 A and AA: 47 pages at 375 and 1280 px, live data | 94 page loads, 0 violations |
 | Database (owner, SQL Editor, after both migrations) | 41 practices, 41 WebP images, 0 rows with the old license wording, 41 still unreviewed (`is_placeholder`). Security, 2026-12-13: RLS on; policies, `anon` and `authenticated` grants SELECT only |
-| Hosted site (owner, signed in) | Works on desktop and mobile; Tree Pose page visually verified (2026-12-13) |
+| Hosted site (owner) | Works on desktop and mobile; Tree Pose page visually verified (2026-12-13) |
 | Secret scan | No secret or service-role key in the repository or the client bundle |
 
 ## User stories

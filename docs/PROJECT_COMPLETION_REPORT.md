@@ -78,24 +78,24 @@ Full mapping: [VALIDATION_REPORT.md](VALIDATION_REPORT.md). Limitations:
 
 ## 5. Manual verification by the owner
 
-Results the owner reported on 2026-12-13 for the production site (signed in, because Vercel
+Results the owner reported on 2026-12-13 for the production site (Vercel
 Authentication stays on) and the production database:
 
 | Check | Owner result |
 |---|---|
 | Deployed site on desktop and mobile | Works |
-| `/yoga/tree-pose` | Visually verified: the photo is at the top and the illustration sits above the steps |
+| `/yoga/tree-pose` | Visually verified |
 | `public.practices` row-level security (`relrowsecurity`) | true |
 | Database policies (`pg_policies`) | SELECT only |
 | `anon` and `authenticated` table grants | SELECT only |
 | Practices / WebP images | 41 / 41 |
 
-Still to confirm before closing Issue #23 ("the three flows work on the deployed site, mobile and
-desktop"; "README contains the deployed URL"):
+Still to confirm before closing Issue #23 ("All navigation destinations and the three flows work on
+the deployed site (mobile and desktop)"; "README contains the deployed URL and deploy notes"):
 
 - [ ] On the deployed site, the three SDD flows explicitly:
-      (1) Yoga search, a difficulty filter, Clear all, then a practice page with Safety & Caution
-      before the steps;
+      (1) Yoga search, a difficulty filter, Clear all, then a practice page whose image loads, with
+      Safety & Caution before the steps;
       (2) save a practice to Favorites, reload, and it is still there;
       (3) add three practices to Routine, reload, and they are still there.
       Mark these if the owner's "works on desktop and mobile" check already covered them.

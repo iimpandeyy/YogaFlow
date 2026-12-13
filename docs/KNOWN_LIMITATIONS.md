@@ -25,7 +25,7 @@ critical defect. Validation results are in [VALIDATION_REPORT.md](VALIDATION_REP
 ## Deployment and testing
 
 - The production site is behind Vercel Authentication (owner setting), so visitors need Vercel
-  access. Automated checks of the hosted site were not possible; the owner checked it signed in on
+  access. Automated checks of the hosted site were not possible; the owner checked it on
   desktop and mobile (2026-12-13). The same `main` code was verified
   locally against the live database (VALIDATION_REPORT).
 - The end-to-end tests run locally, not in CI (#21). CI runs lint, type check, unit tests, and build.
