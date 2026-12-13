@@ -71,9 +71,10 @@ re-run. `supabase/seed.sql` and `supabase/seed/practices.json` already carry the
 unit test keeps the three in sync.
 
 Apply it only after the release pull request that adds the WebP files is approved (the old SVGs stay
-in the repository, so the live site keeps working before and after). Four practice images
-(`tree-pose`, `cobra-pose`, `seated-forward-fold`, `reclined-bound-angle`) are due to be regenerated
-first, which also changes their alt text in this file; apply the updated file. Steps:
+in the repository, so the live site keeps working before and after). Five practice images
+(`tree-pose`, `cobra-pose`, `seated-forward-fold`, `reclined-bound-angle`, `extended-side-angle`)
+are due to be replaced first, which also changes their alt text in this file; apply the updated
+file. Steps:
 
 1. Before: `select count(*) filter (where image_path like '%.svg') as svg, count(*) filter (where image_path like '%.webp') as webp from public.practices;`
    should show `svg = 41`, `webp = 0`.
@@ -83,8 +84,8 @@ first, which also changes their alt text in this file; apply the updated file. S
    `select count(*) from public.practices where is_placeholder;` still shows 41; and
    `npm run verify:supabase` passes.
 
-**Not final yet:** the owner is still deciding how to resolve the image/instruction mismatches in
-`docs/RELEASE_CONTENT_REVIEW.md` section B, which may change rows in this file. Apply only the final
+**Not final yet:** the five rows above change when the owner's corrected images arrive
+(`docs/RELEASE_CONTENT_REVIEW.md` section B); the other 36 rows are final. Apply only the final
 version.
 
 Rollback: run the proposed `supabase/rollbacks/20261209000000_practice_images_rollback.sql` the same
@@ -95,8 +96,9 @@ upserts that would also reset practice text and `is_placeholder`.
 #### Pending: content corrections (`20261213000000_content_corrections.sql`)
 
 **Proposed, not applied.** Only the owner reviews and applies it, **after** the practice-images
-migration above. It applies the owner-approved text corrections from 2026-12-13
-(`docs/RELEASE_CONTENT_REVIEW.md` sections B, D, and F): 41 `update` statements that set only the
+migration above. It applies the text corrections the owner accepted on 2026-12-13, subject to final
+human review (`docs/RELEASE_CONTENT_REVIEW.md` sections B, D, and F), including the source line
+"Created for the YogaFlow course project with AI assistance.": 41 `update` statements that set only the
 changed text columns (`summary`, `caution`, `instructions`, `benefits`, `source`, `license`). No
 schema, policy, or privilege change; `is_placeholder` stays `true` on every row. One transaction,
 safe to re-run, and kept in sync with the seed by a unit test. Steps:

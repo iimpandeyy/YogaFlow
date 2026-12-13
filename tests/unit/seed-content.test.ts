@@ -317,8 +317,14 @@ describe("content corrections migration (owner approved 2026-12-13)", () => {
 
   it("claims no human review, professional approval, or release permission", () => {
     for (const row of rows) {
-      expect(row.source).toMatch(/not yet reviewed by a person/);
+      expect(row.source).toBe("Created for the YogaFlow course project with AI assistance.");
       expect(row.license).toMatch(/^Not yet approved for public release/);
+      expect(`${row.source} ${row.license}`).not.toMatch(
+        /\b(is licensed|licensed under|has been reviewed|reviewed by|approved by|cleared)\b/i,
+      );
+      // Review status stays accurate: the page says the content is not yet reviewed while it is a
+      // placeholder.
+      expect(row.is_placeholder).toBe(true);
     }
   });
 });

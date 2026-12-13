@@ -15,8 +15,10 @@
 -- image_path, image_alt, and image_attribution of the 41 rows (generated from the dev seed before
 -- this change) and touches nothing else. Do not re-run the earlier expansion migrations to roll
 -- back: they are upserts that would also reset practice text and is_placeholder. Safe to re-run.
--- NOT FINAL: the owner is still deciding how to resolve image/instruction mismatches for several
--- practices (docs/RELEASE_CONTENT_REVIEW.md section B), which may change rows in this file.
+-- NOT FINAL: the owner is supplying corrected images for tree-pose, cobra-pose,
+-- seated-forward-fold, reclined-bound-angle, and extended-side-angle (docs/RELEASE_CONTENT_REVIEW.md
+-- section B). Their image_alt values in this file change when those images arrive; the other 36
+-- rows are final.
 -- supabase/seed/practices.json and supabase/seed.sql carry the same values, and a unit test keeps
 -- them in sync.
 

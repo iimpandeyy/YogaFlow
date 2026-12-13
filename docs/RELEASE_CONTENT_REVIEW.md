@@ -3,7 +3,7 @@
 Owner checklist for the final human review before public deployment (Issues #56, #57; POLICY
 content governance). Generated from `supabase/seed/practices.json` and `docs/image-provenance.json`
 on 2026-12-13. **Nothing here marks any practice as reviewed.** All 41 practices are still
-`is_placeholder = true`, with source "Written for YogaFlow with AI assistance; not yet reviewed by a person." and license "Not yet approved for public release; pending review by the YogaFlow project owner.".
+`is_placeholder = true`, with source "Created for the YogaFlow course project with AI assistance." and license "Not yet approved for public release; pending review by the YogaFlow project owner.".
 
 How to use: tick each box only after you have checked it yourself. When a practice passes, tell
 AiDev which practices to mark reviewed; AiDev then proposes a content migration for you to review
@@ -11,16 +11,18 @@ and apply. AiDev never marks content reviewed, licensed, or approved for release
 
 ## A. What still needs the owner
 
-- [ ] **Regenerate four images** that show what the safety text tells beginners to avoid, or the
-      wrong pose (section B, "Images to regenerate"). Until then they still show on the site.
-- [ ] **Approve the prepared text corrections** (section D). They are in the seed and in the
-      proposed `supabase/migrations/20261213000000_content_corrections.sql`, not yet applied.
-- [ ] **Confirm the "kept as written" items** in section D.
-- [ ] **Review each practice** (section E) and say which pass.
-- [ ] **Choose the post-review source and license wording** (section F).
+- [ ] **Provide the corrected images** (section B, "Images to regenerate"): the four you are
+      supplying, plus Extended Side Angle, whose stronger safety text you kept. Until then the
+      current images still show on the site.
+- **Accepted 2026-12-13, subject to final human review:** the text corrections (sections B and D),
+  in the seed and in the proposed `supabase/migrations/20261213000000_content_corrections.sql`,
+  not yet applied.
+- [ ] **Final human review of each practice** (section E): say which pass.
+- [ ] **Release status after review** (section F): which practices may drop the "not yet approved
+      for public release" license line.
 - [ ] **Apply the two proposed migrations** yourself, in order, after approving them
-      (`docs/SUPABASE_SETUP.md`): `20261209000000_practice_images.sql`, then
-      `20261213000000_content_corrections.sql`.
+      (`docs/SUPABASE_SETUP.md`): `20261209000000_practice_images.sql` (final once the
+      corrected images arrive), then `20261213000000_content_corrections.sql`.
 - **Done 2026-12-13:** neutral Home and library wording (section C); POLICY §2 pilot exception
   retired; provenance records corrected (A1).
 
@@ -28,7 +30,7 @@ and apply. AiDev never marks content reviewed, licensed, or approved for release
 
 **Owner confirmed (2026-12-13):** the new images were generated with OpenAI ChatGPT image
 generation for YogaFlow. `generated_on` stays **2026-12-09**, recorded as the date the source files
-reached `image-intake/` (file timestamps 05:48–06:46), because the actual generation date has not
+reached `image-intake/` (file timestamps 05:48–06:46 UTC, 11:18–12:16 IST), because the actual generation date has not
 been confirmed. `prompt` is **"not recorded"** on all 43 entries (the 9 that said "manifest" were
 changed at the owner's instruction). `model_version` is "not exposed in chat". No date or model
 version was invented.
@@ -43,14 +45,13 @@ Entries you recorded (9): `belly-breathing`, `body-scan-meditation`, `box-breath
 
 The owner keeps the realistic images. No image was replaced with an SVG illustration.
 
-### Text changed to match the kept image (prepared, awaiting your approval)
+### Text changed to match the kept image (accepted, subject to final human review)
 
 Each change keeps every safety cue and adds only the variation the image shows.
 
 | # | Practice | Image shows | Change in the seed and the content-corrections migration |
 |---|---|---|---|
 | 1 | Figure Four Stretch | Seated, hugging the lower shin | Seated variation. Caution keeps "bottom foot on the floor", "flex the foot", adds "Draw your knee in only as far as feels comfortable" and "back" to the stop line. |
-| 5 | Extended Side Angle (Intermediate) | Hand on the floor | Forearm on the thigh stays the first option; hand to a block or the floor "only if that feels easy". **Please confirm:** this loosens the earlier "rather than reaching for the floor" cue (qa-reviewer). |
 | 7 | Mountain Pose | Feet together | Step 1: "Stand with your feet together or hip-width apart." |
 | 8 | Low Lunge | Arms overhead | Step 3 adds "or reach your arms overhead if you feel steady." |
 
@@ -70,10 +71,11 @@ three-quarter view. Save as `image-intake/<slug>.png`.
 | Cobra Pose | `cobra-pose.png` | Arms nearly straight, high lift, head tipped back | Lying on the belly, legs long, tops of the feet on the mat; hands under the shoulders with **elbows bent and close to the body**; chest lifted **a small way**, hips on the mat; **neck long, eyes looking at the floor slightly ahead**. |
 | Seated Forward Fold | `seated-forward-fold.png` | Straight legs, deeply rounded back | Seated with legs forward and **knees clearly bent**, feet flexed (optional folded blanket under the hips); folding forward from the hips with a **long back**, hands resting on the shins; head in line with the spine. |
 | Reclined Bound Angle | `reclined-bound-angle.png` | Knees dropped to one side (a twist, same as Supine Twist) | Lying on the back, **soles of the feet together, both knees falling open evenly** to the sides (optional cushion under each knee); arms by the sides or hands on the belly; head resting on the mat. |
+| Extended Side Angle (owner kept the stronger safety text) | `extended-side-angle.png` | Lower hand flat on the mat | Wide stance, front knee bent over the ankle, back leg straight; **front forearm resting on the front thigh** (hand not on the floor); top arm reaching long over the ear; one long line from the back foot to the fingertips. |
 
 Then add their entries to `image-intake/provenance.json` (generator; the generation date only if you
 know it) and tell AiDev. AiDev runs `npm run images:prepare -- --check --only
-tree-pose,cobra-pose,seated-forward-fold,reclined-bound-angle`, converts them, updates the alt
+tree-pose,cobra-pose,seated-forward-fold,reclined-bound-angle,extended-side-angle`, converts them, updates the alt
 text, provenance, and the pending image migration, and shows you the result before anything is
 merged. The Cobra alt text now describes the current image accurately (high lift, head tilted back)
 and will change with the new image.
@@ -93,7 +95,8 @@ No visual design changed.
 | Meditation | Loving-Kindness Meditation | Step 5 said "before opening your eyes" but no step said to close them. | **Applied (owner approved):** step 1 "Sit comfortably, close your eyes or soften your gaze, and take a few slow, easy breaths." |
 | Breathwork | All 8 | Cautions listed different warning signs; three omitted "dizzy". | **Applied (owner approved):** every caution now says "If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing." (keeps Belly Breathing's "uncomfortable" cue, per qa-reviewer) and still ends "Stop if you feel pain or unwell." |
 | Yoga | Chair Pose | Benefit "warms up the body" is vague. | **Prepared:** "Builds strength in the legs and core." |
-| Yoga | Figure Four, Extended Side Angle, Mountain, Low Lunge | Image mismatches. | **Prepared** (section B). |
+| Yoga | Figure Four, Mountain, Low Lunge | Image mismatches. | **Accepted by the owner, subject to final review** (section B). |
+| Yoga | Extended Side Angle | Image shows the hand on the floor. | **Owner decision:** keep the original, stronger safety text ("Keep your forearm on your thigh rather than reaching for the floor"); the image must change (section B). |
 | Breathwork | Coherent Breathing | "about five seconds" pace. | **Kept as written:** accurate for this practice; the caution already offers shorter breaths. |
 | Breathwork | Humming Breath | Mouth-breathing option. | **Kept as written:** a neutral comfort option. |
 | Breathwork | Gentle Alternate Nostril Breathing | Blocked-nose line; hand instructions. | **Kept as written:** a sensible skip cue; either hand allowed. |
@@ -281,16 +284,16 @@ Difficulty: Beginner. Body focus: Legs, Hips. Page: `/yoga/triangle-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 9. Extended Side Angle (`extended-side-angle`) ✎ text changed to match the image (B)
+#### 9. Extended Side Angle (`extended-side-angle`) ⚠ image to regenerate (B)
 
 Difficulty: Intermediate. Body focus: Legs, Core. Page: `/yoga/extended-side-angle`
 
 - Summary: A wide standing pose with the front knee bent, the forearm resting on the thigh, and the top arm reaching long.
-- Safety: Rest your forearm on your thigh, and lower your hand to a block or the floor only if that feels easy. Shorten your stance if it feels too deep. Lower your top arm if your shoulder tires. Stop if you feel pain.
+- Safety: Keep your forearm on your thigh rather than reaching for the floor, and shorten your stance if it feels too deep. Lower your top arm if your shoulder tires. Stop if you feel pain.
 - Steps:
   1. Stand with your feet wide apart and turn your right foot to point forward along the mat.
   2. Bend your right knee so it points over your right ankle, keeping your back leg straight.
-  3. Lean your upper body toward your right leg and rest your right forearm on your right thigh. If that feels easy, you can lower your right hand to a block or the floor beside your right foot.
+  3. Lean your upper body toward your right leg and rest your right forearm on your right thigh.
   4. Reach your left arm up and over your ear so your body makes one long line from your back foot to your fingertips.
   5. Breathe for three to five breaths, then press into your feet to come up and repeat on the other side.
 - Benefits: Builds strength in the legs and stretches the sides of the body.
@@ -984,19 +987,17 @@ Difficulty: Beginner. Page: `/meditation/loving-kindness-meditation`
 
 ## F. Source, attribution, and license wording
 
-**Now (applied to all 41 in the seed and the content-corrections migration; claims no review or
-release permission):**
+**Owner decision (2026-12-13), applied to all 41 in the seed and the content-corrections
+migration:**
 
-- Source: "Written for YogaFlow with AI assistance; not yet reviewed by a person."
-- License: "Not yet approved for public release; pending review by the YogaFlow project owner."
-- Image attribution: "AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)" (owner-confirmed generator)
+- Source: "Created for the YogaFlow course project with AI assistance." (the owner's chosen wording)
+- License: "Not yet approved for public release; pending review by the YogaFlow project owner." (states the true release status; grants no permission)
+- Image attribution: "AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)" (owner-confirmed generator; unchanged)
+- Review status: `is_placeholder = true`, so every practice page also shows "This practice's text
+  and visual were created with AI and have not yet been reviewed by a person."
 
-**Proposed for practices you approve after review (not applied; your choice):**
-
-- Source: "Written for YogaFlow with AI assistance; reviewed by the YogaFlow project owner on <date>."
-- License: "Original content created for the YogaFlow course project. Not for reuse without permission."
-- `is_placeholder` set to `false` only for the practices you name.
-
-AiDev does not claim professional (instructor or medical) review, and the wording above does not
-imply it. Whether AI-assisted text and images can carry a copyright or license is a question for
-you (and, if needed, the course or institution), not something AiDev can confirm.
+**After your final review (not applied):** for the practices you approve, AiDev proposes setting
+`is_placeholder` to `false` and replacing the license line with wording you choose. The source
+line stays the same. AiDev claims no professional (instructor or medical) review, no license, and
+no permission. Whether AI-assisted text and images can carry a license is for you (and, if needed,
+the course or institution) to decide.

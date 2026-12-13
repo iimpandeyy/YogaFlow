@@ -46,7 +46,7 @@ values
     'Keep your knees soft rather than locked. If you feel dizzy or unsteady, stand near a wall or a chair for support. Stop if you feel pain.',
     '/images/practices/mountain-pose.webp',
     'AI-generated image of a man standing tall in Mountain Pose on a green mat in a sunlit studio, feet together and arms relaxed at his sides',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -72,7 +72,7 @@ values
     'If kneeling feels uncomfortable, place a cushion between your heels and hips or under your knees. Move slowly and stop if you feel pain in your knees, hips, or back.',
     '/images/practices/childs-pose.webp',
     'AI-generated image of a man in Child''s Pose on a green mat, hips resting toward his heels, forehead down, and arms stretched forward',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -98,7 +98,7 @@ values
     'Keep the movement small and comfortable. Fold your mat or add padding under your knees if needed. Stop if you feel pain in your wrists, knees, or back.',
     '/images/practices/cat-cow.webp',
     'AI-generated image in two parts of a man on hands and knees on a green mat, lifting his chest in Cow above and rounding his back in Cat below',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -124,7 +124,7 @@ values
     'Bend your knees generously and let your heels stay lifted. Come down to your knees whenever you need a break. Stop if you feel pain in your wrists, shoulders, or back.',
     '/images/practices/downward-facing-dog.webp',
     'AI-generated image of a man in Downward-Facing Dog on a green mat, hips lifted high in an upside-down V with hands and feet on the mat',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -151,7 +151,7 @@ values
     'Keep your front knee in line with your ankle and toes, and shorten your stance if it feels too deep. Lower your arms if your shoulders tire. Stop if you feel pain.',
     '/images/practices/warrior-ii.webp',
     'AI-generated image of a man in Warrior II on a green mat, feet wide apart, front knee bent, and arms stretched out to the sides',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -177,7 +177,7 @@ values
     'Lower your knees to the mat to make the pose lighter. Avoid letting your hips sag or lift high. Stop if you feel pain in your wrists, shoulders, or lower back.',
     '/images/practices/plank-pose.webp',
     'AI-generated image of a man holding Plank Pose on a green mat, arms straight under his shoulders and body in one long line',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -203,7 +203,7 @@ values
     'Shorten your stance or bend your front knee less if the pose feels too deep. Keep your hands on your hips if raising your arms is uncomfortable. Stop if you feel pain.',
     '/images/practices/warrior-i.webp',
     'AI-generated image of a man in Warrior I on a green mat, front knee bent, back leg long, and both arms raised overhead',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -229,7 +229,7 @@ values
     'Keep a slight bend in your front knee and rest your lower hand higher on your leg or on a block. Look down at the floor if turning your head is uncomfortable. Stop if you feel pain.',
     '/images/practices/triangle-pose.webp',
     'AI-generated image of a man in Triangle Pose on a green mat, legs wide and straight, one hand on the front shin and the other arm reaching up',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -247,15 +247,15 @@ values
     array[
       'Stand with your feet wide apart and turn your right foot to point forward along the mat.',
       'Bend your right knee so it points over your right ankle, keeping your back leg straight.',
-      'Lean your upper body toward your right leg and rest your right forearm on your right thigh. If that feels easy, you can lower your right hand to a block or the floor beside your right foot.',
+      'Lean your upper body toward your right leg and rest your right forearm on your right thigh.',
       'Reach your left arm up and over your ear so your body makes one long line from your back foot to your fingertips.',
       'Breathe for three to five breaths, then press into your feet to come up and repeat on the other side.'
     ]::text[],
     'Builds strength in the legs and stretches the sides of the body.',
-    'Rest your forearm on your thigh, and lower your hand to a block or the floor only if that feels easy. Shorten your stance if it feels too deep. Lower your top arm if your shoulder tires. Stop if you feel pain.',
+    'Keep your forearm on your thigh rather than reaching for the floor, and shorten your stance if it feels too deep. Lower your top arm if your shoulder tires. Stop if you feel pain.',
     '/images/practices/extended-side-angle.webp',
     'AI-generated image of a man in Extended Side Angle on a green mat, front knee bent, lower hand on the mat, and top arm reaching over his head',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -281,7 +281,7 @@ values
     'Stand near a wall or a chair and keep a hand on it for balance. Keep your toes on the floor if lifting your foot feels unsteady. Stop if you feel pain.',
     '/images/practices/tree-pose.webp',
     'AI-generated image of a man balancing in Tree Pose on one leg on a green mat, the other foot resting on the inner leg and palms together at his chest',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -307,7 +307,7 @@ values
     'Bend your knees only as far as feels comfortable and keep them in line with your toes. Stand with your back near a wall for support if needed. Stop if you feel pain in your knees or back.',
     '/images/practices/chair-pose.webp',
     'AI-generated image of a man in Chair Pose on a green mat, knees bent and hips back as if sitting, with arms raised overhead',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -333,7 +333,7 @@ values
     'Bend your back knee or lower it to the mat for more support, and keep your hands on your front thigh if balance is hard. Stop if you feel pain in your knees or hips.',
     '/images/practices/high-lunge.webp',
     'AI-generated image of a man in High Lunge on a green mat, front knee bent, back heel lifted, and arms raised overhead',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -359,7 +359,7 @@ values
     'Place a folded blanket or cushion under your back knee. Keep the movement small and your front knee over your ankle. Stop if you feel pain in your knees or hips.',
     '/images/practices/low-lunge.webp',
     'AI-generated image of a man in Low Lunge on a green mat, front knee bent, back knee resting on the mat, and arms raised overhead',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -385,7 +385,7 @@ values
     'Sit on a block or a folded blanket, or place a rolled blanket under your heels, to make the squat lighter. Stop if you feel pain in your knees, ankles, or hips.',
     '/images/practices/garland-pose.webp',
     'AI-generated image of a man in Garland Pose, squatting low on a green mat with knees wide and palms pressed together at his chest',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -410,7 +410,7 @@ values
     'Keep a slight bend in your front knee and place your hands on blocks. Add padding under your back knee. Stop if you feel pain in the back of your leg or your knee.',
     '/images/practices/half-split.webp',
     'AI-generated image of a man in Half Split on a green mat, one knee down, the front leg straight, and hands on the mat beside it as he folds forward',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -436,7 +436,7 @@ values
     'Place a cushion or folded blanket under your kneeling knee. Keep the side bend small and comfortable. Stop if you feel pain in your knees, hips, or back.',
     '/images/practices/gate-pose.webp',
     'AI-generated image of a man in Gate Pose on a green mat, kneeling on one knee with the other leg out to the side and one arm arching overhead',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -462,7 +462,7 @@ values
     'Rest your forehead on a cushion and add padding under your knees. Keep the stretch small if your shoulders feel tight. Stop if you feel pain in your shoulders, neck, or back.',
     '/images/practices/puppy-pose.webp',
     'AI-generated image of a man in Puppy Pose on a green mat, hips over his knees, chest lowered toward the mat, and arms stretched forward',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -487,7 +487,7 @@ values
     'Keep the lift small and comfortable, with your elbows bent. Keep your neck long and look at the floor slightly ahead. Stop if you feel pain in your back or neck.',
     '/images/practices/cobra-pose.webp',
     'AI-generated image of a man in Cobra Pose on a green mat, lying on his front with his hands on the mat, chest lifted high, and head tilted back',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -512,7 +512,7 @@ values
     'Slide your elbows a little forward to make the backbend smaller. Keep it comfortable and lower down whenever you need. Stop if you feel pain in your back or neck.',
     '/images/practices/sphinx-pose.webp',
     'AI-generated image of a man in Sphinx Pose on a green mat, lying on his front and propped up on his forearms with chest lifted',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -538,7 +538,7 @@ values
     'Keep the lift small and comfortable. Lift only your chest or only your legs to make it lighter, and rest between rounds. Stop if you feel pain in your back or neck.',
     '/images/practices/locust-pose.webp',
     'AI-generated image of a man in Locust Pose on a green mat, lying on his front with chest, arms, and legs lifted slightly off the mat',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -564,7 +564,7 @@ values
     'Lift your hips only as high as feels comfortable, or rest a block under your hips for support. Keep your head still and do not turn it while your hips are lifted. Stop if you feel pain in your back or neck.',
     '/images/practices/bridge-pose.webp',
     'AI-generated image of a man in Bridge Pose on a green mat, lying on his back with knees bent, feet flat, and hips lifted',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -590,7 +590,7 @@ values
     'Sit on a folded blanket and bend your knees slightly if your back rounds. Stop if you feel pain in your back or legs.',
     '/images/practices/staff-pose.webp',
     'AI-generated image of a man sitting tall in Staff Pose on a green mat, legs straight in front of him and hands on the mat beside his hips',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -616,7 +616,7 @@ values
     'Sit on a cushion or folded blanket so your hips are higher than your knees, and place cushions under your knees if needed. Stop if you feel pain in your knees, hips, or back.',
     '/images/practices/easy-pose.webp',
     'AI-generated image of a man sitting cross-legged in Easy Pose on a green mat, back tall, eyes closed, and hands resting on his knees',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -641,7 +641,7 @@ values
     'Sit on a folded blanket and move your feet farther from your body to make the stretch lighter. Place cushions under your knees if needed. Stop if you feel pain in your knees or hips.',
     '/images/practices/butterfly-pose.webp',
     'AI-generated image of a man in Butterfly Pose on a green mat, sitting tall with the soles of his feet together and knees open to the sides',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -667,7 +667,7 @@ values
     'Keep your knees bent as much as you need and sit on a folded blanket. Fold only as far as feels comfortable and keep your back long. Stop if you feel pain in your back or legs.',
     '/images/practices/seated-forward-fold.webp',
     'AI-generated image of a man in Seated Forward Fold on a green mat, legs straight in front of him and folding forward toward his feet',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -692,7 +692,7 @@ values
     'Place a cushion under your knees so they do not have to reach the floor. Keep the twist small and comfortable. Stop if you feel pain in your back or neck.',
     '/images/practices/supine-twist.webp',
     'AI-generated image of a man in Supine Twist on a green mat, lying on his back with bent knees lowered to one side and arms out wide',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -717,7 +717,7 @@ values
     'Sit on a folded blanket or cushion if sitting upright is hard. Keep your bottom foot on the floor and flex the foot of your crossed leg. Draw your knee in only as far as feels comfortable. Stop if you feel pain in your knees, hips, or back.',
     '/images/practices/figure-four-stretch.webp',
     'AI-generated image of a man sitting on a green mat in a seated Figure Four Stretch, one ankle crossed over the opposite knee and hands holding the shin',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -742,7 +742,7 @@ values
     'Hold the backs of your thighs or your shins if your feet are hard to reach. Keep your head and shoulders on the mat. Stop if you feel pain in your knees, hips, or back.',
     '/images/practices/happy-baby.webp',
     'AI-generated image of a man in Happy Baby on a green mat, lying on his back with knees bent toward his chest and hands holding his feet',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -767,7 +767,7 @@ values
     'Place cushions or folded blankets under your knees so your legs feel fully supported. Move your feet farther from your body to make it lighter. Stop if you feel pain in your knees, hips, or back.',
     '/images/practices/reclined-bound-angle.webp',
     'AI-generated image of a man lying on his back on a green mat with knees bent and lowered to one side and arms resting out to the sides',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -792,7 +792,7 @@ values
     'Move your hips a little away from the wall and bend your knees slightly if the backs of your legs feel tight. Keep it gentle and come down slowly. Stop if you feel pain, tingling, or dizziness.',
     '/images/practices/legs-up-the-wall.webp',
     'AI-generated image of a man lying on his back on a green mat with his legs resting straight up against a wall and arms relaxed at his sides',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -815,7 +815,7 @@ values
     'Keep the breath gentle and never force it. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/belly-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, one hand on his chest and one on his belly',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -839,7 +839,7 @@ values
     'Shorten the counts or skip the holds if they feel uncomfortable. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/box-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, back tall, and hands resting on his knees',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -862,7 +862,7 @@ values
     'Choose counts that feel easy for you. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/extended-exhale-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, breathing out slowly, with a soft line showing the breath leaving',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -885,7 +885,7 @@ values
     'Choose a pace that feels easy, and use shorter breaths if the longer ones feel like effort. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/coherent-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, surrounded by a soft circle of light suggesting a steady breathing rhythm',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -908,7 +908,7 @@ values
     'Use a shorter count if four feels like effort, and never force the breath. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/equal-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, with matching soft waves on each side suggesting equal in-breaths and out-breaths',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -931,7 +931,7 @@ values
     'Keep each part small and easy, and never force the breath. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/three-part-breath.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, hands on chest and belly, with soft light showing the breath filling the body',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -954,7 +954,7 @@ values
     'Keep the breath slow and easy, never force it, and do not hold the breath. If your nose feels blocked, skip this practice for now and breathe normally. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/alternate-nostril-breathing.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed, one hand raised to his nose and the other resting on his knee',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -977,7 +977,7 @@ values
     'Keep the hum soft and quiet, and never push the breath out to make it longer. If you feel lightheaded, dizzy, short of breath, or uncomfortable, stop and return to your normal breathing. Stop if you feel pain or unwell.',
     '/images/practices/humming-breath.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed and lips gently closed, with soft rings around his head suggesting a hum',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -1000,7 +1000,7 @@ values
     'Keep your eyes open if closing them feels uncomfortable. If the practice brings up distress, open your eyes or take a break. Stop if you feel pain or unwell.',
     '/images/practices/breath-awareness-meditation.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed and hands resting on his knees, quietly noticing his breath',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -1023,7 +1023,7 @@ values
     'Change position whenever you need to. If focusing on any area brings up discomfort or distress, move your attention elsewhere or open your eyes. Stop if you feel pain or unwell.',
     '/images/practices/body-scan-meditation.webp',
     'AI-generated image of a man lying on his back on a green mat with eyes closed, legs long and arms resting by his sides',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true
@@ -1046,7 +1046,7 @@ values
     'There is no right way to feel during this practice. If it brings up difficult feelings, return to your breath or take a break. Stop if you feel pain or unwell.',
     '/images/practices/loving-kindness-meditation.webp',
     'AI-generated image of a man sitting cross-legged on a green mat with eyes closed and a gentle smile, one hand resting on his heart',
-    'Written for YogaFlow with AI assistance; not yet reviewed by a person.',
+    'Created for the YogaFlow course project with AI assistance.',
     'Not yet approved for public release; pending review by the YogaFlow project owner.',
     'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)',
     true

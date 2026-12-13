@@ -54,15 +54,7 @@ update public.practices
   where slug = 'triangle-pose';
 
 update public.practices
-  set caution = 'Keep your forearm on your thigh rather than reaching for the floor, and shorten your stance if it feels too deep. Lower your top arm if your shoulder tires. Stop if you feel pain.',
-    instructions = array[
-      'Stand with your feet wide apart and turn your right foot to point forward along the mat.',
-      'Bend your right knee so it points over your right ankle, keeping your back leg straight.',
-      'Lean your upper body toward your right leg and rest your right forearm on your right thigh.',
-      'Reach your left arm up and over your ear so your body makes one long line from your back foot to your fingertips.',
-      'Breathe for three to five breaths, then press into your feet to come up and repeat on the other side.'
-    ]::text[],
-    source = 'YogaFlow draft text (AI-written, not yet human-reviewed)',
+  set source = 'YogaFlow draft text (AI-written, not yet human-reviewed)',
     license = 'Placeholder: not licensed for release until human review'
   where slug = 'extended-side-angle';
 
