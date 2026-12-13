@@ -11,9 +11,12 @@ and apply. AiDev never marks content reviewed, licensed, or approved for release
 
 ## A. What still needs the owner
 
-- [ ] **Provide the corrected images** (section B, "Images to regenerate"): the four you are
-      supplying, plus Extended Side Angle, whose stronger safety text you kept. Until then the
-      current images still show on the site.
+- [ ] **Three images still do not match their instructions** (section B): Tree Pose (foot at the
+      knee), Seated Forward Fold (no fold), Reclined Bound Angle (one knee upright). The 2026-12-13
+      replacements were checked and **not converted**; the earlier images still show on the site.
+- [ ] **Look at the two replacements now in use** (Cobra Pose, Extended Side Angle; section B) and
+      accept or reject them. AiDev found them consistent with the safety text but does not approve
+      images.
 - **Accepted 2026-12-13, subject to final human review:** the text corrections (sections B and D),
   in the seed and in the proposed `supabase/migrations/20261213000000_content_corrections.sql`,
   not yet applied.
@@ -21,8 +24,8 @@ and apply. AiDev never marks content reviewed, licensed, or approved for release
 - [ ] **Release status after review** (section F): which practices may drop the "not yet approved
       for public release" license line.
 - [ ] **Apply the two proposed migrations** yourself, in order, after approving them
-      (`docs/SUPABASE_SETUP.md`): `20261209000000_practice_images.sql` (final once the
-      corrected images arrive), then `20261213000000_content_corrections.sql`.
+      (`docs/SUPABASE_SETUP.md`): `20261209000000_practice_images.sql` (38 of 41 rows
+      final; the last three change when matching images arrive), then `20261213000000_content_corrections.sql`.
 - **Done 2026-12-13:** neutral Home and library wording (section C); POLICY §2 pilot exception
   retired; provenance records corrected (A1).
 
@@ -37,7 +40,13 @@ version was invented.
 
 - [ ] Nothing more to confirm unless you have the actual generation dates; if so, tell AiDev.
 
-Entries added by AiDev (34): `alternate-nostril-breathing`, `breath-awareness-meditation`, `bridge-pose`, `butterfly-pose`, `cat-cow`, `chair-pose`, `childs-pose`, `cobra-pose`, `coherent-breathing`, `easy-pose`, `equal-breathing`, `extended-exhale-breathing`, `extended-side-angle`, `figure-four-stretch`, `garland-pose`, `gate-pose`, `half-split`, `happy-baby`, `high-lunge`, `humming-breath`, `legs-up-the-wall`, `locust-pose`, `loving-kindness-meditation`, `low-lunge`, `plank-pose`, `puppy-pose`, `reclined-bound-angle`, `seated-forward-fold`, `sphinx-pose`, `staff-pose`, `supine-twist`, `three-part-breath`, `triangle-pose`, `warrior-i`.
+**Replacements (2026-12-13):** the owner stated the five replacement images were generated with
+OpenAI ChatGPT image generation on 2026-12-13 (files dated 2026-12-13 00:44 UTC). The two now in
+use record `generated_on: 2026-12-13`, new source and output SHA-256 hashes, and sizes:
+`cobra-pose` (source `5315fa604427`, WebP `f7e443970cab`, 46482 bytes); `extended-side-angle` (source `0f9e79280155`, WebP `f50f3dd8b0c2`, 59162 bytes).
+The other three replacements were not converted, so the record keeps the images in use.
+
+Entries added by AiDev (32): `alternate-nostril-breathing`, `breath-awareness-meditation`, `bridge-pose`, `butterfly-pose`, `cat-cow`, `chair-pose`, `childs-pose`, `coherent-breathing`, `easy-pose`, `equal-breathing`, `extended-exhale-breathing`, `figure-four-stretch`, `garland-pose`, `gate-pose`, `half-split`, `happy-baby`, `high-lunge`, `humming-breath`, `legs-up-the-wall`, `locust-pose`, `loving-kindness-meditation`, `low-lunge`, `plank-pose`, `puppy-pose`, `reclined-bound-angle`, `seated-forward-fold`, `sphinx-pose`, `staff-pose`, `supine-twist`, `three-part-breath`, `triangle-pose`, `warrior-i`.
 
 Entries you recorded (9): `belly-breathing`, `body-scan-meditation`, `box-breathing`, `downward-facing-dog`, `home-hero-desktop`, `home-hero-mobile`, `mountain-pose`, `tree-pose`, `warrior-ii`.
 
@@ -58,7 +67,20 @@ Each change keeps every safety cue and adds only the variation the image shows.
 Note for #1: the image shows a pointed foot, so "flex the foot of your crossed leg" (a knee-safety
 cue, kept) still differs from the picture.
 
-### Images to regenerate (safety-relevant or wrong pose)
+### Replacement images checked on 2026-12-13
+
+AiDev compared each 2026-12-13 replacement with the practice's caution and steps. Findings only;
+nothing here is an approval.
+
+| Practice | Result | Findings |
+|---|---|---|
+| Extended Side Angle | **Converted and in use** | Matches: forearm resting on the front thigh, front knee bent over the ankle, back leg straight, top arm reaching long. Minor: the torso is more upright than "one long line". |
+| Cobra Pose | **Converted and in use** | Matches every safety cue: small lift, elbows bent, neck long, eyes on the mat. Minor: the hands are placed ahead of the shoulders (step 2 says under the shoulders), and the toes look tucked (step 1 says tops of the feet on the mat). Your call whether these are acceptable. |
+| Tree Pose (also the Yoga Library hero) | **Not converted** | The raised foot rests on the side of the standing knee, which the text says never to do ("never on the knee"). Safety-relevant. |
+| Seated Forward Fold | **Not converted** | Knees bent (good), but he sits upright with his hands on his knees: no forward fold from the hips, hands not on the shins or feet. Shows a different pose. |
+| Reclined Bound Angle | **Not converted** | Soles together (good), but only the near knee falls open; the far knee stays upright. The text says both knees fall open. |
+
+### Images still to regenerate
 
 The text keeps its safety instructions; the image must change. Same style as the rest of the set
 (same man, beige tank top, olive trousers, green mat, sunlit studio with plants; no text, logos,
@@ -67,18 +89,16 @@ three-quarter view. Save as `image-intake/<slug>.png`.
 
 | Practice | File | Now shows | The new image must show |
 |---|---|---|---|
-| Tree Pose (also the Yoga Library hero) | `tree-pose.png` | Raised foot pressed at knee height | Standing on the left leg; the right sole resting on the **inner left calf (below the knee) or ankle**, toes may touch the floor; right knee turned out; hands on the hips or loosely together at the chest; tall, relaxed posture. |
-| Cobra Pose | `cobra-pose.png` | Arms nearly straight, high lift, head tipped back | Lying on the belly, legs long, tops of the feet on the mat; hands under the shoulders with **elbows bent and close to the body**; chest lifted **a small way**, hips on the mat; **neck long, eyes looking at the floor slightly ahead**. |
-| Seated Forward Fold | `seated-forward-fold.png` | Straight legs, deeply rounded back | Seated with legs forward and **knees clearly bent**, feet flexed (optional folded blanket under the hips); folding forward from the hips with a **long back**, hands resting on the shins; head in line with the spine. |
-| Reclined Bound Angle | `reclined-bound-angle.png` | Knees dropped to one side (a twist, same as Supine Twist) | Lying on the back, **soles of the feet together, both knees falling open evenly** to the sides (optional cushion under each knee); arms by the sides or hands on the belly; head resting on the mat. |
-| Extended Side Angle (owner kept the stronger safety text) | `extended-side-angle.png` | Lower hand flat on the mat | Wide stance, front knee bent over the ankle, back leg straight; **front forearm resting on the front thigh** (hand not on the floor); top arm reaching long over the ear; one long line from the back foot to the fingertips. |
+| Practice | File | In use now | The new image must show |
+|---|---|---|---|
+| Tree Pose (also the Yoga Library hero) | `tree-pose.png` | Raised foot at knee height (2026-12-09 image) | Standing on the left leg; the right sole resting **clearly below the knee, on the inner left calf or at the ankle**, with a visible gap between the foot and the knee; toes may touch the floor; right knee turned out; hands on the hips or together at the chest. |
+| Seated Forward Fold | `seated-forward-fold.png` | Straight legs, deeply rounded back (2026-12-09 image) | Seated with legs forward and **knees bent**, feet flexed; **torso folded forward from the hips** with a long back (not upright), **hands resting on the shins or feet**; head in line with the spine. |
+| Reclined Bound Angle | `reclined-bound-angle.png` | Knees dropped to one side (2026-12-09 image) | Lying on the back, **soles of the feet together, and BOTH knees falling open to the sides** evenly (a diamond shape seen from above; optional cushion under each knee); arms by the sides. A view from above the feet may show this more clearly than a side view. |
 
-Then add their entries to `image-intake/provenance.json` (generator; the generation date only if you
-know it) and tell AiDev. AiDev runs `npm run images:prepare -- --check --only
-tree-pose,cobra-pose,seated-forward-fold,reclined-bound-angle,extended-side-angle`, converts them, updates the alt
-text, provenance, and the pending image migration, and shows you the result before anything is
-merged. The Cobra alt text now describes the current image accurately (high lift, head tilted back)
-and will change with the new image.
+Then update their entries in `image-intake/provenance.json` (generator; the generation date only
+if you know it) and tell AiDev, who checks each image against the text again, converts the ones
+that match, updates the alt text, provenance, and the pending image migration, and shows you the
+result before anything is merged.
 
 ## C. New Home and library copy (owner approved; applied 2026-12-13)
 
@@ -284,7 +304,7 @@ Difficulty: Beginner. Body focus: Legs, Hips. Page: `/yoga/triangle-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 9. Extended Side Angle (`extended-side-angle`) ⚠ image to regenerate (B)
+#### 9. Extended Side Angle (`extended-side-angle`) ◐ new 2026-12-13 image, check it (B)
 
 Difficulty: Intermediate. Body focus: Legs, Core. Page: `/yoga/extended-side-angle`
 
@@ -297,7 +317,7 @@ Difficulty: Intermediate. Body focus: Legs, Core. Page: `/yoga/extended-side-ang
   4. Reach your left arm up and over your ear so your body makes one long line from your back foot to your fingertips.
   5. Breathe for three to five breaths, then press into your feet to come up and repeat on the other side.
 - Benefits: Builds strength in the legs and stretches the sides of the body.
-- Image: `/images/practices/extended-side-angle.webp`, alt: "AI-generated image of a man in Extended Side Angle on a green mat, front knee bent, lower hand on the mat, and top arm reaching over his head"
+- Image: `/images/practices/extended-side-angle.webp`, alt: "AI-generated image of a man in Extended Side Angle on a green mat, front knee bent, his forearm resting on his front thigh, and his top arm reaching long overhead"
 
 - [ ] Steps
 - [ ] Safety
@@ -473,7 +493,7 @@ Difficulty: Beginner. Body focus: Shoulders, Back. Page: `/yoga/puppy-pose`
 - [ ] Image
 - [ ] Source and license
 
-#### 18. Cobra Pose (`cobra-pose`) ⚠ image to regenerate (B)
+#### 18. Cobra Pose (`cobra-pose`) ◐ new 2026-12-13 image, check it (B)
 
 Difficulty: Beginner. Body focus: Back. Page: `/yoga/cobra-pose`
 
@@ -486,7 +506,7 @@ Difficulty: Beginner. Body focus: Back. Page: `/yoga/cobra-pose`
   4. Breathe in and lift your head and chest a small way, using your back more than your arms.
   5. Hold for a few breaths, then slowly lower your chest to the mat.
 - Benefits: Brings gentle movement to the spine and opens the front of the chest.
-- Image: `/images/practices/cobra-pose.webp`, alt: "AI-generated image of a man in Cobra Pose on a green mat, lying on his front with his hands on the mat, chest lifted high, and head tilted back"
+- Image: `/images/practices/cobra-pose.webp`, alt: "AI-generated image of a man in a low Cobra Pose on a green mat, lying on his front with his elbows bent, his chest lifted a small way, and his eyes looking down at the mat"
 
 - [ ] Steps
 - [ ] Safety

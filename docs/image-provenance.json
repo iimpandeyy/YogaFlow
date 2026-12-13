@@ -287,11 +287,11 @@
       "output": "public/images/practices/cobra-pose.webp",
       "width": 1280,
       "height": 960,
-      "bytes": 50542,
-      "sha256": "39960e482eeff5a539176999337a2adf19b22cce6f36a24da5e04902222dfd8e",
+      "bytes": 46482,
+      "sha256": "f7e443970cabd4294cc7a10129866f4f3993cca81f9ac5620c94fd6ef4592480",
       "webp_quality": 0.8,
       "source_file": "cobra-pose.png",
-      "source_sha256": "ae0dc1f35355f9f7c2608f1f7c57800dce4f445628133212ed36cc5018734aaf",
+      "source_sha256": "5315fa60442760c118475262466b9fbaf2da589d93b63fff84d6323a8f48fa66",
       "source_width": 1448,
       "source_height": 1086,
       "crop": {
@@ -300,14 +300,14 @@
         "width": 1448,
         "height": 1086
       },
-      "prepared_on": "2026-12-09",
+      "prepared_on": "2026-12-13",
       "generator": "OpenAI ChatGPT image generation",
       "model_version": "not exposed in chat",
-      "generated_on": "2026-12-09",
-      "prompt": "not recorded (written in ChatGPT; not the docs/PRACTICE_IMAGE_PROMPTS.md prompts)",
+      "generated_on": "2026-12-13",
+      "prompt": "not recorded",
       "terms": "Generated using OpenAI image generation; use governed by applicable OpenAI terms.",
       "embedded_ai_provenance": "unknown",
-      "notes": "Synthetic AI-generated visual; no real-person source photo or stock image used. Generator confirmed by the owner on 2026-12-13: created with OpenAI ChatGPT image generation for YogaFlow. generated_on is the date the source file reached image-intake (file timestamp 2026-12-09); the exact generation date has not been separately confirmed. ChatGPT does not show the model version, and the prompt text was not recorded."
+      "notes": "Synthetic AI-generated visual; no real-person source photo or stock image used. Replacement image: the owner stated on 2026-12-13 that it was generated with OpenAI ChatGPT image generation for YogaFlow on 2026-12-13 (file timestamp 2026-12-13 00:44 UTC). ChatGPT does not show the model version, and the prompt text was not recorded."
     },
     {
       "name": "coherent-breathing",
@@ -455,11 +455,11 @@
       "output": "public/images/practices/extended-side-angle.webp",
       "width": 1280,
       "height": 960,
-      "bytes": 55292,
-      "sha256": "2c04ff0258d7cec2bce2c79a52745c894100f43c7b6e9a6c2902a19303405183",
+      "bytes": 59162,
+      "sha256": "f50f3dd8b0c2c896763fb19403c07a541e797c38b288b42e49ed83fa5ce652ba",
       "webp_quality": 0.8,
       "source_file": "extended-side-angle.png",
-      "source_sha256": "b115235723e9fe37984f3c3ac6debb93e7b9ef91bb696dfc7280dfff895ae847",
+      "source_sha256": "0f9e792801550e73eff9cb69702d7547d0fd1dd4bb212737af6b1eb89158a460",
       "source_width": 1448,
       "source_height": 1086,
       "crop": {
@@ -468,14 +468,14 @@
         "width": 1448,
         "height": 1086
       },
-      "prepared_on": "2026-12-09",
+      "prepared_on": "2026-12-13",
       "generator": "OpenAI ChatGPT image generation",
       "model_version": "not exposed in chat",
-      "generated_on": "2026-12-09",
-      "prompt": "not recorded (written in ChatGPT; not the docs/PRACTICE_IMAGE_PROMPTS.md prompts)",
+      "generated_on": "2026-12-13",
+      "prompt": "not recorded",
       "terms": "Generated using OpenAI image generation; use governed by applicable OpenAI terms.",
       "embedded_ai_provenance": "unknown",
-      "notes": "Synthetic AI-generated visual; no real-person source photo or stock image used. Generator confirmed by the owner on 2026-12-13: created with OpenAI ChatGPT image generation for YogaFlow. generated_on is the date the source file reached image-intake (file timestamp 2026-12-09); the exact generation date has not been separately confirmed. ChatGPT does not show the model version, and the prompt text was not recorded."
+      "notes": "Synthetic AI-generated visual; no real-person source photo or stock image used. Replacement image: the owner stated on 2026-12-13 that it was generated with OpenAI ChatGPT image generation for YogaFlow on 2026-12-13 (file timestamp 2026-12-13 00:44 UTC). ChatGPT does not show the model version, and the prompt text was not recorded."
     },
     {
       "name": "figure-four-stretch",

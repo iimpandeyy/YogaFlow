@@ -71,10 +71,10 @@ re-run. `supabase/seed.sql` and `supabase/seed/practices.json` already carry the
 unit test keeps the three in sync.
 
 Apply it only after the release pull request that adds the WebP files is approved (the old SVGs stay
-in the repository, so the live site keeps working before and after). Five practice images
-(`tree-pose`, `cobra-pose`, `seated-forward-fold`, `reclined-bound-angle`, `extended-side-angle`)
-are due to be replaced first, which also changes their alt text in this file; apply the updated
-file. Steps:
+in the repository, so the live site keeps working before and after). Three practice images
+(`tree-pose`, `seated-forward-fold`, `reclined-bound-angle`) are still due to be replaced first,
+which also changes their alt text in this file; apply the updated file. (`cobra-pose` and
+`extended-side-angle` already use the owner's 2026-12-13 replacements.) Steps:
 
 1. Before: `select count(*) filter (where image_path like '%.svg') as svg, count(*) filter (where image_path like '%.webp') as webp from public.practices;`
    should show `svg = 41`, `webp = 0`.
@@ -84,8 +84,8 @@ file. Steps:
    `select count(*) from public.practices where is_placeholder;` still shows 41; and
    `npm run verify:supabase` passes.
 
-**Not final yet:** the five rows above change when the owner's corrected images arrive
-(`docs/RELEASE_CONTENT_REVIEW.md` section B); the other 36 rows are final. Apply only the final
+**Not final yet:** the three rows above change when matching images arrive
+(`docs/RELEASE_CONTENT_REVIEW.md` section B); the other 38 rows are final. Apply only the final
 version.
 
 Rollback: run the proposed `supabase/rollbacks/20261209000000_practice_images_rollback.sql` the same

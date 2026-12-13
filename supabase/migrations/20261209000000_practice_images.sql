@@ -15,10 +15,10 @@
 -- image_path, image_alt, and image_attribution of the 41 rows (generated from the dev seed before
 -- this change) and touches nothing else. Do not re-run the earlier expansion migrations to roll
 -- back: they are upserts that would also reset practice text and is_placeholder. Safe to re-run.
--- NOT FINAL: the owner is supplying corrected images for tree-pose, cobra-pose,
--- seated-forward-fold, reclined-bound-angle, and extended-side-angle (docs/RELEASE_CONTENT_REVIEW.md
--- section B). Their image_alt values in this file change when those images arrive; the other 36
--- rows are final.
+-- NOT FINAL: cobra-pose and extended-side-angle now use the owner's 2026-12-13 replacement images.
+-- tree-pose, seated-forward-fold, and reclined-bound-angle still wait for images that match their
+-- instructions (docs/RELEASE_CONTENT_REVIEW.md section B); their image_alt values in this file
+-- change when those images arrive. The other 38 rows are final.
 -- supabase/seed/practices.json and supabase/seed.sql carry the same values, and a unit test keeps
 -- them in sync.
 
@@ -74,7 +74,7 @@ update public.practices
 
 update public.practices
   set image_path = '/images/practices/extended-side-angle.webp',
-      image_alt = 'AI-generated image of a man in Extended Side Angle on a green mat, front knee bent, lower hand on the mat, and top arm reaching over his head',
+      image_alt = 'AI-generated image of a man in Extended Side Angle on a green mat, front knee bent, his forearm resting on his front thigh, and his top arm reaching long overhead',
       image_attribution = 'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)'
   where slug = 'extended-side-angle';
 
@@ -128,7 +128,7 @@ update public.practices
 
 update public.practices
   set image_path = '/images/practices/cobra-pose.webp',
-      image_alt = 'AI-generated image of a man in Cobra Pose on a green mat, lying on his front with his hands on the mat, chest lifted high, and head tilted back',
+      image_alt = 'AI-generated image of a man in a low Cobra Pose on a green mat, lying on his front with his elbows bent, his chest lifted a small way, and his eyes looking down at the mat',
       image_attribution = 'AI-generated visual created for YogaFlow (OpenAI ChatGPT image generation)'
   where slug = 'cobra-pose';
 
