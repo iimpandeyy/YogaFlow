@@ -40,11 +40,11 @@ export default defineConfig({
           timeout: 30_000,
         },
         {
-          // Requires `npm run build` first, with the same NEXT_PUBLIC_SUPABASE_* values.
-          command: `npm run start -- -p ${PORT}`,
+          // Builds here, so the stand-in URL checked above is the one baked into the build.
+          command: `npm run build && npm run start -- -p ${PORT}`,
           url: BASE_URL,
           reuseExistingServer: false,
-          timeout: 120_000,
+          timeout: 300_000,
         },
       ]
     : {

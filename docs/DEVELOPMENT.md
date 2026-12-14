@@ -43,7 +43,7 @@ Report them as `N/A — scripts not yet created (#7)`. Never report them as pass
 
 Test data rules:
 - Unit and component tests use local deterministic fixtures and mocks. They never connect to Supabase.
-- E2E tests in CI use the **read-only local stand-in** seeded from the repository (`E2E_STAND_IN=1`, see `playwright.config.ts`), never production. To run them the same way locally: build with `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54390` and any `sb_publishable_…` placeholder key, then run `npx playwright test` with `E2E_STAND_IN=1` and the same two values.
+- E2E tests in CI use the **read-only local stand-in** seeded from the repository (`E2E_STAND_IN=1`, see `playwright.config.ts`), never production. To run them the same way locally: `E2E_STAND_IN=1 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54390 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_ci_stand_in npx playwright test` (Playwright starts the stand-in and builds the app with these values).
 
 ## 3. Branch and PR workflow
 
