@@ -25,7 +25,7 @@ The Issue number and its acceptance criteria, the diff range, and the reason the
   runtime. `.env.example` holds names only.
 - Screens never import the Supabase client or raw content directly.
 - Favorites/Routine are stored as IDs in `localStorage` only. Corrupted or unavailable storage is handled.
-- Tests use mocks (unit) or the separate test project (e2e), never production.
+- Tests use mocks (unit) or the read-only local stand-in seeded from the repository (e2e), never production.
 - Dependencies are necessary, maintained, and licensed acceptably, and add no tracking or telemetry.
 - CI uses least-privilege secrets and does not echo them.
 - Open items (ARCHITECTURE §10, such as the rendering/caching strategy) are documented in the PR,

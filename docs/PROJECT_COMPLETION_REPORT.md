@@ -110,7 +110,7 @@ the deployed site (mobile and desktop)"; "README contains the deployed URL and d
   accurate status and the site shows it. Only the owner can review the content
   (`docs/RELEASE_CONTENT_REVIEW.md`).
 - **Not blocking:** #6 (planning-docs index and decision log), #20 (media and loading optimization follow-ups: Lighthouse scores and the before-image page weight not recorded; attribution audit),
-  #21 (end-to-end tests not in CI), #46 (agent guard-hook gaps), #59 (brief overflow of the loading
+  #46 (agent guard-hook gaps), #59 (brief overflow of the loading
   placeholder at 320 px).
 - `README.md`, `VALIDATION_REPORT.md`, `KNOWN_LIMITATIONS.md`, and this report are on `dev`. They
   reach `main` only if the owner promotes again.

@@ -36,3 +36,43 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  e2e:
+    name: End-to-end tests (local stand-in data)
+    runs-on: ubuntu-latest
+    # No secrets: the app reads the repository seed from a read-only local stand-in of the Supabase
+    # REST API (tests/e2e/support/postgrest-stand-in.mjs). These values are not credentials, and
+    # nothing in this job can reach a real Supabase project (Issue #21).
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      E2E_STAND_IN: 1
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54390
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_stand_in
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests (builds the app with the stand-in URL, then runs Playwright)
+        run: npx playwright test
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

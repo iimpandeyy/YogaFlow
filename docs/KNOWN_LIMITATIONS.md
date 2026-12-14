@@ -28,7 +28,7 @@ critical defect. Validation results are in [VALIDATION_REPORT.md](VALIDATION_REP
   access. Automated checks of the hosted site were not possible; the owner checked it on
   desktop and mobile (2026-12-13). The same `main` code was verified
   locally against the live database (VALIDATION_REPORT).
-- The end-to-end tests run locally, not in CI (#21). CI runs lint, type check, unit tests, and build.
+- CI runs the end-to-end tests against a read-only local stand-in seeded from the repository (#21), not against a hosted Supabase test project. Checks against the live database are run by hand.
 - Anonymous write rejection was last probed on 2026-12-03 (`npm run verify:supabase`). On 2026-12-13
   the owner confirmed in production that RLS is on and only SELECT is allowed. This release
   checked the database read-only, and its migrations change only content.

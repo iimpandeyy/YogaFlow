@@ -8,9 +8,9 @@ YogaFlow reads public practice content from one Supabase PostgreSQL table, `publ
 Row-level security (RLS) is on, and the public can only read (SELECT). The app uses only the project
 URL and the **publishable key** (public by design; it acts as the anonymous `anon` role). No Supabase Authentication, no Storage, no user data.
 
-This guide sets up the **main content project** that the app reads from. The separate, seeded Supabase
-**test project** used by end-to-end tests is configured later, in Issue #21. Do not use this project for
-automated tests.
+This guide sets up the **main content project** that the app reads from. End-to-end tests do not use any
+Supabase project: they run against a read-only local stand-in seeded from the repository (#21)
+(owner decision 2026-12-15, `docs/planning/decision-log.md`). Do not use this project for automated tests.
 
 ## 1. Create the Supabase project
 
