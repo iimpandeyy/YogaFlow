@@ -6,16 +6,18 @@ changed for this audit.
 
 ## 1. Lighthouse results
 
-**Method.** Lighthouse 12.8.2, run once with `npx` (not added to `package.json`; owner decision
+**Method.** Lighthouse 12.8.2, run through `npx` (not added to `package.json`; owner decision
 2026-12-15). It ran against a local production build (`npm run build` and `next start`) reading the
 41 practices from the read-only local stand-in (`tests/e2e/support/postgrest-stand-in.mjs`), with
 Playwright's Chromium, headless. "Mobile" is Lighthouse's default mobile emulation (simulated slow 4G
 and 4× CPU slowdown); "desktop" is `--preset=desktop`. The production site could not be measured
 because it is behind Vercel Authentication.
 
-**Two runs.** Run 1 overlapped with other build and test jobs on the same Windows machine, which
-inflated Total Blocking Time (TBT). Run 2 was taken when the machine was otherwise idle and is the
-recorded result. Scores on a shared laptop vary by roughly ±10 points between runs.
+**Two runs.** Run 1 overlapped with other build and test jobs on the same Windows machine. Run 2 was taken
+when the machine was otherwise idle and is the recorded result. Run 2 is not better on every page:
+the Tree Pose page on mobile (84 vs 73) and the Yoga Library on desktop (83 vs 75) scored higher in
+run 1. On a single laptop, scores vary by roughly ±10 points between runs, mostly through Total
+Blocking Time (TBT), so read them as a range rather than exact values.
 
 | Page | Mode | Performance (run 2) | FCP | LCP | TBT | CLS | Speed Index | Page weight | Run 1 score |
 |---|---|---|---|---|---|---|---|---|---|
@@ -61,7 +63,9 @@ request. With this approach:
 - the owner's content migrations show up at once, without a redeploy;
 - the build does not depend on Supabase being reachable (ARCHITECTURE §10, item 1).
 
-Every route has a `loading.tsx` loading state, so users see feedback while content loads. Moving
+Every route except Home has a `loading.tsx` loading state; Home shows Suspense fallbacks for its
+content counts (`components/home/home-hero.tsx`, `components/home/explore-practices.tsx`). Users
+see feedback while content loads. Moving
 to static generation or revalidation is possible later but needs a human decision
 (ARCHITECTURE §10); this audit changes no code.
 
@@ -77,7 +81,7 @@ Every seed record and every shipped asset is covered. Counts come from the repos
 | Home hero images `public/images/home/*.webp` | 2 | 2/2 | Same generator; in `docs/image-provenance.json` (`kind: hero`). |
 | Practice illustrations `public/images/practices/*.svg` | 41 | 41/41 | Original SVG code written for YogaFlow by the AI agent; no third-party sources (`docs/practice-illustrations.md`). Kept as fallback; Tree Pose's is shown with its steps. |
 | App icons `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` | 3 | 3/3 | Original lotus mark made for YogaFlow (commit `5fcaa7b`). |
-| Interface icons (inline SVG in `components/layout/icons.tsx`) | — | all | Written in code for YogaFlow; no icon library. |
+| Interface icons and decorations (inline SVG in components, for example `components/layout/icons.tsx`, `components/home/landscape.tsx`, `components/practice/*-decor.tsx`, `components/routine/routine-decor.tsx`) | — | all | Written in code for YogaFlow; nothing imported; no icon library. |
 | Fonts | 0 | — | System font stacks only; no web fonts (`app/globals.css`). |
 | Third-party text or images | 0 | — | None used. Nothing was scraped. |
 
