@@ -37,5 +37,5 @@ critical defect. Validation results are in [VALIDATION_REPORT.md](VALIDATION_REP
 
 - #59: the practice-detail loading placeholder can overflow briefly at 320 px while loading.
 - #46: known gaps in the agent guard hook (development tooling only).
-- #20: Lighthouse scores and the /yoga page weight before images were not recorded.
+- Performance (#20, `docs/PERFORMANCE_AND_ATTRIBUTION.md`): Lighthouse 68–77 on a local build; scores are held back by JavaScript start-up time (Total Blocking Time), and the Tree Pose page on desktop has a layout shift of 0.275 (the footer moving as content streams in). The /yoga page weight before the realistic images was not measured at the time; its image weight was rebuilt from git history.
 - Next.js suggests `loading="eager"` for the Yoga Library hero image (a performance hint only).

@@ -9,6 +9,7 @@ breathwork, and meditation practices. General wellness information only; not med
   protected by Vercel Authentication, so ask the project owner for access.
 - **Completion report:** [docs/PROJECT_COMPLETION_REPORT.md](docs/PROJECT_COMPLETION_REPORT.md) ·
   **Validation:** [docs/VALIDATION_REPORT.md](docs/VALIDATION_REPORT.md) ·
+  **Performance and attribution:** [docs/PERFORMANCE_AND_ATTRIBUTION.md](docs/PERFORMANCE_AND_ATTRIBUTION.md) ·
   **Known limitations:** [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) ·
   **Release steps:** [docs/RELEASE_RUNBOOK.md](docs/RELEASE_RUNBOOK.md)
 - **Project docs:** [architecture](docs/ARCHITECTURE.md), [policy](docs/POLICY.md),

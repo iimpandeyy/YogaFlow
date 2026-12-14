@@ -48,7 +48,7 @@ decision changes only through a new, documented owner decision.
 | 2026-12-13 | Vercel Authentication stays on for the production site; graders use a shareable access link. | #23 |
 | 2026-12-15 | CI end-to-end tests use a local read-only stand-in that serves the repository seed, instead of a separate Supabase test project. No credentials; CI cannot reach production. | #21 |
 | 2026-12-15 | The agent rules (CLAUDE.md §7) and the architecture-security-reviewer instructions are updated to describe the local e2e stand-in; owner approved the edit ("AiDev updates both"). | #21 (PR #71) |
-| 2026-12-15 | Performance is measured with Lighthouse (via npx, not added as a dependency) on a local production build. | #20 |
+| 2026-12-15 | Performance is measured with Lighthouse (via npx, not added as a dependency) on a local production build; results in `docs/PERFORMANCE_AND_ATTRIBUTION.md`. | #20 |
 
 ## Still open
 
