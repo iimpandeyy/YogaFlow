@@ -65,4 +65,4 @@ SELECT-only public access). No Supabase Authentication, user data, or Supabase S
 |---|---|
 | OQ-01 accounts | **Decided 2026-11-04:** Favorites and Routine use local browser storage; no accounts. |
 | OQ-02 content source | **Open by design.** All content is AI-assisted and marked unreviewed until the owner's review (#22); provenance in `docs/image-provenance.json`. |
-| OQ-03 Routine ordering | **Decided:** simple add and remove only; no reordering. |
+| OQ-03 Routine ordering | **Decided:** simple add and remove only; no reordering. The SDD leaves ordering optional; the Plan backlog guardrails and every Issue state "No Routine reordering (OQ-03)" (Plan §6, ARCHITECTURE §5). |
