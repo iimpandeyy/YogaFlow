@@ -45,7 +45,7 @@ and a result. Known limitations are in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.
 | RC-05 Authorization | N/A | No user accounts and no server-side user data. Saved data stays in each browser. |
 | RC-06 Accessibility | Pass | axe: 0 violations (94 loads); keyboard focus and labels covered by `tests/e2e/a11y.spec.ts`. |
 | RC-07 Responsive design | Pass | 320–1280 px with no overflow; mobile navigation menu. |
-| RC-08 Performance | Pass, with gaps | WebP images at most 87 KB (largest 87,224 bytes), responsive sizes, Home hero preloaded. Lighthouse scores and the /yoga weight before images were not recorded (#20). |
+| RC-08 Performance | Pass | WebP images at most 87 KB (largest 87,224 bytes), responsive sizes, lazy loading, Home hero preloaded, a loading state on every route. Lighthouse 2026-12-15: Home 77/77, Yoga Library 68/75, detail 73/74 (mobile/desktop); the before-image weight was rebuilt from git history (`docs/PERFORMANCE_AND_ATTRIBUTION.md`, #20). |
 | RC-09 Failure and empty states | Pass | Loading, empty, no-results, and data-unavailable states (`tests/unit/practice-components.test.tsx`, `tests/unit/retry-focus.test.tsx`). |
 | RC-10 Consistent terminology | Pass | Yoga, Breathwork, Meditation, Favorites, Routine, and the fixed difficulty and body-focus values (content and component tests). |
 | RC-11 Content source and attribution | Pass, as placeholder content | All text and images were created for the project with AI assistance and are recorded in `docs/image-provenance.json`. No third-party content was used. Every practice is marked unreviewed and its page says so, which the SDD allows for placeholder content. |
