@@ -38,8 +38,8 @@ The SDD's logical architecture (Figure 1) shows a browser client, a Next.js/Reac
 | **Supabase PostgreSQL** | Stores curated practice content. Schema and seed are versioned SQL migrations in the repository. Row-level security (RLS) is on, with public read (SELECT) only. | SDD §5.1; Plan §1.4 (D9); #8 |
 | **Static image assets** | Practice images live in the repository. Content records store their paths/URLs. | Plan §1.4 (image hosting); #8, #20 |
 | **Vercel** | Hosts and deploys the Next.js app. Holds environment configuration. Preview deployments are optional. | SDD §5.1; Plan §1.4 (D7); #23 |
-| **CI (GitHub Actions)** | Runs lint, type-check, unit/component tests, and build on pull requests. Runs Playwright end-to-end tests against a separate seeded Supabase test environment, using least-privilege credentials stored only in GitHub Actions secrets. | Plan §1.4; #7, #21 |
-| **Supabase test environment** | A separate, seeded Supabase project used only by automated end-to-end tests. It is never the production database. | Plan §1.4 |
+| **CI (GitHub Actions)** | Runs lint, type-check, unit/component tests, and build on pull requests. Runs Playwright end-to-end tests against a read-only local stand-in of the Supabase REST API that serves the repository seed (`tests/e2e/support/postgrest-stand-in.mjs`). The job uses no secrets and cannot reach any real Supabase project (owner decision 2026-12-15). | Plan §1.4; #7, #21 |
+| **E2E test data** | The read-only local stand-in above, seeded from `supabase/seed/practices.json`. It replaces the separate Supabase test project the Plan foresaw (owner decision 2026-12-15); it is never the production database. | Plan §1.4; #21 |
 | **Figma Make** | Design-time reference only. Not part of the runtime. | SDD §5.2; DD-06 |
 | *Supabase Authentication* | **Not used in the MVP.** It needs explicit owner approval and a plan revision. | OQ-01; Plan §1.3 |
 
@@ -104,7 +104,7 @@ Rules for the model:
 | Browser `localStorage` | Favorites and Routine (practice IDs only) | OQ-01; #15 |
 | Vercel | Hosting and deployment | SDD §5.1; #23 |
 | Vitest + React Testing Library | Unit/component tests on local deterministic fixtures/mocks | Plan §1.4; #7 |
-| Playwright | End-to-end tests on a separate seeded Supabase test environment | Plan §1.4; #21 |
+| Playwright | End-to-end tests against the read-only local stand-in seeded from the repository | Plan §1.4; #21 |
 | GitHub Actions | CI checks on pull requests | #7 |
 
 ## 7. Platform boundaries
@@ -125,7 +125,7 @@ Rules for the model:
 | App ↔ Supabase | Public access is read-only, enforced by RLS. Browser-reachable code cannot insert, update, or delete (#8). |
 | Secrets | Service-role keys, passwords, and privileged credentials are never committed or exposed to the browser (RC-04). `.env*` files are ignored except `.env.example`, which holds names only (#7). |
 | Saved user data | Only practice IDs are stored, in `localStorage`. No names, emails, or health information (RC-03; #15). |
-| Test isolation | Unit/component tests use local fixtures and mocks and never connect to Supabase. End-to-end tests use a separate seeded test environment with least-privilege credentials. Those credentials are stored only in secure environment variables or GitHub Actions secrets, never committed. **Automated tests never run against the production/main Supabase database** (Plan §1.4). |
+| Test isolation | Unit/component tests use local fixtures and mocks and never connect to Supabase. End-to-end tests in CI use the read-only local stand-in seeded from the repository and need no credentials (owner decision 2026-12-15). **Automated tests never run against the production/main Supabase database** (Plan §1.4). |
 | Production content | Only the project owner approves and applies production content changes. Production credentials and service-role keys never appear in the repository or browser code (Plan §1.4). |
 | Repository | The repository is public. Commit no secrets or private information (D6). |
 
@@ -157,4 +157,4 @@ Rules for the model:
 1. **Rendering and caching strategy.** The choice between static generation, revalidation, or per-request reads of Supabase content is an implementation choice ("where practical", #20). Document it in the implementing PR for human review. It affects build-time dependence on Supabase.
 2. **Supabase provisioning (owner actions).** These are recorded owner dependencies, not yet scheduled:
    - the production project and its public configuration, needed for YF-03 (#8);
-   - the separate seeded test environment and its least-privilege CI credentials, needed for #21.
+   - ~~a separate seeded test environment for #21~~: replaced by the local stand-in (owner decision 2026-12-15).
