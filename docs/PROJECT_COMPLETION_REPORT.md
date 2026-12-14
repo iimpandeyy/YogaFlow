@@ -71,7 +71,7 @@ Details: [ARCHITECTURE.md](ARCHITECTURE.md), [POLICY.md](POLICY.md).
 | Accessibility (axe-core, WCAG 2.0–2.2 A/AA): 47 pages × 2 widths | 94 loads, 0 violations |
 | Secret scan (repository and client bundle) | Clean |
 | SDD user stories US-01–US-10 | All pass |
-| SDD rules RC-01–RC-12 | Pass. RC-05 N/A (no accounts); RC-08 passes with gaps (#20) |
+| SDD rules RC-01–RC-12 | Pass. RC-05 N/A (no accounts); RC-08 passes (Lighthouse in `docs/PERFORMANCE_AND_ATTRIBUTION.md`) |
 
 Full mapping: [VALIDATION_REPORT.md](VALIDATION_REPORT.md). Limitations:
 [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
@@ -109,8 +109,7 @@ the deployed site (mobile and desktop)"; "README contains the deployed URL and d
 - **Content review (#22):** all 41 practices are unreviewed (`is_placeholder = true`). This is the
   accurate status and the site shows it. Only the owner can review the content
   (`docs/RELEASE_CONTENT_REVIEW.md`).
-- **Not blocking:** #6 (planning-docs index and decision log), #20 (media and loading optimization follow-ups: Lighthouse scores and the before-image page weight not recorded; attribution audit),
-  #21 (end-to-end tests not in CI), #46 (agent guard-hook gaps), #59 (brief overflow of the loading
+- **Not blocking:** #6 (planning-docs index and decision log), #46 (agent guard-hook gaps), #59 (brief overflow of the loading
   placeholder at 320 px).
 - `README.md`, `VALIDATION_REPORT.md`, `KNOWN_LIMITATIONS.md`, and this report are on `dev`. They
   reach `main` only if the owner promotes again.

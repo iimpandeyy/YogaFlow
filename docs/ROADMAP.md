@@ -26,7 +26,7 @@ The build preserves the approved SDD and Figma prototype rather than redesigning
 ## Key dependencies
 
 - **Supabase project (owner action).** The production Supabase project and its public configuration are needed to complete the content store (#8). This is recorded and does not block Lab 3 setup.
-- **Supabase test environment (owner action).** A separate seeded test environment, with least-privilege credentials in GitHub Actions secrets, is needed before the end-to-end tests (#21). Automated tests never use the production database.
+- **End-to-end test data.** ~~A separate seeded Supabase test environment~~ was replaced by a read-only local stand-in seeded from the repository, with no credentials (owner decision 2026-12-15, `docs/planning/decision-log.md`). Automated tests never use the production database.
 - **Content review before release.** The project owner must review all instructional and safety/caution text before the course release. Content changes reach production only with owner approval. Clearly marked placeholder images may remain, with any licensing limitations documented.
 - **Practice Details comes before Favorites and Routine.** Saved collections start from the detail page and reference stable practice IDs.
 - **Breathwork/Meditation integration needs Phase 3.** Their library and detail pages can be built alongside Phase 3. Saving them to Favorites/Routine can be verified, and #18 closed, only after #16 and #17 are complete.

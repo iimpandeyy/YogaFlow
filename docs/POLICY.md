@@ -39,7 +39,7 @@ Yoga instructors and wellness coaches are stakeholders only. They have no in-app
 - Add no third-party analytics, tracking scripts, or paid add-ons without owner approval (#23).
 - Secrets never appear in source code, the repository (which is public), or browser code. Only the Supabase public anonymous key may reach the browser (RC-04; D6).
 - Supabase production credentials and service-role keys are never stored in the repository or browser code (RC-04; Plan §1.4).
-- Automated tests never touch the production/main Supabase database. They use only the separate test environment, with least-privilege credentials kept in secure environment variables or GitHub Actions secrets, never committed (Plan §1.4).
+- Automated tests never touch the production/main Supabase database. Unit tests use local fixtures and mocks; end-to-end tests use a read-only local stand-in seeded from the repository and need no credentials (owner decision 2026-12-15, `docs/planning/decision-log.md`). Any credentials are kept in secure environment variables or GitHub Actions secrets, never committed (Plan §1.4).
 
 ## 5. Content terminology and vocabularies
 
