@@ -28,7 +28,7 @@ critical defect. Validation results are in [VALIDATION_REPORT.md](VALIDATION_REP
   access. Automated checks of the hosted site were not possible; the owner checked it on
   desktop and mobile (2026-12-13). The same `main` code was verified
   locally against the live database (VALIDATION_REPORT).
-- The end-to-end tests run locally, not in CI (#21). CI runs lint, type check, unit tests, and build.
+- CI runs the end-to-end tests against a read-only local stand-in seeded from the repository (#21), not against a hosted Supabase test project. Checks against the live database are run by hand.
 - Anonymous write rejection was last probed on 2026-12-03 (`npm run verify:supabase`). On 2026-12-13
   the owner confirmed in production that RLS is on and only SELECT is allowed. This release
   checked the database read-only, and its migrations change only content.
@@ -37,5 +37,5 @@ critical defect. Validation results are in [VALIDATION_REPORT.md](VALIDATION_REP
 
 - #59: the practice-detail loading placeholder can overflow briefly at 320 px while loading.
 - #46: known gaps in the agent guard hook (development tooling only).
-- #20: Lighthouse scores and the /yoga page weight before images were not recorded.
+- Performance (#20, `docs/PERFORMANCE_AND_ATTRIBUTION.md`): Lighthouse 68–77 on a local build; scores are held back by JavaScript start-up time (Total Blocking Time), and the Tree Pose page on desktop has a layout shift of 0.275 (the footer moving as content streams in). The /yoga page weight before the realistic images was not measured at the time; its image weight was rebuilt from git history.
 - Next.js suggests `loading="eager"` for the Yoga Library hero image (a performance hint only).

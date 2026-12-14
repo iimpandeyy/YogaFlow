@@ -133,8 +133,9 @@ The standard workflow is the `yogaflow-issue` skill (`.claude/skills/yogaflow-is
 - Never write, print, commit, or paste into PRs/Issues any `.env*` contents, Supabase service-role
   key, API key, access token, password, or private credential. `.env.example` holds **names only**.
 - Do not read `.env*` files other than `.env.example`. If a value is needed, ask the human to set it.
-- Tests never use production Supabase. E2E tests use the separate seeded test project, and its
-  credentials live only in GitHub Actions secrets or local env.
+- Tests never use production Supabase. E2E tests use the read-only local stand-in seeded from the
+  repository (`tests/e2e/support/postgrest-stand-in.mjs`) and need no credentials (owner decision
+  2026-12-15). Any test credentials would live only in GitHub Actions secrets or local env.
 
 ## 8. Evidence before confidence
 

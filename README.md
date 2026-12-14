@@ -9,11 +9,15 @@ breathwork, and meditation practices. General wellness information only; not med
   protected by Vercel Authentication, so ask the project owner for access.
 - **Completion report:** [docs/PROJECT_COMPLETION_REPORT.md](docs/PROJECT_COMPLETION_REPORT.md) ·
   **Validation:** [docs/VALIDATION_REPORT.md](docs/VALIDATION_REPORT.md) ·
+  **Performance and attribution:** [docs/PERFORMANCE_AND_ATTRIBUTION.md](docs/PERFORMANCE_AND_ATTRIBUTION.md) ·
   **Known limitations:** [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) ·
   **Release steps:** [docs/RELEASE_RUNBOOK.md](docs/RELEASE_RUNBOOK.md)
 - **Project docs:** [architecture](docs/ARCHITECTURE.md), [policy](docs/POLICY.md),
-  [roadmap](docs/ROADMAP.md), [development](docs/DEVELOPMENT.md), and the SDD and Plan in
-  [docs/planning/](docs/planning/).
+  [roadmap](docs/ROADMAP.md), [development](docs/DEVELOPMENT.md), and the SDD, Plan, and decision
+  log in [docs/planning/](docs/planning/README.md).
+- **Planning and design:** [GitHub Project](https://github.com/users/iimpandeyy/projects/1) and the
+  [Figma Make prototype](https://www.figma.com/make/4hOesY7SCk5K9yLGvl4c1Q/YogaFlow-interactive-prototype?t=u23BoWOnMakzJlcW-1)
+  (design reference only).
 - **Content status:** all 41 practices are AI-assisted placeholder content, not yet reviewed by a
   person. Each practice page says so.
 
